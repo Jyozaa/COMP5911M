@@ -62,7 +62,7 @@ Sprite <|-- Pipe
 legend bottom left
   Original source: Git 1ca044d. Only declared members are listed.
   + public    # protected    ~ package visibility; static operations underlined.
-  Rectangle, Sprite and both interfaces are public; Pipe has package visibility.
+  Rectangle and Sprite are public. Both interfaces are public. Pipe has package visibility.
   Constructors have no return type. Drawable/Moveable operations are implicitly abstract.
 endlegend
 @enduml

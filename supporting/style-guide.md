@@ -27,3 +27,7 @@ The original coursework source at Git commit `1ca044d` takes precedence for comp
 - Sequence diagrams use typed lifelines, dashed vertical lines, filled arrowheads for synchronous calls, dashed open arrows for replies, activation bars, self-calls, and guarded `opt`/`loop` frames. Lecture 3 p.25 shows a loop; the supplied UML standard supplements its brief coverage of messages, execution specifications and fragments.
 - Direct field reads/assignments are notes, not invented getter/setter calls. Library/internal arithmetic detail can be summarised explicitly; original application calls and their order must remain visible.
 - The slides sometimes use colour; monochrome output is a deliberate permitted simplification. Use PlantUML with editable `.puml` sources and vector PDF export, then render and inspect the PDFs. Model the original code, including its demonstration methods and original overlap expression, rather than Q1.2 or Q2's proposed design.
+
+## Submission prose preference from the focused review
+
+Avoid three-part comma lists in answer prose. Use connected sentences or a simple pair instead. Do not use em dashes. Preserve numeric coordinate syntax and UML/Java parameter syntax. This preference affects the prose and diagram legends; it does not authorise changes to the independently verified Java implementation.

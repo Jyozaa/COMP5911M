@@ -51,6 +51,30 @@ with tempfile.TemporaryDirectory(prefix="cw1-diagrams-") as temporary:
                             "stroke-width": "0.8",
                         })
                         parent.insert(list(parent).index(child) + 1, line)
+            # Keep guard labels opaque above lifelines and activation bars.
+            # PlantUML's transparent header text otherwise crosses those lines.
+            guards = []
+            for parent in list(svg.iter()):
+                for child in list(parent):
+                    text = "".join(child.itertext())
+                    if child.tag == namespace + "text" and \
+                            text.startswith("[") and text.endswith("]"):
+                        parent.remove(child)
+                        guards.append(child)
+            if guards:
+                layer = ET.SubElement(svg.getroot(), namespace + "g")
+                for text in guards:
+                    x = float(text.get("x"))
+                    y = float(text.get("y"))
+                    font_size = float(text.get("font-size"))
+                    width = float(text.get("textLength"))
+                    ET.SubElement(layer, namespace + "rect", {
+                        "x": str(x - 4), "y": str(y - font_size * 1.1),
+                        "width": str(width + 8),
+                        "height": str(font_size * 1.35),
+                        "fill": "white", "stroke": "none",
+                    })
+                    layer.append(text)
             rendered = pymupdf.open("pdf", cairosvg.svg2pdf(
                 bytestring=ET.tostring(svg.getroot())))
             page = output.new_page(width=size[0], height=size[1])

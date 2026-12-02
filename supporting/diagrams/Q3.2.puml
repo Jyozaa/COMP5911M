@@ -5,8 +5,9 @@ skinparam roundcorner 0
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 16
 skinparam sequenceMessageAlign left
+skinparam sequenceReferenceBackgroundColor white
 skinparam responseMessageBelowArrow true
-skinparam ParticipantPadding 25
+skinparam ParticipantPadding 18
 hide footbox
 
 title Q3.2 - One original game-loop callback (1 of 2)
@@ -47,16 +48,20 @@ game --> game
 
 game -> game: movePipes()
 activate game
-loop for each pipe in pipes, in list order
+loop for each pipe in pipes (list order)
     game -> pipe: shift(pipeVelocityX, 0)
     activate pipe
-    note right of pipe: Inherited Sprite.shift updates both coordinates.
+    note right of pipe
+      Inherited Sprite.shift:
+      updates both coordinates.
+    end note
     pipe --> game
     deactivate pipe
     game -> bird: intersects(pipe)
     activate bird
     ref over bird, pipe
-      Original Rectangle.intersects: detailed on sheet 2
+      RectangleIntersects(lhs = pipe)
+      Internal execution on sheet 2
     end ref
     bird --> game: collision: boolean
     deactivate bird
@@ -73,7 +78,10 @@ loop for each pipe in pipes, in list order
 end
 game --> game
 deactivate game
-note right of game: No early return or break when gameOver becomes true.
+note right of game
+  No early return or break
+  when gameOver becomes true.
+end note
 game --> game
 deactivate game
 
@@ -109,23 +117,23 @@ skinparam roundcorner 0
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 16
 skinparam sequenceMessageAlign left
+skinparam sequenceReferenceBackgroundColor white
 skinparam responseMessageBelowArrow true
-skinparam ParticipantPadding 40
+skinparam ParticipantPadding 28
 hide footbox
 
-title Q3.2 - Expansion of the original intersection call (2 of 2)
-participant "game: FlappyBird" as game
+title Q3.2 - Internal execution of intersects (2 of 2)
+mainframe sd RectangleIntersects(lhs: Rectangle)
 participant "bird: Sprite" as bird
 participant "pipe: Pipe" as pipe
 
 note over bird, pipe
   Rectangle methods execute on these existing objects;
   no separate Rectangle object is created.
-  lhs refers to pipe. Local labels xFirst, xSecond, yFirst, ySecond
-  name expression results for this diagram, not extra Java variables.
+  lhs is bound to pipe by the reference on sheet 1.
+  xFirst/xSecond label the horizontal expression results.
+  yFirst/ySecond label the vertical results; these are not Java locals.
 end note
-activate game
-game -> bird: intersects(pipe)
 activate bird
 bird -> pipe: bottomRightX()
 activate pipe
@@ -176,9 +184,11 @@ note right of bird
   valueInRange(value, min, max) returns
   (value >= min) && (value <= max); no further method calls.
 end note
-bird --> game: xOverlap && yOverlap
+note over bird, pipe
+  Result: xOverlap && yOverlap
+  The enclosing call and its reply appear only on sheet 1.
+end note
 deactivate bird
-deactivate game
 
 legend bottom left
   Original Git 1ca044d: the second Y comparison really uses pipe.bottomRightY().

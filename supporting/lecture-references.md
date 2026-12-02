@@ -51,3 +51,7 @@ The lecture diagrams listed above were rendered and visually examined. PowerPoin
 - `WEEK 5/ASE_Lect10.pptx`, slides 5, 7–8, 15–20: OCP, how SRP/DIP support it, substitution, focused interfaces. Q2 adds behaviours via implementations and retains Drawable/Moveable roles.
 - `WEEK 6/ASE_Lect11.pdf`, pp.4–8: coupling and cohesion definitions and component principles. Q3.3 applies the concepts to direct field access and mixed responsibilities without inventing numeric metrics.
 - `WEEK 6/ASE_Lect12.pdf`, pp.3–16: metrics, stability/volatility and complexity. Reviewed for scope; no unmeasured complexity or performance numbers are claimed.
+
+## Focused review after audit of 2616fe9
+
+Rechecked Lecture 3 p.25 and the supplied UML 2.5.1 specification, especially PDF pp.633–634 (printed pp.591–592), §17.7.4 and Figure 17.19. The named interaction reference now covers the same bird/pipe lifelines as its expansion. Guard presentation follows §17.6.4.2 (PDF p.627). Lecture 7 pp.15–18 directly support the explicit setBehaviour/delegated move proposal through the setWeapon/use example. Lecture 11 p.4 supports the revised distinction between coupling and cohesion. Lecture 4 p.12 remains the source for the named Four As in Q1.1.

@@ -96,7 +96,7 @@ Source of modelled application behaviour: **original Git `1ca044d`**, whose eigh
 
 No system PlantUML, Graphviz, Poppler or Python PDF packages were initially available. A pinned PlantUML 1.2024.8 JAR was downloaded to the temporary directory, and Python generation packages installed only in its virtual environment. PlantUML's built-in **Smetana** class layout avoids Graphviz. SVGs are converted by CairoSVG 2.9.1 using installed Homebrew Cairo, placed as vectors on A3 pages using PyMuPDF, then rendered to PNG for inspection. These are generation dependencies, not Java/game dependencies. No Maven/Gradle or generation binaries were added to the repository.
 
-An initial PyMuPDF SVG conversion lost dash patterns/text decoration; initial guard labels also exposed PlantUML bracket/link interpretation. Those exports were rejected. The final path uses CairoSVG, correct PlantUML guard syntax and explicit vector underlines generated from SVG `text-decoration`. Final exports were rendered and visually inspected after these corrections: interface stereotypes, solid generalisation/dashed realisation, hollow triangles, static underlines, dashed lifelines/replies, call arrows, activations, guards, loops, signatures and notes are visible with no clipping or overlapping labels. Automated text-bound checks found no text outside any page. Minimum font sizes: Q3.1 approximately 15 pt; Q3.2 sheet 1 approximately 9 pt, sheet 2 approximately 10.2 pt, on their native A3 pages. View/print Q3.2 at its native size or zoom; no single-page or page-size rule can be checked without the assessment documents.
+An initial PyMuPDF SVG conversion lost dash patterns/text decoration; initial guard labels also exposed PlantUML bracket/link interpretation. Those exports were rejected. The final path uses CairoSVG, correct PlantUML guard syntax and explicit vector underlines generated from SVG `text-decoration`. The first-pass exports were rendered and visually inspected, but that review missed the guard/activation crossings later identified by the independent audit of `2616fe9`. That earlier inspection was insufficient. The focused revision below corrects those crossings and verifies the final PDF. Automated text-bound checks find no text outside any page. Final minimum font sizes are approximately 15 pt for Q3.1, 10.3 pt for Q3.2 sheet 1 and 11.5 pt for Q3.2 sheet 2, on their native A3 pages. View/print Q3.2 at its native size or zoom; no single-page or page-size rule can be checked without the assessment documents.
 
 Rebuild the PDFs, from the repository root, with the actual session environment:
 
@@ -114,9 +114,9 @@ Whitespace-delimited word counts on the complete files, with no separate heading
 
 | Deliverable | Marks supplied | Maximum words supplied | Actual words |
 | --- | ---: | ---: | ---: |
-| Q1.1.md | 15 | 250 | 240 |
+| Q1.1.md | 15 | 250 | 246 |
 | Q1.2.zip | 25 | — | — |
-| Q2.md | 15 | 350 | 316 |
+| Q2.md | 15 | 350 | 322 |
 | Q3.1.pdf | 20 | — | — |
 | Q3.2.pdf | 20 | — | — |
 | Q3.3.md | 5 | 100 | 96 |
@@ -140,7 +140,7 @@ Every archived file is byte-identical to its working `src/` counterpart. Compari
 
 The original production files retain CRLF endings. Plain `git diff --check` treats those CR characters as trailing whitespace on changed lines; `git -c core.whitespace=cr-at-eol diff --check -- src/Rectangle.java src/Sprite.java` passes. New text files were also checked for actual trailing spaces. Review of the source diff shows only the two commented bug corrections; no game-loop, naming, resource, configuration or platform implementation changes. Generated `.class` files are build outputs and were removed after verification, leaving the original target resources intact.
 
-`Archive.zip` is byte-identical to its tracked original (SHA-256 `d6bd6e35bedc2c725000dbf9cefc1c96692426a47b9a4dbeb0065b5e4642adc1`). No original lecture or assessment document was modified or deleted. Finder metadata (`.DS_Store` at root and under src) is left outside coursework edits; the root metadata was already dirty at initial inspection, and src metadata changed during the session without an intentional coursework edit. Do not include either in a coursework commit.
+`Archive.zip` is byte-identical to its tracked original (SHA-256 `d6bd6e35bedc2c725000dbf9cefc1c96692426a47b9a4dbeb0065b5e4642adc1`). No original lecture or assessment document was modified or deleted. The first pass left Finder metadata alone. The subsequent audit explicitly requested its removal: all four `.DS_Store` entries have now been removed from Git’s index, with their deletion changes staged for review. Disk copies were deleted too; any copies Finder recreates are covered by the new root `.gitignore` rule. The user also authorised removal of the redundant expanded `answers/Q1.2/` directory; each copy was confirmed byte-identical to the ZIP and working source before removal.
 
 ## Review required / limitations
 
@@ -148,4 +148,42 @@ The original production files retain CRLF endings. Plain `git diff --check` trea
 2. Confirm that the two-sheet Q3.2 PDF and A3 page sizes meet any otherwise unavailable submission rules.
 3. Inclusive edge contact is retained from the original range/X conventions. A different gameplay collision contract would require a separate justified change.
 4. The off-screen pipe issue is deliberately left in game code: Q1.2 is restricted to the specified testing/correctness work. Q3.3 reports its effect without claiming measured slowdown. No interactive game endurance, cross-platform packaging or commercial deployment test was performed.
-5. Original source history is intact and draft changes remain uncommitted for review. Nothing has been pushed, merged or submitted to Gradescope.
+5. Original source history is intact. The first pass is committed as `2616fe9`; the focused refinement remains uncommitted for review. Nothing has been pushed, merged or submitted to Gradescope.
+
+
+## Focused refinement after independent audit of 2616fe9
+
+This revision follows the supplied audit without redoing the Java work. All Java sources are byte-identical to `2616fe9`; Q1.2.zip is also byte-identical. The revised prose avoids three-part comma lists and contains no em dashes. Numeric coordinates and Java parameter lists retain their required commas because these are technical syntax, not prose lists. The class-diagram legend was rephrased to follow the same preference; its five classifiers and all four relationships are unchanged.
+
+Q1.1 opens with an explicit recommendation for separate JUnit 4 regression tests. It retains the concrete asymmetric-overlap example. The Four As remain explicitly named, with evidence of implemented coverage. Its final count is 246 words against the supplied 250-word limit.
+
+Q2 opens with the overall platform/Strategy recommendation. The proposed names placePlatforms(), movePlatforms() and platformVelocityX are related directly to the original identifiers. Bird.setBehaviour(...) follows GameCharacter.setWeapon(...); behaviour.move(this) follows weapon.use(). Explicit calls choose the riding or flying implementation. Riding changes X by the platform displacement. Flight keeps the resulting X. Carrying the bird beyond the left boundary ends the proposed game. Landing still requires downward relative movement with a crossing from above. Take-off clears support before applying the user boost; loss of support restores flight. The proposed game is not implemented. The final answer is 322 words against 350.
+
+Q3.3 retains Adequate and evaluates the original code. Coupling is explained through dependence on sprite representation; cohesion is explained through mixed purposes within FlappyBird. The final answer is 96 words against 100.
+
+Lecture material was rechecked from the original temporary Archive.zip extraction: Lecture 3 p.25 and the UML standard's execution/message/guard sections, including PDF pp.633–634 on interaction references; Lecture 4 p.12 for the Four As; Lecture 7 pp.15–18 for setWeapon/use and Strategy; Lecture 11 p.4 for coupling and cohesion. These were compared with the changed answers and editable UML. Lecture figures and relevant UML notation pages were rendered again for visual review. No new dependency or framework was added.
+
+### Final sequence-diagram corrections
+
+The page-1 reference now names RectangleIntersects(lhs = pipe). Sheet 2 is an sd RectangleIntersects(lhs: Rectangle) frame with only bird and pipe. The duplicated incoming intersects call and external reply were removed from that sheet. The caller and final return remain on sheet 1. The internal result is shown as a note on sheet 2. This resolves the scope mismatch without inventing a method or losing the result expression.
+
+Guard labels are rendered in an opaque final SVG layer with clear margins, leaving no lifeline or activation edge through the condition text. The reference frame itself is opaque. Shorter side notes reduce the excessive horizontal space, improving the fitted text size. Original method receivers and execution order are unchanged. Comparing ordered message statements with `2616fe9` confirms all 20 overview arrows are identical, while all 18 internal bird/pipe arrows are identical. Only the external duplication on sheet 2 is removed.
+
+Both final PDFs were rendered at 144 dpi. Every Q3.2 connector was inspected in large overlapping page strips, following source to arrowhead and matching execution bar. All guard labels were checked separately. The checklist is retained in `diagrams/sequence-review.md`. Q3.1 still contains the same declared members and relationships; static underlines remain visible. No clipping or unreadable guard was found in the final exported PDFs.
+
+### Repeated compilation and test execution
+
+From the repository root, with TASK_TMP pointing to the existing temporary workspace:
+
+```sh
+javac -cp src/junit-platform-console-standalone-1.9.3.jar src/*.java \
+  -d "$TASK_TMP/refinement/classes"
+java -Djava.awt.headless=true \
+  -jar src/junit-platform-console-standalone-1.9.3.jar \
+  --class-path "$TASK_TMP/refinement/classes" --scan-class-path \
+  --disable-ansi-colors --details=tree
+```
+
+Compilation exited 0. The test run exited 0 and discovered 27 tests. All 27 passed; none failed, skipped or aborted. Output is retained in `test-results/refinement.txt`. Temporary compilation leaves the repository's target resources untouched. The prior red/green evidence is retained; there was no reason to rerun or alter the original baseline tests in this revision.
+
+The final ZIP integrity check succeeds. It still contains exactly Rectangle.java, Sprite.java, RectangleTest.java and SpriteTest.java, each byte-identical to src. The answers directory has exactly the six requested deliverables. Git ignore matching was checked for all four paths. Finder recreated two metadata files during review, so the four tracked entries were explicitly removed using `git rm --cached`; the recreated disk copies were also deleted. Future copies are ignored. Nothing was pushed, merged or submitted. Missing assessment PDFs and unverified AI-use rules remain the review limitations; the A3/two-sheet format still needs checking against those documents.
