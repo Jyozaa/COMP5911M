@@ -1,0 +1,53 @@
+# Verified lecture provenance
+
+All paths below are paths **inside `Archive.zip`**, with a following path inside a nested ZIP where applicable. Page numbers are one-based PDF pages (the cited lecture pages also show matching slide numbers). PowerPoint numbers refer to slide order. Extraction and visual-review files were kept outside the repository in a temporary directory.
+
+## Scope and integrity
+
+The archive contains Weeks 1–10, Lectures 1–19, the Lecture 15 correction, Exercise 1, the UML specification, exercises 1–7 and lecture demonstration ZIPs. All twelve nested ZIPs were extracted, including both JUnit versions of exercise 3. Inventory and slide-title/text inspection established relevance; Lectures 1–12 were prioritised. Later architectural-style lectures were not used as a justification for redesigning this small game. `WEEK 10/ASE_Exam.pdf` is an examination document, not either missing coursework/Gradescope PDF.
+
+`WEEK 1/ASE_Lect01.pdf`, p.5, says the coursework covers Lectures 1–12; p.10 expects integrity and says “own your work”. No coursework-specific AI permissions, declaration wording or assessment rules can be inferred from this. Both requested assessment PDFs are absent from the repository and archive. These outputs are AI-assisted drafts for the student's review, understanding and revision; permitted use and any required declaration need checking against the actual brief/Minerva policy.
+
+## Q1: testing and small corrections
+
+| Source | Verified content | Influence |
+| --- | --- | --- |
+| `WEEK 2/ASE_Lect04.pdf`, pp.3–4 | Unit isolation; tests increase confidence, not proof | Focus on Rectangle/Sprite; do not claim commercial readiness from unit tests |
+| Same, pp.5–6 | Refactoring preserves observable behaviour; requires tests | Label the overlap and console corrections as bug fixes, not behaviour-preserving refactoring |
+| Same, pp.7–10 | Per-class tests; JUnit 4 `@Before`, `@Test`, `@After`; assertions | Separate RectangleTest/SpriteTest; public methods and fixtures |
+| Same, p.12 | Assume, Arrange, Act, Assert | Valid-domain assumptions, fixtures, calls, assertions |
+| Same, pp.14–15, 18–19 | Hamcrest, fixtures, ConsoleLauncher | Bundled `assertThat/is/sameInstance`; fresh JUnit 4 fixtures; command-line execution |
+| `WEEK 3/exercise2.zip` → `exercise2/src/MoneyTest.java` and `Money.java` | JUnit 5 fixture, short names, normal and invalid-cent tests; domain validation | Adopt concise scenario names and boundaries, while retaining JUnit 4 compatibility; no invented rectangle validation |
+| `WEEK 3/exercise3(1).zip` → `exercise3/exercise3_junit4/src/CarTest.java` | Public JUnit 4 tests `creation`, `changePriceCode`, Hamcrest | Primary new-test format and naming |
+| Same ZIP → `.../CustomerTest.java`, `RentalTest.java` | Multiple scenario tests, local arrangements, `sameInstance` | Separate cases; reference identity in Sprite creation |
+| `WEEK 3/lecture_05_demo.zip` → `lecture_05_demo/step1/src/CarTest.java`, `step3/src/CarTest.java` | JUnit 5 `setUp` fixture retained across refactorings | JUnit 4 adaptation of fresh fixtures, no mixed imports |
+| Same ZIP → `step3/src/Car.java`, `Rental.java`, `Customer.java` | Constructor initialisation, `final` references, extracted/delegated `getCharge()` | Small comprehensible changes; no framework |
+| `WEEK 3/ASE_Lect05.pdf`, pp.8, 11–16, 21, 25 | Concentrated behaviour, Extract/Move Method, tests before/after; profile performance; polymorphism | Distinguish defects from design concerns; describe pipe accumulation without fabricated timings |
+| `WEEK 3/ASE_Lect06.pdf`, pp.4, 7–8, 15–18 | Behaviour-preserving refactoring, Two Hats, code smells | Explicit scope distinction; avoid unrelated cleanup |
+
+## Q3: modelling
+
+| Source | Verified content | Influence |
+| --- | --- | --- |
+| `WEEK 2/ASE_Lect03.pdf`, pp.7, 9–12 | Select useful detail; class compartments, types, visibility, generalisation | Five requested types, declared members, correctly directed hollow triangles |
+| Same, pp.14–15 | Ownership and interface/abstract notation | No unjustified diamonds; interface stereotype with operations only |
+| Same, p.25 | Small sequence example includes loop and return arrows | Time-ordered messages, iteration and replies |
+| `WEEK 1/ASE_Lect02.pdf`, pp.6–10, 14–21; especially p.20 | Fields/operations, association, specialisation and realisation drawing | Preserve exact source relationships; dashed interface realisation |
+| `WEEK 2/Exercise 1.pdf`, pp.1–4 | Examine Java before modelling; diagram tools and exports | Source-traced editable diagrams; p.4 shows text-based yUML. PlantUML is our local tool choice, permitted by the user, not a tool prescribed by this exercise |
+| `WEEK 2/exercise1.zip` → `exercise1/Car.java`, `Rental.java`, `Customer.java` | Actual types, constructors, access and references behind diagrams | Derive notation from Java, rather than invent relationships |
+| `WEEK 2/UMLSpec2_5_1.pdf`, PDF pp.610–611 (printed 568–569), §§17.2.4.1–4 | Interaction frames and execution specification | Typed lifelines and activation bars |
+| Same, PDF pp.619–620 (printed 577–578), §17.4.4 | Filled synchronous arrows, open replies, message arguments | Calls versus replies; no assignment-as-message fiction |
+| Same, PDF pp.624–628 (printed 582–586), §17.6; pp.638–641 (printed 596–599), §17.8 | Guards/fragments, lifeline symbols, sequence paths/example | `opt`, `loop`, self-messages, field-update notes |
+
+The lecture diagrams listed above were rendered and visually examined. PowerPoint Lecture 10 slides 5, 18 and 20 were separately rendered with macOS Quick Look from temporary one-slide copies and visually examined. UML specification notation tables and sample sequence diagram were also rendered; no external UML teaching source was substituted.
+
+## Q2 and Q3.3: design reasoning
+
+- `WEEK 4/ASE_Lect07.pdf`, pp.14–18: separate variation from stability; `GameCharacter` owns a `Weapon` reference; `Sword`, `Axe`, `Crossbow` provide alternative behaviour. Page 17 defines Strategy as algorithm interface, concrete strategies, context reference and selection by the context's user. Pages 15 and 18 were visually examined. Q2 uses the same roles for Bird/ BirdBehaviour/ flying and riding implementations.
+- `WEEK 4/Lect07Examples.zip` → `Lect07Examples/Layouts.java`: sets `FlowLayout`, `GridLayout`, `BorderLayout` on panels; real example of interchangeable algorithms. `ButtonDemo.java`: registered `ActionListener` callbacks, useful context for the timer's observer-style callback in Q3.2.
+- `WEEK 4/ASE_Lect08.pdf`, pp.6–12, 14, 20, 22: OCP, factories, Decorator, Façade, Composite. Reviewed to avoid introducing patterns that the small platform proposal does not need.
+- `WEEK 5/exercise5.zip` → `exercise5/final/app/src/main/java/org/rental/{Car,Price,StandardPrice}.java`: Car delegates charging to a replaceable Price object; concrete implementation of encapsulating varying behaviour. It uses an abstract class rather than an interface; Q2 follows Lecture 7's interface variant explicitly.
+- `WEEK 5/ASE_Lect09.pdf`, pp.7–9, 14–19: SOLID, SRP as responsibility to one actor/unified source of change, DIP as dependencies on abstractions. Applied to proposed bird behaviour and the original FlappyBird's coupling of Swing presentation and game rules; no claim that method count alone proves SRP violation.
+- `WEEK 5/ASE_Lect10.pptx`, slides 5, 7–8, 15–20: OCP, how SRP/DIP support it, substitution, focused interfaces. Q2 adds behaviours via implementations and retains Drawable/Moveable roles.
+- `WEEK 6/ASE_Lect11.pdf`, pp.4–8: coupling and cohesion definitions and component principles. Q3.3 applies the concepts to direct field access and mixed responsibilities without inventing numeric metrics.
+- `WEEK 6/ASE_Lect12.pdf`, pp.3–16: metrics, stability/volatility and complexity. Reviewed for scope; no unmeasured complexity or performance numbers are claimed.

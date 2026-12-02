@@ -1,0 +1,188 @@
+@startuml Q3_2_overview
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 16
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam ParticipantPadding 25
+hide footbox
+
+title Q3.2 - One original game-loop callback (1 of 2)
+participant "gameLoop: Timer" as timer
+participant "game: FlappyBird" as game
+participant "bird: Sprite" as bird
+participant "pipe: Pipe" as pipe
+participant "placePipeTimer: Timer" as placement
+
+note over timer, game
+  Swing dispatches the Timer's ActionListener callback on the EDT.
+  Timer internals and asynchronous repaint delivery are omitted.
+end note
+activate timer
+timer -> game: actionPerformed(e)
+activate game
+game -> game: move()
+activate game
+game -> game: moveBird()
+activate game
+game -> bird: shift(0, birdVelocityY)
+activate bird
+note right of bird
+  topLeftX += delX
+  topLeftY += delY
+end note
+bird --> game
+ deactivate bird
+opt bird.topLeftY < 0
+    note over game, bird: bird.topLeftY = 0 (direct field assignment)
+end
+opt bird.topLeftY > props.frameHeight - props.birdHeight
+    note right of game: gameOver = true
+end
+note right of game: birdVelocityY += props.gravity
+game --> game
+ deactivate game
+
+game -> game: movePipes()
+activate game
+loop for each pipe in pipes, in list order
+    game -> pipe: shift(pipeVelocityX, 0)
+    activate pipe
+    note right of pipe: Inherited Sprite.shift updates both coordinates.
+    pipe --> game
+    deactivate pipe
+    game -> bird: intersects(pipe)
+    activate bird
+    ref over bird, pipe
+      Original Rectangle.intersects: detailed on sheet 2
+    end ref
+    bird --> game: collision: boolean
+    deactivate bird
+    opt collision == true
+        note right of game: gameOver = true
+    end
+    opt !pipe.passed && bird.topLeftX > pipe.topLeftX + pipe.width
+        note over game, pipe
+          score += 0.5
+          pipe.passed = true
+          (direct field updates)
+        end note
+    end
+end
+game --> game
+deactivate game
+note right of game: No early return or break when gameOver becomes true.
+game --> game
+deactivate game
+
+game -> game: repaint()
+activate game
+note right of game: Inherited Swing call requests a later paint.
+game --> game
+deactivate game
+opt gameOver == true
+    game -> placement: stop()
+    activate placement
+    placement --> game
+    deactivate placement
+    game -> timer: stop()
+    activate timer
+    timer --> game
+    deactivate timer
+end
+game --> timer
+deactivate game
+deactivate timer
+
+legend bottom left
+  Original Git 1ca044d. Notes show field access/arithmetic; collision labels the returned result.
+  This is one callback; pipe creation and painting are outside move().
+endlegend
+@enduml
+
+@startuml Q3_2_collision
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 16
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam ParticipantPadding 40
+hide footbox
+
+title Q3.2 - Expansion of the original intersection call (2 of 2)
+participant "game: FlappyBird" as game
+participant "bird: Sprite" as bird
+participant "pipe: Pipe" as pipe
+
+note over bird, pipe
+  Rectangle methods execute on these existing objects;
+  no separate Rectangle object is created.
+  lhs refers to pipe. Local labels xFirst, xSecond, yFirst, ySecond
+  name expression results for this diagram, not extra Java variables.
+end note
+activate game
+game -> bird: intersects(pipe)
+activate bird
+bird -> pipe: bottomRightX()
+activate pipe
+pipe --> bird: pipe.topLeftX + pipe.width
+deactivate pipe
+bird -> bird: valueInRange(bird.topLeftX, pipe.topLeftX, returned X)
+activate bird
+bird --> bird: xFirst: boolean
+deactivate bird
+opt !xFirst
+    bird -> bird: bottomRightX()
+    activate bird
+    bird --> bird: bird.topLeftX + bird.width
+    deactivate bird
+    bird -> bird: valueInRange(pipe.topLeftX, bird.topLeftX, returned X)
+    activate bird
+    bird --> bird: xSecond: boolean
+    deactivate bird
+end
+note right of bird: xOverlap = xFirst || xSecond
+
+bird -> pipe: bottomRightY()
+activate pipe
+pipe --> bird: pipe.topLeftY + pipe.height
+deactivate pipe
+bird -> bird: valueInRange(bird.topLeftY, pipe.topLeftY, returned Y)
+activate bird
+bird --> bird: yFirst: boolean
+deactivate bird
+opt !yFirst
+    bird -> pipe: bottomRightY()
+    activate pipe
+    pipe --> bird: pipe.topLeftY + pipe.height
+    deactivate pipe
+    bird -> bird: bottomRightY()
+    activate bird
+    bird --> bird: bird.topLeftY + bird.height
+    deactivate bird
+    bird -> bird: valueInRange(pipe.bottomRightY result, bird.topLeftY, bird.bottomRightY result)
+    activate bird
+    bird --> bird: ySecond: boolean
+    deactivate bird
+end
+note right of bird
+  yOverlap = yFirst || ySecond
+  Both overlap initialisers execute even if xOverlap is false.
+  The opt guards show short-circuit evaluation of ||.
+  valueInRange(value, min, max) returns
+  (value >= min) && (value <= max); no further method calls.
+end note
+bird --> game: xOverlap && yOverlap
+deactivate bird
+deactivate game
+
+legend bottom left
+  Original Git 1ca044d: the second Y comparison really uses pipe.bottomRightY().
+  This sheet intentionally shows that original defect, not the Q1.2 correction.
+  Repeated bottomRightY() calls and Java's argument-evaluation order are retained.
+endlegend
+@enduml

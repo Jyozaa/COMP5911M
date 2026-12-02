@@ -67,8 +67,9 @@ public class  Rectangle{
         final boolean xOverlap = valueInRange(this.topLeftX, lhs.topLeftX, lhs.bottomRightX()) ||
                                  valueInRange(lhs.topLeftX, this.topLeftX, this.bottomRightX());
 
+        // Coursework Q1.2: compare both top edges, preserving inclusive contact.
         final boolean yOverlap = valueInRange(this.topLeftY, lhs.topLeftY, lhs.bottomRightY()) ||
-                                 valueInRange(lhs.bottomRightY(), this.topLeftY, this.bottomRightY());
+                                 valueInRange(lhs.topLeftY, this.topLeftY, this.bottomRightY());
 
         return xOverlap && yOverlap;
     }

@@ -1,0 +1,151 @@
+# Verification record
+
+## Baseline, inspected before production edits
+
+Repository: `/Users/joe/Desktop/Adv_CW1`. Original source commit: `1ca044d` (`ref code`), with preceding commit `3cc61f9`. All eight original Java files match that commit. Original versions remain independently accessible using, for example, `git show 1ca044d:src/Rectangle.java`. No commits were rewritten, no changes were pushed, and no submission was made. The user's pre-existing modified `.DS_Store` is left alone.
+
+Read all original Java sources, `src/README.md`, `src/GameSetUp.txt`, the tracked resource inventory and PNG dimensions. The target directory initially contains configuration and image copies. Runtime configuration is 360 × 640, bird 34 × 24, gravity 1, pipe interval 1.5 s, frame rate 60, user boost 9. The original `src/pixmaps` files are available. No coursework-specific `AGENTS.md` was found in the workspace or ancestor directories.
+
+Both `COMP5911_CW1_redacted.pdf` and `COMP5911 gradescope.pdf` are **missing**, including from the lecture archive. Marks, word limits, required comments, file formats and submission rules below therefore come from the user's pasted requirements, not independent verification against either PDF. The marks supplied are 15 + 25 + 15 + 20 + 20 + 5 = 100; limits are 250, 350 and 100 for Q1.1, Q2 and Q3.3 respectively. Lecture 1 p.10 requests integrity/ownership; assessment-specific AI-use rules and any redacted requirements remain unverified.
+
+Environment: Temurin OpenJDK/Javac 21.0.11. The supplied `junit-platform-console-standalone-1.9.3.jar` includes JUnit 4, the Vintage engine, `CoreMatchers` and `MatcherAssert`. No Maven or Gradle was added. Temporary lecture extraction, dependency virtual environment, baseline builds and probes are outside the repository; their root is recorded for this session in `/tmp/adv-cw1-workpath`.
+
+Original compilation, from repository root (with `TASK_TMP` set to that temporary root):
+
+```sh
+javac -cp src/junit-platform-console-standalone-1.9.3.jar src/*.java -d "$TASK_TMP/baseline/classes"
+java -cp "$TASK_TMP/baseline/classes" Rectangle
+java -cp "$TASK_TMP/baseline/classes" Sprite
+```
+
+Compilation succeeded, exit 0. Rectangle printed `Rectangle tests` / `test intersection pass`. Sprite printed `Test sprite` / `Sprite test pass` / `Sprite test fail`, exit 0. These are demonstrations, not assertion-based tests and not evidence of comprehensive correctness.
+
+### Verified defects
+
+1. **Vertical overlap is asymmetric.** For `box0 = new Rectangle(0, 0, 10, 10)` and `box1 = new Rectangle(0, 5, 10, 10)`, the original returns `false` for `box0.intersects(box1)` and `true` for the reverse. For `box1 = new Rectangle(0, 10, 10, 10)`, vertical edge contact also gives false/true. The second vertical range comparison uses `lhs.bottomRightY()` where the symmetric counterpart of the horizontal test is `lhs.topLeftY`. The original built-in containment test passes and does not reveal this.
+2. **Sprite demonstration control flow.** A bare block after the successful `if` prints failure unconditionally. The demonstration also checks X only despite a `(5, -5)` shift; a broken Y update could pass.
+3. **Off-screen pipe retention in original gameplay logic.** Source inspection shows `placePipes()` adds two pipes, `movePipes()` never removes them, `draw()` visits every retained pipe and only restart calls `pipes.clear()`. A temporary headless `BaselineProbe` constructed the original FlappyBird on Swing's event-dispatch thread using `App.parse()`, stopped both timers before callbacks, repeated 100 batches of `placePipes()` followed by 120 `movePipes()` calls per batch, then counted the list: **200 retained; 200 wholly off-screen (`bottomRightX() < 0`)**. This is controlled execution of the original methods, not an interactive endurance/frame-rate benchmark. Memory use and per-frame traversal grow with the number retained; actual latency/heap growth has not been profiled. This issue is documented for Q3.3, not changed for Q1.2.
+
+### Testing weaknesses and design concerns
+
+The original demonstrations supply one rectangle pair/one shift, no automated assertions, no negative collision case, no edge/gap checks or symmetry checks, and no Y assertion. Both are embedded in production classes. These are verified testing limitations, distinct from collision/control-flow defects.
+
+FlappyBird combines Swing painting/events, physics, pipe creation, collisions, scoring and mutable game state. Direct access to package-visible rectangle coordinates and the concrete Sprite/Pipe types couples those concerns. This is a maintainability concern, not proof that an entire rewrite is required. Existing Drawable/Moveable interfaces and reusable Rectangle/Sprite hierarchy are useful. No quantitative SOLID/complexity score is claimed.
+
+## Intended Q1.2 scope
+
+Add separate JUnit 4 tests with fresh fixtures. Correct only the asymmetric vertical term and Sprite demonstration (both coordinates and an `else`). Preserve all public identifiers, original main/rectTest entry points, game logic, inclusive edge convention and source line endings. The automated suite is separate from production; retained demonstrations are explicitly not the regression suite. Both production edits change erroneous behaviour and are **bug fixes**, not behaviour-preserving refactorings. No unrelated refactoring is planned.
+
+Further execution, packaging and diagram checks follow.
+
+## Q1.2: regression evidence and final implementation
+
+The two new classes were compiled with **unchanged original production sources** before applying fixes. The run discovered 27 JUnit 4 tests: 21 successful, 6 failed, 0 skipped, 0 aborted. Failures were `RectangleTest.corner`, `verticalEdge`, `partialVerticalOverlap`, `negativeCoordinates`, and `SpriteTest.shiftedIntersection`, `demonstrationOutput`. The unedited ConsoleLauncher output is retained in `test-results/before-fixes.txt`.
+
+Production edits, each marked with a concise `Coursework Q1.2` comment:
+
+- `Rectangle.intersects`: replace just the second Y comparison's `lhs.bottomRightY()` argument with `lhs.topLeftY`. Preserve `valueInRange`, inclusive bounds, X logic and all method signatures. This corrects asymmetric overlap/contact results.
+- `Sprite.main`: check `topLeftY == -5` as well as X; replace the unconditional bare block with `else`. This corrects the demonstration's observable result. `shift` and `draw` are unchanged.
+- Add `RectangleTest` (17 tests) and `SpriteTest` (10 tests), with class comments marking the entire additions. No JUnit dependency is introduced into production classes.
+
+From `src/`, the actual final compilation and test commands were:
+
+```sh
+javac -cp junit-platform-console-standalone-1.9.3.jar *.java -d target
+java -Djava.awt.headless=true -jar junit-platform-console-standalone-1.9.3.jar \
+  --class-path target --scan-class-path --disable-ansi-colors --details=tree
+java -cp target Rectangle
+java -cp target Sprite
+```
+
+Compilation succeeded, exit 0. Tests were also run with explicit `--select-class RectangleTest --select-class SpriteTest` against the baseline; final class-path scanning discovers exactly the two new classes. Final results (actual output in `test-results/after-fixes.txt`):
+
+| Measure | Before fixes | After fixes |
+| --- | ---: | ---: |
+| Tests found/started | 27 | 27 |
+| Successful | 21 | 27 |
+| Failed | 6 | 0 |
+| Skipped | 0 | 0 |
+| Aborted | 0 | 0 |
+
+All tests run under JUnit Vintage. ConsoleLauncher also displays empty Jupiter/Platform containers because the supplied standalone JAR bundles them; no Jupiter tests or imports were added. The final test command exited 0. Original Rectangle demonstration still prints pass. Sprite now prints `Test sprite` and `Sprite test pass`, without the failure line.
+
+### Q1.1 to Q1.2 coverage
+
+| Written improvement | Executed test coverage |
+| --- | --- |
+| Separate automatic assertions and fresh fixtures | Both public test classes; JUnit 4 `@Before` and `@Test`, Hamcrest assertions |
+| Overlap, containment, identical rectangles | `intersection`, `partialVerticalOverlap`, `partialHorizontalOverlap`, `containment`, `identicalRectangles` |
+| Negative outcomes, one-unit gaps and screen coordinates | `separateHorizontally`, `separateVertically`, `negativeCoordinates` |
+| Inclusive edges, corners, both operand orders | `horizontalEdge`, `verticalEdge`, `corner`; `checkIntersection` checks both directions for every collision scenario |
+| Creation, bottom-right positions, inclusive range and string conversion | `creation`, `bottomRightCorner`, `rangeInside`, `rangeBounds`, `rangeOutside`, `stringConversion` |
+| Both shift coordinates, either sign, zero, each axis and repeated calls | `shift`, `oppositeShift`, `zeroShift`, `horizontalShift`, `verticalShift`, `repeatedShift`; common helper also checks dimensions |
+| Inherited collision after movement | `shiftedIntersection` checks separated/overlapping positions and both operand orders |
+| Drawing correctness without external images/window | `drawing` asserts scaled red image pixels at shifted bounds and transparent pixels just outside each edge |
+| Incorrect console failure message | `demonstrationOutput`, capturing output with restoration in `finally` |
+
+Tests assume ordinary, non-overflowing integer geometry and non-negative sizes. Negative *positions* and movement are valid cases. The starter specifies no validation policy for negative sizes, null rectangles or arithmetic overflow; Q1.2 does not invent one. These tests are not a proof for every input or a full game integration/usability test.
+
+## Diagram generation and review
+
+Source of modelled application behaviour: **original Git `1ca044d`**, whose eight Java files were read before editing. Only Rectangle/Sprite production files differ afterwards, and their declared members remain unchanged. No hypothetical Platform/Bird/strategy classes appear in the class diagram.
+
+- `diagrams/Q3.1.puml` contains exactly Rectangle, Drawable, Moveable, Sprite and Pipe. Every declared field, constructor and method has been checked against the original. Package-visible fields and Pipe constructor use `~`; `img` and `valueInRange` use `#`. Static test/main operations are underlined. Inherited members are not duplicated. Public classifier visibility and Pipe's package visibility are explained in the legend. Interface stereotyping and empty-attribute-compartment suppression match the lecture example.
+- `diagrams/Q3.2.puml` produces two linked sheets within **one Q3.2 PDF**: the timer callback/move overview and the original collision call expansion. The overview follows `actionPerformed -> move -> moveBird -> movePipes -> repaint -> conditional timer stops`. It shows shift, top clamp, strict lower-bound check, gravity after shifting, per-pipe shift, collision and half-point scoring, with no early break. Direct field access/arithmetic are notes. Pipe creation and paint delivery remain outside this interaction.
+- The expansion shows inherited Rectangle methods executing on the bird/pipe lifelines. It retains both `||` short-circuits, the original defective second Y term, repeated `bottomRightY()` calls and argument-evaluation order. The Y initialiser still executes when X overlap is false. `valueInRange` is summarised with its actual expression; it makes no additional method calls. Diagram result labels are explained as labels, not invented Java locals.
+
+No system PlantUML, Graphviz, Poppler or Python PDF packages were initially available. A pinned PlantUML 1.2024.8 JAR was downloaded to the temporary directory, and Python generation packages installed only in its virtual environment. PlantUML's built-in **Smetana** class layout avoids Graphviz. SVGs are converted by CairoSVG 2.9.1 using installed Homebrew Cairo, placed as vectors on A3 pages using PyMuPDF, then rendered to PNG for inspection. These are generation dependencies, not Java/game dependencies. No Maven/Gradle or generation binaries were added to the repository.
+
+An initial PyMuPDF SVG conversion lost dash patterns/text decoration; initial guard labels also exposed PlantUML bracket/link interpretation. Those exports were rejected. The final path uses CairoSVG, correct PlantUML guard syntax and explicit vector underlines generated from SVG `text-decoration`. Final exports were rendered and visually inspected after these corrections: interface stereotypes, solid generalisation/dashed realisation, hollow triangles, static underlines, dashed lifelines/replies, call arrows, activations, guards, loops, signatures and notes are visible with no clipping or overlapping labels. Automated text-bound checks found no text outside any page. Minimum font sizes: Q3.1 approximately 15 pt; Q3.2 sheet 1 approximately 9 pt, sheet 2 approximately 10.2 pt, on their native A3 pages. View/print Q3.2 at its native size or zoom; no single-page or page-size rule can be checked without the assessment documents.
+
+Rebuild the PDFs, from the repository root, with the actual session environment:
+
+```sh
+TASK_TMP=$(cat /tmp/adv-cw1-workpath)
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib \
+  "$TASK_TMP/venv/bin/python" supporting/diagrams/render.py "$TASK_TMP/plantuml.jar"
+```
+
+For a later session, install `cairosvg` and `pymupdf` into an isolated Python environment, obtain the same PlantUML JAR, and run `python supporting/diagrams/render.py /path/to/plantuml.jar`. The script creates its SVG intermediates outside `answers/`.
+
+## Written answers and requirement status
+
+Whitespace-delimited word counts on the complete files, with no separate headings or reference lists in those answers:
+
+| Deliverable | Marks supplied | Maximum words supplied | Actual words |
+| --- | ---: | ---: | ---: |
+| Q1.1.md | 15 | 250 | 240 |
+| Q1.2.zip | 25 | — | — |
+| Q2.md | 15 | 350 | 316 |
+| Q3.1.pdf | 20 | — | — |
+| Q3.2.pdf | 20 | — | — |
+| Q3.3.md | 5 | 100 | 96 |
+
+All six questions have draft deliverables. Q1.1's promised improvements map to the executed tests above. Q2 is solely a written proposal: Strategy roles and landing/riding/flight transitions are described using the original identifiers; no platform game code was added. Q3.3 evaluates the original code and selects the supplied **Adequate** classification using verified defects and qualified maintainability/resource concerns. Lecture provenance is separate from the standalone written answers. Wording uses British English; all counts are below the supplied limits.
+
+## Packaging and repository checks
+
+`answers/Q1.2.zip` was created with Python's ZIP_DEFLATED mode and checked with `ZipFile.testzip()`. It contains exactly these four source files at the archive root:
+
+```text
+Rectangle.java
+Sprite.java
+RectangleTest.java
+SpriteTest.java
+```
+
+Every archived file is byte-identical to its working `src/` counterpart. Comparing the original commit with working Java files confirms exactly two modified production sources and two additions; the other six original Java files are unchanged. The ZIP contains no unchanged sources, binaries, libraries, resources or lectures. A clean temporary extraction of the ZIP was combined with the six unchanged production files recovered directly from Git `1ca044d`. It compiled successfully (exit 0) with the supplied JUnit library; executing the extracted submission tests discovered 27 tests, all 27 passed, with 0 failed/skipped/aborted. This separately verifies the packaged source, rather than relying on existing compiled classes.
+
+`answers/` contains exactly the six required filenames and no directories or intermediates. Q3.1.pdf is one landscape A3 page; Q3.2.pdf is two portrait A3 pages. Both reopen as PDFs with selectable text. Editable sources and the reproducible rendering script remain under `supporting/diagrams/`; actual before/after test output remains under `supporting/test-results/`.
+
+The original production files retain CRLF endings. Plain `git diff --check` treats those CR characters as trailing whitespace on changed lines; `git -c core.whitespace=cr-at-eol diff --check -- src/Rectangle.java src/Sprite.java` passes. New text files were also checked for actual trailing spaces. Review of the source diff shows only the two commented bug corrections; no game-loop, naming, resource, configuration or platform implementation changes. Generated `.class` files are build outputs and were removed after verification, leaving the original target resources intact.
+
+`Archive.zip` is byte-identical to its tracked original (SHA-256 `d6bd6e35bedc2c725000dbf9cefc1c96692426a47b9a4dbeb0065b5e4642adc1`). No original lecture or assessment document was modified or deleted. Finder metadata (`.DS_Store` at root and under src) is left outside coursework edits; the root metadata was already dirty at initial inspection, and src metadata changed during the session without an intentional coursework edit. Do not include either in a coursework commit.
+
+## Review required / limitations
+
+1. Review and understand these AI-assisted drafts before using them; verify the actual assessment/Gradescope documents, AI-use/declaration rules, marks/word limits and any redacted requirements. Their absence is the only reason assessment compliance cannot be independently certified.
+2. Confirm that the two-sheet Q3.2 PDF and A3 page sizes meet any otherwise unavailable submission rules.
+3. Inclusive edge contact is retained from the original range/X conventions. A different gameplay collision contract would require a separate justified change.
+4. The off-screen pipe issue is deliberately left in game code: Q1.2 is restricted to the specified testing/correctness work. Q3.3 reports its effect without claiming measured slowdown. No interactive game endurance, cross-platform packaging or commercial deployment test was performed.
+5. Original source history is intact and draft changes remain uncommitted for review. Nothing has been pushed, merged or submitted to Gradescope.
