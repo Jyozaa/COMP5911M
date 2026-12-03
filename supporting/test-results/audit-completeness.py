@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check links, original-source extracts and final submission properties.
+"""HISTORICAL: corrected-production verification from the completeness pass.
+Use verify-clarification.py / audit-clarification.py for the current submission.
+
+Check links, original-source extracts and final submission properties.
 Usage: python audit-completeness.py Archive.zip /path/to/starter.zip
 Requires PyMuPDF and python-pptx, as used by the evidence extractor.
 """
@@ -16,6 +19,11 @@ import pymupdf
 from pptx import Presentation
 
 repo=Path(__file__).resolve().parents[2]
+
+if (repo / 'src/Rectangle.java').read_bytes() != subprocess.check_output(
+        ['git', 'show', '259e8cd5de0583524c217079022867a2853cb791:src/Rectangle.java'], cwd=repo):
+    raise SystemExit('Historical corrected-production check; use the clarification scripts for the current testing-only submission.')
+
 evidence=repo/'supporting/lecture-evidence'
 lectures=zipfile.ZipFile(sys.argv[1]); starter=zipfile.ZipFile(sys.argv[2])
 manifest=json.loads((evidence/'manifest.json').read_text())

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Rebuild final sources, the unchanged starter and a clean ZIP reconstruction.
+"""HISTORICAL: corrected-production verification from the completeness pass.
+Use verify-clarification.py / audit-clarification.py for the current submission.
+
+Rebuild final sources, the unchanged starter and a clean ZIP reconstruction.
 Usage: python verify-completeness.py /path/to/COMP5911_CourseWork_code_26.zip
 Builds live in a temporary directory. Uses the starter's bundled JUnit JAR.
 """
@@ -14,6 +17,11 @@ import tempfile
 import zipfile
 
 repo = Path(__file__).resolve().parents[2]
+
+if (repo / 'src/Rectangle.java').read_bytes() != subprocess.check_output(
+        ['git', 'show', '259e8cd5de0583524c217079022867a2853cb791:src/Rectangle.java'], cwd=repo):
+    raise SystemExit('Historical corrected-production check; use the clarification scripts for the current testing-only submission.')
+
 starter = Path(sys.argv[1]).resolve()
 logs = Path(__file__).resolve().parent
 changed = ['Rectangle.java', 'Sprite.java', 'RectangleTest.java', 'SpriteTest.java']

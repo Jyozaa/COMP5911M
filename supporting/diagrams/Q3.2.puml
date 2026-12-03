@@ -22,11 +22,11 @@ skinparam noteBorderColor #AAAAAA
 hide footbox
 
 title Q3.2 - One game-loop callback
-participant "gameLoop: Timer" as timer
-participant "placePipeTimer: Timer" as placement
-participant "game: FlappyBird" as game
 participant "bird: Sprite" as bird
 participant "pipe: Pipe" as pipe
+participant "game: FlappyBird" as game
+participant "placePipeTimer: Timer" as placement
+participant "gameLoop: Timer" as timer
 
 timer -> game: actionPerformed(e)
 activate game
@@ -38,12 +38,13 @@ game -> bird: shift(0, birdVelocityY)
 activate bird
 bird --> game
 deactivate bird
-rnote over game, bird
-  if (bird.topLeftY < 0) bird.topLeftY = 0
-  if (bird.topLeftY > props.frameHeight - props.birdHeight)
-      gameOver = true
-  birdVelocityY += props.gravity
-end rnote
+opt bird.topLeftY < 0
+    rnote over game: bird.topLeftY = 0
+end
+opt bird.topLeftY > props.frameHeight - props.birdHeight
+    rnote over game: gameOver = true
+end
+rnote over game: birdVelocityY += props.gravity
 game --> game
 deactivate game
 
@@ -62,7 +63,9 @@ loop for (Pipe pipe : pipes)
     end rnote
     bird --> game: xOverlap && yOverlap
     deactivate bird
-    rnote right of game: If true was returned: gameOver = true
+    opt intersects(pipe) returned true
+        rnote over game: gameOver = true
+    end
     opt !pipe.passed && (bird.topLeftX > pipe.topLeftX + pipe.width)
         rnote over game, pipe
           score += 0.5

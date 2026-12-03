@@ -1,0 +1,186 @@
+Compile: javac -cp junit-platform-console-standalone-1.9.3.jar App.java Drawable.java FlappyBird.java GameProps.java Moveable.java Pipe.java Rectangle.java RectangleTest.java Sprite.java SpriteTest.java -d target
+Compile exit: 0
+Test: java -Djava.awt.headless=true -jar junit-platform-console-standalone-1.9.3.jar --class-path target --scan-class-path --disable-ansi-colors --reports-dir reports
+Test exit: 1
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+╷
+├─ JUnit Jupiter ✔
+├─ JUnit Vintage ✔
+│  ├─ SpriteTest ✔
+│  │  ├─ repeatedShift ✔
+│  │  ├─ oppositeShift ✔
+│  │  ├─ verticalShift ✔
+│  │  ├─ demonstrationOutput ✘ 
+│  │  │        Expected: is "Test sprite\nSprite test pass\n"
+│  │  │             but: was "Test sprite\nSprite test pass\nSprite test fail\n"
+│  │  ├─ zeroShift ✔
+│  │  ├─ shift ✔
+│  │  ├─ horizontalShift ✔
+│  │  ├─ shiftedIntersection ✘ 
+│  │  │        Expected: is <true>
+│  │  │             but: was <false>
+│  │  ├─ creation ✔
+│  │  ├─ drawing ✔
+│  │  └─ shiftFromPosition ✔
+│  └─ RectangleTest ✔
+│     ├─ separateVertically ✔
+│     ├─ rangeOutside ✔
+│     ├─ stringConversion ✔
+│     ├─ bottomRightCorner ✔
+│     ├─ horizontalEdge ✔
+│     ├─ corner ✘ box0 intersects box1
+│     │        Expected: is <true>
+│     │             but: was <false>
+│     ├─ rangeBounds ✔
+│     ├─ rangeInside ✔
+│     ├─ identicalRectangles ✔
+│     ├─ partialHorizontalOverlap ✔
+│     ├─ verticalEdge ✘ box0 intersects box1
+│     │        Expected: is <true>
+│     │             but: was <false>
+│     ├─ partialVerticalOverlap ✘ box0 intersects box1
+│     │        Expected: is <true>
+│     │             but: was <false>
+│     ├─ negativeCoordinates ✘ box0 intersects box1
+│     │        Expected: is <true>
+│     │             but: was <false>
+│     ├─ intersection ✔
+│     ├─ containment ✔
+│     ├─ separateHorizontally ✔
+│     ├─ crossIntersection ✔
+│     ├─ smallIntersection ✘ box0 intersects box1
+│     │        Expected: is <true>
+│     │             but: was <false>
+│     └─ creation ✔
+└─ JUnit Platform Suite ✔
+
+Failures (7):
+  JUnit Vintage:SpriteTest:demonstrationOutput
+    MethodSource [className = 'SpriteTest', methodName = 'demonstrationOutput', methodParameterTypes = '']
+    => java.lang.AssertionError: 
+Expected: is "Test sprite\nSprite test pass\n"
+     but: was "Test sprite\nSprite test pass\nSprite test fail\n"
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:8)
+       SpriteTest.demonstrationOutput(SpriteTest.java:132)
+       java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+       org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+       org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+       org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+       org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+       [...]
+  JUnit Vintage:SpriteTest:shiftedIntersection
+    MethodSource [className = 'SpriteTest', methodName = 'shiftedIntersection', methodParameterTypes = '']
+    => java.lang.AssertionError: 
+Expected: is <true>
+     but: was <false>
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:8)
+       SpriteTest.shiftedIntersection(SpriteTest.java:95)
+       java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+       org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+       org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+       org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+       org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+       [...]
+  JUnit Vintage:RectangleTest:corner
+    MethodSource [className = 'RectangleTest', methodName = 'corner', methodParameterTypes = '']
+    => java.lang.AssertionError: box0 intersects box1
+Expected: is <true>
+     but: was <false>
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+       RectangleTest.checkIntersection(RectangleTest.java:135)
+       RectangleTest.corner(RectangleTest.java:116)
+       java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+       org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+       org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+       org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+       org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+       [...]
+  JUnit Vintage:RectangleTest:verticalEdge
+    MethodSource [className = 'RectangleTest', methodName = 'verticalEdge', methodParameterTypes = '']
+    => java.lang.AssertionError: box0 intersects box1
+Expected: is <true>
+     but: was <false>
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+       RectangleTest.checkIntersection(RectangleTest.java:135)
+       RectangleTest.verticalEdge(RectangleTest.java:110)
+       java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+       org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+       org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+       org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+       org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+       [...]
+  JUnit Vintage:RectangleTest:partialVerticalOverlap
+    MethodSource [className = 'RectangleTest', methodName = 'partialVerticalOverlap', methodParameterTypes = '']
+    => java.lang.AssertionError: box0 intersects box1
+Expected: is <true>
+     but: was <false>
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+       RectangleTest.checkIntersection(RectangleTest.java:135)
+       RectangleTest.partialVerticalOverlap(RectangleTest.java:61)
+       java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+       org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+       org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+       org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+       org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+       [...]
+  JUnit Vintage:RectangleTest:negativeCoordinates
+    MethodSource [className = 'RectangleTest', methodName = 'negativeCoordinates', methodParameterTypes = '']
+    => java.lang.AssertionError: box0 intersects box1
+Expected: is <true>
+     but: was <false>
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+       RectangleTest.checkIntersection(RectangleTest.java:135)
+       RectangleTest.negativeCoordinates(RectangleTest.java:123)
+       java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+       org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+       org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+       org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+       org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+       [...]
+  JUnit Vintage:RectangleTest:smallIntersection
+    MethodSource [className = 'RectangleTest', methodName = 'smallIntersection', methodParameterTypes = '']
+    => java.lang.AssertionError: box0 intersects box1
+Expected: is <true>
+     but: was <false>
+       org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+       RectangleTest.checkIntersection(RectangleTest.java:135)
+       RectangleTest.smallIntersection(RectangleTest.java:77)
+       java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+       org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+       org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+       org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+       org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+       [...]
+
+Test run finished after 86 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        30 tests found           ]
+[         0 tests skipped         ]
+[        30 tests started         ]
+[         0 tests aborted         ]
+[        23 tests successful      ]
+[         7 tests failed          ]
+

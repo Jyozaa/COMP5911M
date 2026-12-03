@@ -1,5 +1,5 @@
 Source: COMP5911_CourseWork_code_26.zip → src/FlappyBird.java
-Location: ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections
+Location: ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission
 Numbers below are generated page-text indexes or original Java source indexes, as specified above.
 
 010: public class FlappyBird extends JPanel implements ActionListener, KeyListener, Drawable{

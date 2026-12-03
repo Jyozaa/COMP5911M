@@ -26,10 +26,14 @@ The detailed final UML mapping is in [diagram-reading-guide.md](diagram-reading-
 
 The coursework brief/Gradescope define what to answer. Lectures 2–3 establish class notation. Lecture 3 page 25 and Exercise 1 page 1 establish method-sequence scope and visual style. Lecture 5 page 7 is the worked selective class diagram. Lecture 8 page 19 supplies a further sequence example with typed objects and executions. These take precedence over the supplementary specification.
 
-The guide identifies exact evidence for every convention and every source-specific field/message. Supplementary-only rows are marked explicitly. Java declarations and original control flow are authoritative for the actual game. Modified Q1.2 production code is not the basis of either UML diagram.
+The guide identifies exact evidence for every convention and every source-specific field/message. Supplementary-only rows are marked explicitly. Java declarations and original control flow are authoritative for the actual game. The final testing-only Q1.2 submission also uses that original production code; a temporary corrected copy is diagnostic evidence only.
 
 ## Later-week survey
 
 Weeks 7–10 were reviewed for additional relevant modelling material. Lecture 13 page 10 describes architectural shape. Lecture 15 page 10, “Example Closed Layers”, explicitly labels its arrows data/control flow rather than UML structure. Lecture 17 page 10 discusses dataflow scheduling. Lecture 18 page 11 and Lecture 19 page 3 concern wider deployment architecture. None justifies adding architectural patterns or unrelated arrows to the coursework diagrams.
 
 The survey is a relevance check, not a claim that every slide is a UML lesson. No external tutorial was used. Actual nested Java examples were inspected rather than assuming that an illustrative name existed in an archive: GameCharacter/Weapon's pertinent code is on Lecture 7 pages 15–16; Lect07Examples.zip contains different UI examples.
+
+## Separate lecturer clarification
+
+The [user-supplied discussion-board quotations](lecturer-clarifications.md) permit original-code test failures, optional main methods and conditional/loop components where useful. They are assessment evidence outside Archive.zip. No post URL/date/identifier was provided. Permission for conditions is distinct from the supplementary specification defining precise opt syntax.

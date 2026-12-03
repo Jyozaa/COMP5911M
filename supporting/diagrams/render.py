@@ -4,7 +4,7 @@
 Requires Java, a local PlantUML JAR, CairoSVG and PyMuPDF.
 Usage: python render.py /path/to/plantuml.jar [Q3.1 Q3.2]
 The small SVG adjustments reproduce the lecture's text conventions and keep
-condition labels clear of timelines without erasing their enclosing borders.
+message/condition labels clear of timelines without erasing their enclosing borders.
 """
 from pathlib import Path
 import re
@@ -57,6 +57,13 @@ def lecture_sequence_style(svg):
     frames = [element for element in svg.iter(SVG + "rect")
               if element.get("fill") == "none"]
     guards = []
+    messages = []
+    message_labels = {
+        "actionPerformed(e)", "move()", "moveBird()",
+        "shift(0, birdVelocityY)", "movePipes()",
+        "shift(pipeVelocityX, 0)", "intersects(pipe)",
+        "xOverlap && yOverlap", "repaint()", "stop()",
+    }
     for parent in list(svg.iter()):
         for child in list(parent):
             text = "".join(child.itertext())
@@ -64,6 +71,9 @@ def lecture_sequence_style(svg):
                     text.startswith("[") and text.endswith("]"):
                 parent.remove(child)
                 guards.append(child)
+            elif child.tag == SVG + "text" and text in message_labels:
+                parent.remove(child)
+                messages.append(child)
     layer = ET.SubElement(svg.getroot(), SVG + "g")
     for text in guards:
         x = float(text.get("x"))
@@ -90,6 +100,18 @@ def lecture_sequence_style(svg):
             "fill": "white", "stroke": "none",
         })
         layer.append(text)
+    for text in messages:
+        # A call may cross an idle participant. Keep its label clear of that
+        # lifeline, with a small knockout that stays above the message shaft.
+        x = float(text.get("x"))
+        y = float(text.get("y"))
+        size = float(text.get("font-size"))
+        ET.SubElement(layer, SVG + "rect", {
+            "x": str(x - 1), "y": str(y - size),
+            "width": str(float(text.get("textLength")) + 2),
+            "height": str(size * 1.15), "fill": "white", "stroke": "none",
+        })
+        layer.append(text)
 
 
 with tempfile.TemporaryDirectory(prefix="cw1-diagrams-") as temporary:
@@ -101,7 +123,8 @@ with tempfile.TemporaryDirectory(prefix="cw1-diagrams-") as temporary:
     ], check=True)
     jobs = [
         ("Q3.1.pdf", "Q3_1.svg", (1190.55, 841.89), lecture_class_style),
-        ("Q3.2.pdf", "Q3_2.svg", (1190.55, 841.89), lecture_sequence_style),
+        # Taller canvas preserves legible type around the independent options.
+        ("Q3.2.pdf", "Q3_2.svg", (1050, 1100), lecture_sequence_style),
     ]
     for filename, diagram, size, adjust in jobs:
         if filename[:-4] not in selected:

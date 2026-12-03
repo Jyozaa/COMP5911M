@@ -1,0 +1,94 @@
+{
+  "java": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+  "production_sources_byte_identical_to_starter": true,
+  "tests_byte_identical_to_baseline": true,
+  "zip_entries": [
+    "RectangleTest.java",
+    "SpriteTest.java"
+  ],
+  "zip_sources_byte_identical": true,
+  "zip_sha256": "b8bbac81c7d471b3df98cb6716d9793548542df3c2d5478427cf896b2299a37b",
+  "expected_failure_names": [
+    "RectangleTest.corner",
+    "RectangleTest.negativeCoordinates",
+    "RectangleTest.partialVerticalOverlap",
+    "RectangleTest.smallIntersection",
+    "RectangleTest.verticalEdge",
+    "SpriteTest.demonstrationOutput",
+    "SpriteTest.shiftedIntersection"
+  ],
+  "builds": {
+    "original": {
+      "compile_exit": 0,
+      "test_exit": 1,
+      "found": 30,
+      "skipped": 0,
+      "started": 30,
+      "aborted": 0,
+      "successful": 23,
+      "failed": 7,
+      "known_failures": {
+        "SpriteTest.shiftedIntersection": " Expected: is <true>      but: was <false>",
+        "RectangleTest.smallIntersection": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.verticalEdge": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "SpriteTest.demonstrationOutput": " Expected: is \"Test sprite\\nSprite test pass\\n\"      but: was \"Test sprite\\nSprite test pass\\nSprite test fail\\n\"",
+        "RectangleTest.partialVerticalOverlap": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.corner": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.negativeCoordinates": "box0 intersects box1 Expected: is <true>      but: was <false>"
+      },
+      "unexpected_failures": []
+    },
+    "working": {
+      "compile_exit": 0,
+      "test_exit": 1,
+      "found": 30,
+      "skipped": 0,
+      "started": 30,
+      "aborted": 0,
+      "successful": 23,
+      "failed": 7,
+      "known_failures": {
+        "SpriteTest.shiftedIntersection": " Expected: is <true>      but: was <false>",
+        "RectangleTest.smallIntersection": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.verticalEdge": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "SpriteTest.demonstrationOutput": " Expected: is \"Test sprite\\nSprite test pass\\n\"      but: was \"Test sprite\\nSprite test pass\\nSprite test fail\\n\"",
+        "RectangleTest.partialVerticalOverlap": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.corner": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.negativeCoordinates": "box0 intersects box1 Expected: is <true>      but: was <false>"
+      },
+      "unexpected_failures": []
+    },
+    "zip": {
+      "compile_exit": 0,
+      "test_exit": 1,
+      "found": 30,
+      "skipped": 0,
+      "started": 30,
+      "aborted": 0,
+      "successful": 23,
+      "failed": 7,
+      "known_failures": {
+        "SpriteTest.shiftedIntersection": " Expected: is <true>      but: was <false>",
+        "RectangleTest.smallIntersection": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.verticalEdge": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "SpriteTest.demonstrationOutput": " Expected: is \"Test sprite\\nSprite test pass\\n\"      but: was \"Test sprite\\nSprite test pass\\nSprite test fail\\n\"",
+        "RectangleTest.partialVerticalOverlap": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.corner": "box0 intersects box1 Expected: is <true>      but: was <false>",
+        "RectangleTest.negativeCoordinates": "box0 intersects box1 Expected: is <true>      but: was <false>"
+      },
+      "unexpected_failures": []
+    },
+    "temporary-corrected": {
+      "compile_exit": 0,
+      "test_exit": 0,
+      "found": 30,
+      "skipped": 0,
+      "started": 30,
+      "aborted": 0,
+      "successful": 30,
+      "failed": 0,
+      "known_failures": {},
+      "unexpected_failures": []
+    }
+  }
+}

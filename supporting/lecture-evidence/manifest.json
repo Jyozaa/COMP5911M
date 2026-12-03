@@ -301,7 +301,7 @@
     },
     "coursework-Rectangle.txt": {
       "source": "COMP5911_CourseWork_code_26.zip → src/Rectangle.java",
-      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission",
       "ranges": [
         [
           8,
@@ -312,55 +312,55 @@
           112
         ]
       ],
-      "sha256": "0a6b0d48a5b423669cbd32893a58ebe0241ca47f90faa8fbba0c5c26bc35e876"
+      "sha256": "a19f2eac97b45da0f00e45a52f64600e5d86ea930499613cf3761c3ebadf2393"
     },
     "coursework-Sprite.txt": {
       "source": "COMP5911_CourseWork_code_26.zip → src/Sprite.java",
-      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission",
       "ranges": [
         [
           4,
           49
         ]
       ],
-      "sha256": "de2567778293e1bcceca721e51941c3a0afc5267b1ef08b5f0ff7b707430a775"
+      "sha256": "70812e5e633cd2793820117473abbd27cccb82606b7cd3cb0d5611f048264f5c"
     },
     "coursework-Pipe.txt": {
       "source": "COMP5911_CourseWork_code_26.zip → src/Pipe.java",
-      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission",
       "ranges": [
         [
           4,
           27
         ]
       ],
-      "sha256": "0e9e61eb5e30a705f27d05ac59a02d636fb0950fed55f569e306457e40117cc1"
+      "sha256": "ed28b37ead4fb5095495b6b8f132f57e99703a7fdd2e3b0687d4c609b8d65ee3"
     },
     "coursework-Drawable.txt": {
       "source": "COMP5911_CourseWork_code_26.zip → src/Drawable.java",
-      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission",
       "ranges": [
         [
           4,
           11
         ]
       ],
-      "sha256": "b864f844e4d002c5b401dbbbe939548c034c844d24435ac32660ee3244aab8a8"
+      "sha256": "9bff7716b5b6ca41c0f65a58cc76f4e4065bc071cafae8a40602db7c63c8f4c1"
     },
     "coursework-Moveable.txt": {
       "source": "COMP5911_CourseWork_code_26.zip → src/Moveable.java",
-      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission",
       "ranges": [
         [
           5,
           12
         ]
       ],
-      "sha256": "a5d50a7bc3a4e4509209e3960d753aefe84155e78daa658fc6b32e410f735242"
+      "sha256": "87487a0be1bd0b3647eeb13057242b96b9c9973a22d963dd0441e4587911233a"
     },
     "coursework-FlappyBird.txt": {
       "source": "COMP5911_CourseWork_code_26.zip → src/FlappyBird.java",
-      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission",
       "ranges": [
         [
           10,
@@ -379,7 +379,7 @@
           183
         ]
       ],
-      "sha256": "3e0829ed11749e059dc608bcb1026bcb6785e7c566d77cc542fb7cd6bbf995b7"
+      "sha256": "ab6e16d2f2acce42159d9cf6ea02f9c756832e027401de044511d2f65e9c3272"
     },
     "lecture-Rectangle.txt": {
       "source": "Archive.zip → WEEK 1/Lect02_sample.zip → Lect02_sample/pic2/Rectangle.java",

@@ -74,7 +74,7 @@ for name,ranges in {
 }.items():
     member='src/'+name+'.java'
     save('coursework-'+name+'.txt', 'COMP5911_CourseWork_code_26.zip → '+member,
-         'ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections',
+         'ORIGINAL supplied Java; numbers are original physical source line numbers; used by the testing-only submission',
          starter.read(member).decode('utf-8').splitlines(),ranges)
 
 nested = [

@@ -1,0 +1,81 @@
+{
+  "numbered_extracts": 40,
+  "original_lines_checked": 739,
+  "supporting_links_checked": 124,
+  "linked_initial_ranges_checked": 54,
+  "guide_reference_table_rows": 40,
+  "word_counts": {
+    "Q1.1": 246,
+    "Q2": 316,
+    "Q3.3": 89
+  },
+  "pdfs": {
+    "Q3.1": {
+      "pages": 1,
+      "size_points": [
+        1190.550048828125,
+        841.8900146484375
+      ],
+      "font_sizes": [
+        13.4,
+        15.3,
+        17.2
+      ],
+      "metadata": {
+        "format": "PDF 1.7",
+        "title": "Q3.1 - Lecture-style UML",
+        "author": "",
+        "subject": "Original supplied Java code",
+        "keywords": "",
+        "creator": "",
+        "producer": "",
+        "creationDate": "",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      },
+      "sha256": "1f678b6f467c51801948f45aeff901b642d744e0ce4256293c52c913b75fd3e1"
+    },
+    "Q3.2": {
+      "pages": 1,
+      "size_points": [
+        1050.0,
+        1100.0
+      ],
+      "font_sizes": [
+        13.2,
+        15.1
+      ],
+      "metadata": {
+        "format": "PDF 1.7",
+        "title": "Q3.2 - Lecture-style UML",
+        "author": "",
+        "subject": "Original supplied Java code",
+        "keywords": "",
+        "creator": "",
+        "producer": "",
+        "creationDate": "",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      },
+      "sha256": "fdea51fdfdfcadb1226e5295899a85b24ad2e8182227e29291690d069c53f9ed"
+    }
+  },
+  "six_submission_files_only": true,
+  "production_sources_byte_identical_to_starter": true,
+  "starter_matches_preserved_original": true,
+  "jar_matches_starter": true,
+  "zip_sources_byte_identical": true,
+  "protected_files_unchanged": [
+    "src/RectangleTest.java",
+    "src/SpriteTest.java",
+    "answers/Q3.1.pdf",
+    "supporting/diagrams/Q3.1.puml",
+    "answers/Q3.3.md"
+  ],
+  "sequence_calls": 10,
+  "sequence_replies": 7,
+  "sequence_options": 5,
+  "all_30_tests_preserved": true
+}

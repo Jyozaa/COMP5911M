@@ -1,6 +1,12 @@
 # Final review and assessment compliance
 
-Reviewed 3 December 2026 against the required baseline `942c2064b462b7bfd1ff1c299469b4932147b117` (`improvement pass`). HEAD matched that commit and the working tree was clean before this work. No push, merge or submission was performed.
+Reviewed 3 December 2026 against the required baseline `259e8cd5de0583524c217079022867a2853cb791` (`temp`). HEAD matched that commit and the working tree was clean before this work. No push, merge or submission was performed.
+
+## Lecturer clarification and final decision
+
+The [separate lecturer-Q&A record](lecturer-clarifications.md) quotes the user-supplied discussion-board statements. Original bugs may remain and tests may fail; no bonus is awarded for fixes. Main methods are optional. Conditional/loop components may be used where needed. No post URL/date/identifier was supplied or invented.
+
+Following the user's preference, Rectangle.java and Sprite.java are restored exactly to the verified starter. All 30 tests remain byte-identical to the baseline. The submission contains only the two added test classes. Known failures expose original bugs and are permitted by the clarification; there are no unexpected failures. Previous corrected-code results are historical or explicitly temporary diagnostic evidence.
 
 ## Requirements and source hierarchy
 
@@ -10,24 +16,26 @@ The brief gives correctness, clarity/relevance and completeness as criteria (pag
 
 The brief contains blacked-out sections. They were not recovered or guessed. Any academic-integrity permission or declaration rule hidden there remains unverified; the student should check the unredacted university instructions. This is a source limitation, not an inferred additional approval workflow. The live submission portal was not used.
 
-Archive.zip was freshly extracted to a temporary directory. All 12 nested ZIPs were opened, exposing 107 Java files. Relevant original Java examples were read directly, including the JUnit 4 exercise-3 tests and the Money/lecture-05 fixtures. Relevant lecture pages were read as text and their actual diagrams inspected. The PowerPoint was inspected using its original text boxes and a macOS Quick Look visual preview, with slide 5/7 content checked against the source. Preview typography is not treated as authoritative UML evidence.
+The previous completeness review freshly extracted Archive.zip to a temporary directory. All 12 nested ZIPs were opened, exposing 107 Java files. Relevant original Java examples were read directly, including the JUnit 4 exercise-3 tests and the Money/lecture-05 fixtures. Relevant lecture pages were read as text and their actual diagrams inspected. The PowerPoint was inspected using its original text boxes and a macOS Quick Look visual preview, with slide 5/7 content checked against the source. Preview typography is not treated as authoritative UML evidence.
 
 Weeks 1–6 provide the relevant modelling/testing/design material. Weeks 7–10 were surveyed for additional conventions. Architecture and dataflow examples were not mistaken for new class/sequence notation. Lecture 15 page 10 explicitly distinguishes its flow arrows from UML structure. Lecture 8 page 19 provides useful additional direct evidence for dashed lifelines and execution bars.
 
 The mandatory [diagram reading guide](diagram-reading-guide.md) contains the detailed final-diagram walkthrough and exact reference mapping. [Evidence extracts](lecture-evidence/README.md) preserve original wording and distinguish generated PDF text indexes from original Java source lines. Supplementary UML is used only where the short lecture examples do not establish the precise reply/nested-execution/optional-fragment conventions.
 
+The targeted pass reopened Lecture 3 page 25, Lecture 8 page 19 and Exercise 1 page 1 directly from Archive.zip and visually inspected them. Brief pages 2–4 and Gradescope pages 3–5 were rechecked. The retained numbered evidence and original Java references remain applicable.
+
 ## Final deliverables
 
 | Question | Marks | Required format / limit | Final result |
 | --- | ---: | --- | --- |
-| Q1.1 | 15 | Text, maximum 250 words | 240 words; specific original defects, executable expectations and safe-refactoring distinction |
-| Q1.2 | 25 | Added/modified Java source ZIP | 30 tests pass; clean ZIP reconstruction also passes |
-| Q2 | 15 | Text, maximum 350 words | 311 words; concrete platform generation/scoring and coherent Strategy transitions |
+| Q1.1 | 15 | Text, maximum 250 words | 246 words; specific original defects, executable expectations and safe-refactoring distinction |
+| Q1.2 | 25 | Added/modified Java source ZIP | 30 tests execute: 23 pass, 7 known original-code failures; clean ZIP agrees |
+| Q2 | 15 | Text, maximum 350 words | 316 words; concrete platform generation/scoring and coherent Strategy transitions |
 | Q3.1 | 20 | UML PDF | Five types; four correct relationships; all declared fields/instance operations plus constructors |
 | Q3.2 | 20 | UML PDF | Single-page original callback trace; ten calls plus seven explicit replies |
 | Q3.3 | 5 | Text recommendation, maximum 100 words | 89 words; Adequate, grounded in original-code weaknesses and reusable abstractions |
 
-Counts use whitespace-separated words including the opening recommendation. Counts include the opening recommendation; technical punctuation is retained. No predicted marks or invented detailed rubric is given.
+Counts use whitespace-separated words including the opening recommendation; technical punctuation is retained. No predicted marks or invented detailed rubric is given.
 
 ## Q1.1: existing tests and improvements
 
@@ -47,44 +55,55 @@ Counts use whitespace-separated words including the opening recommendation. Coun
 
 **Teaching evidence:** `WEEK 2/ASE_Lect04.pdf`, pages 5 (refactoring), 9 (JUnit 4), 12 (Four As), 14 (Hamcrest); `WEEK 3/ASE_Lect06.pdf`, pages 4/7 (definition/two hats). Exact short extracts are in lecture-evidence. Tests were compared with the actual nested examples, not inferred from slide headings.
 
-**Improvement and reason:** Replaced part of the detailed case inventory with the explicit executable-expectation/regression/refactoring link; naturally included the meaningful new cases. Preserved all original defect analysis. Correctness claims are source-supported, prose is connected and every proposed testing family is implemented. **Uncertainty:** no unresolved technical issue; institution-specific hidden requirements remain outside available evidence.
+**Improvement and reason:** Retained the technical analysis and all testing proposals. Clarified isolation of automated test logic while original demonstrations remain. The final paragraph now says tests expose original defects and guide future corrections; it no longer claims Q1.2 fixes them. Behaviour-changing correction remains distinct from subsequent behaviour-preserving refactoring. Every testing family is implemented. **Uncertainty:** no unresolved technical issue; institution-specific hidden requirements remain outside available evidence.
 
 ## Q1.2: implemented testing
 
 **Actual question:** “Extend the provided codebase so it implements the improved testing functionality you described in 1.1.” Brief page 3; Gradescope page 3. **25 marks; ZIP containing every added/modified class source.** [Source ZIP](../answers/Q1.2.zip).
 
-| Individual requirement | Implementation / evidence |
+| Individual requirement | Final implementation / evidence |
 | --- | --- |
-| Preserve correct production fixes | Rectangle second Y term remains `lhs.topLeftY`; Sprite checks both coordinates and uses else. Neither production source was changed during this pass. |
-| Preserve inclusive contact | valueInRange remains inclusive; horizontal/vertical edges and corner tests pass. |
-| Use separate repeatable tests | RectangleTest has 19 tests; SpriteTest has 11. Both have fresh @Before fixtures and independent expected values. |
-| Symmetry | checkIntersection(Rectangle, boolean) checks both operand orders in all Rectangle intersection scenarios. |
-| Meaningful crossing case | crossIntersection uses horizontal `(0,4,10,2)` and vertical `(4,0,2,10)` strips. Neither contains a corner of the other; guards against a corner-only algorithm. |
-| Small positive overlap | smallIntersection uses `(9,9,10,10)` against the `(0,0,10,10)` fixture. The 1×1 overlap complements exact-contact and one-unit-gap cases. |
-| Non-zero starting position | shiftFromPosition moves image-bearing `(-3,5,7,9)` by `(5,-9)` to `(2,-4)`, checking both coordinates plus size and identity. |
-| Appropriate helper reuse | Crossing and small overlap reuse the actual symmetry helper. The position helper assumes 10×10, so the 7×9 case uses direct assertions rather than misusing it. |
-| Preserved earlier coverage | Creation/derived corners/range/string; contact/separation; opposite/zero/repeated shifts; inherited collision; actual drawing pixels; exact demonstration output. |
-| Lecturer's test style | Public TypeTest/public void @Test methods; concise camelCase behaviour names; Hamcrest is/sameInstance; static assertion imports first. JUnit 4 @Before follows Lecture 4 page 9 and adapts the Jupiter fixture examples. |
-| Existing compilation environment | Supplied JAR and README javac/ConsoleLauncher approach; no build framework or new dependency. Four-space declaration-line braces retain the starter's style. |
-| Change comments | Existing production comments identify corrections; test-class Javadocs identify Q1.2 additions and valid-domain assumptions. |
-| Resource handling | Drawing releases Graphics; output test restores System.out and closes the captured stream in finally. |
-| Independent ZIP verification | Only four root Java entries; byte-identical to src; clean starter overwritten with the ZIP compiles and passes all tests. |
+| Testing-only approach | Rectangle.java and Sprite.java restored byte-for-byte from the starter, verified against preserved original source. All eight working production classes now equal the starter. |
+| Preserve improved tests | RectangleTest has 19 tests; SpriteTest has 11. Every byte equals the reviewed baseline test source. No assertion weakened, ignored or suppressed. |
+| Normal/negative/boundary coverage | Existing containment and separation; exact contact; crossing rectangles without contained corners; 1×1 overlap; negative coordinates; all helper tests retained. |
+| Symmetry | checkIntersection(Rectangle, boolean) retains assertions in both operand orders. Assertions fail normally when an original defect is exposed. |
+| Sprite movement/invariants | Both axes; opposite/zero/single-axis/repeated movement; non-zero start with 7×9 size and image identity; inherited collision and actual drawing pixels. |
+| Demonstration regression | Exact expected output deliberately rejects the original contradictory success/failure output. |
+| Lecturer's coding style | JUnit 4 @Before/@Test, public void test methods, concise camelCase names and static Hamcrest is/sameInstance imports. Existing four-space starter conventions preserved. |
+| Valid contract and fixtures | Fresh fixtures; ordinary coordinates and sizes without overflow; no new invalid-input or exception contract. |
+| Resource handling | Graphics disposed and System.out restored with finally. |
+| Change comments | Test-class Javadocs identify Q1.2 additions. Original production comments remain unchanged; no bug-fix comments are added to unchanged classes. |
+| Packaging | Exactly RectangleTest.java and SpriteTest.java at ZIP root, each byte-identical to src. No original class, corrected copy, library or compiled file. |
+| Reproducibility | Complete fresh-project compilation and execution for the original, working, ZIP-reconstructed and temporarily corrected projects. |
 
-**Proposals assessed:** separateDiagonally was not added. Existing one-axis-separated cases already test the false branch of each independent overlap requirement. A both-axes-separated case adds less information than the three selected scenarios. No arbitrary invalid-input exception or integer-overflow contract was introduced. No production redesign was made.
+The previously considered separateDiagonally test remains omitted because independent one-axis separation cases already cover the necessary false branches. No new test or redesign was introduced in this pass. crossIntersection, smallIntersection and shiftFromPosition remain unchanged.
 
 **Actual execution, Java 21.0.11:**
 
-| Project under test | Compile exit | Found / started | Passed | Failed | Skipped / aborted | Test exit |
-| --- | ---: | --- | ---: | ---: | --- | ---: |
-| Unchanged original starter + final tests | 0 | 30 / 30 | 23 | 7 | 0 / 0 | 1 |
-| Corrected working sources | 0 | 30 / 30 | 30 | 0 | 0 / 0 | 0 |
-| Clean starter + final submission ZIP | 0 | 30 / 30 | 30 | 0 | 0 / 0 | 0 |
+| Project under test | Compile exit | Found / started | Passed | Known failures | Unexpected failures | Skipped / aborted | Test exit |
+| --- | ---: | --- | ---: | ---: | ---: | --- | ---: |
+| Original starter + final tests | 0 | 30 / 30 | 23 | 7 | 0 | 0 / 0 | 1 |
+| Working testing-only project | 0 | 30 / 30 | 23 | 7 | 0 | 0 / 0 | 1 |
+| Clean starter + final ZIP | 0 | 30 / 30 | 23 | 7 | 0 | 0 / 0 | 1 |
+| Temporarily corrected copy, excluded from submission | 0 | 30 / 30 | 30 | 0 | 0 | 0 / 0 | 0 |
 
-The seven original-code failures are partialVerticalOverlap, smallIntersection, verticalEdge, corner, negativeCoordinates, shiftedIntersection and demonstrationOutput. They demonstrate detection of actual original behaviour rather than unresolved submission failures. Tests do not establish full-game deployment readiness.
+**Each expected failure was confirmed by actual execution:**
 
-Current logs: [original](test-results/completeness-original.txt), [corrected](test-results/completeness-corrected.txt), [ZIP reconstruction](test-results/completeness-zip.txt), [summary](test-results/completeness-summary.json). The [verification script](test-results/verify-completeness.py) builds in temporary directories and regenerates/checks the ZIP. Older 27-test logs remain historical evidence only.
+| Expected failing test | Correct expectation versus actual result | Verified original-code cause |
+| --- | --- | --- |
+| RectangleTest.partialVerticalOverlap | True expected, false returned for `(0,0,10,10)` against `(0,5,10,10)` | Y ranges overlap at 5–10, but neither this.topLeftY=0 nor lhs.bottomRightY()=15 passes the original selected range check. The second term should test the other top edge to detect this overlap. |
+| RectangleTest.smallIntersection | True expected, false returned for `(0,0,10,10)` against `(9,9,10,10)` | The overlap is 1×1 at 9–10 on both axes. The original second Y term tests 19 against 0–10 and misses it. |
+| RectangleTest.verticalEdge | True expected, false returned for the first contact case `(0,10,10,10)` against the fixture | Contact at Y=10 is inclusive under valueInRange. The original second term checks the other bottom 20 rather than its top 10, so Y overlap is false. |
+| RectangleTest.corner | True expected, false returned for the first case `(10,10,10,10)` against the fixture | X contact at 10 is recognised; Y contact at 10 is missed by the same erroneous bottom-edge comparison. |
+| RectangleTest.negativeCoordinates | True expected, false returned for `(-10,-10,8,8)` against `(-5,-5,8,8)` | Both axes overlap from -5 to -2. The original Y terms check this top -10 against -5–3 and the other's bottom 3 against -10–-2; both are false. |
+| SpriteTest.shiftedIntersection | True expected, false returned after shifting the bird to `(0,10,10,10)` against `(0,15,10,10)` | Inherited Rectangle.intersects misses the Y overlap 15–20 because it checks the other bottom 25 against 10–20. Sprite.shift itself performs the correct movement. |
+| SpriteTest.demonstrationOutput | Expected title plus success; actual output additionally contains `Sprite test fail` | Sprite.main has a bare block instead of else after its X-only success check. A correct shift therefore prints both outcomes. The missing Y check is an additional weakness in the original demonstration, not a failure of Sprite.shift. |
 
-**ZIP entries:** Rectangle.java; Sprite.java; RectangleTest.java; SpriteTest.java. No unchanged class, compiled file or library is archived. Original untouched sources and the supplied JAR were compared with the downloaded starter; the final build needs that starter as intended by the upload requirement. **Uncertainty:** no unresolved test failure; the unredacted brief's exact external lab JDK version is not visible. No unsupported environment guarantee is made.
+Original source basis: [Rectangle](lecture-evidence/coursework-Rectangle.txt) 56–74 and [Sprite](lecture-evidence/coursework-Sprite.txt) 33–48. The expected overlap follows the coordinates and inclusive valueInRange boundaries, independently of the erroneous expression. Applying only the previously verified production corrections in a disposable copy makes all 30 tests pass, supporting the diagnosis. That temporary copy is deleted by the verification script and never placed in src or answers.
+
+Current evidence: [working](test-results/clarification-working.txt), [original](test-results/clarification-original.txt), [ZIP reconstruction](test-results/clarification-zip.txt), [temporary diagnostic copy](test-results/clarification-temporary-corrected.txt), [summary](test-results/clarification-summary.json), [verification script](test-results/verify-clarification.py). Logs prefixed completeness- or final- and earlier before/after/refinement results are historical, not current submission outcomes.
+
+**Correctness and completeness:** The seven failures are genuine original-code defects exposed by correct assertions, not a defective submission under the lecturer's clarification. No unexpected failures remain. Correcting supplied bugs is optional, so passing every test is not imposed as an assessment requirement. **Limits:** tests are not commercial acceptance testing; the exact external lab JDK version remains unverified where hidden in the brief.
 
 ## Q2: proposed platform game
 
@@ -96,7 +115,7 @@ Current logs: [original](test-results/completeness-original.txt), [corrected](te
 | Leftward movement | movePlatforms replaces movePipes; shift(platformVelocityX,0) with a negative velocity. |
 | Coherent update order | Save bounds, move platforms, update Bird once through its strategy, then resolve contacts. Landing selects RidingBehaviour for the next update. |
 | Detect landing from above | Downward relative movement and horizontal overlap; previous/proposed bottom crosses platform top. Side/underside contact is distinguished. |
-| Handle other collision | Only remaining non-support contacts use corrected intersects as fatal collisions. Landing support is not subsequently treated as a fatal overlap. |
+| Handle other collision | Correcting the original asymmetric intersects calculation is a proposed prerequisite; remaining non-support contacts are then fatal. It is not claimed as a Q1.2 implementation. Landing support is not treated as fatal overlap. |
 | Record support and carry | Bird stores the support reference; aligns on landing and resets Y velocity. Riding applies actual support displacement once, preserving offset, with no independent gravity displacement. |
 | Take-off/support loss | Space clears reference and sets negative userBoost; lost overlap/removal also clears reference. FlyingBehaviour resumes on those transitions. |
 | Boundaries and cleanup | Riding across left boundary ends game; flight preserves X; original vertical upper/lower checks remain. Fully off-screen platforms removed after contacts. |
@@ -107,7 +126,7 @@ Current logs: [original](test-results/completeness-original.txt), [corrected](te
 
 **Teaching evidence:** Lecture 7 page 15, “Our Final Solution”, contains the GameCharacter/Weapon diagram and `weapon.use()` code callout; page 16 contains setWeapon code; page 17 defines Strategy. Original visual/code were checked. Lecture 9 pages 9/18 supply SRP/DIP; Lecture 10 slide 5 supplies OCP. [Exact reference index](lecture-references.md).
 
-**Improvement and reason:** Added reachable platform generation and concrete first-landing scoring while making support clearing explicit. Retained the single-update ordering and pattern analogy. The prose distinguishes proposed identifiers from existing code. No extra pattern or implementation was introduced. **Uncertainty:** dimensions/spacing and scoring are design decisions requiring later play-testing, not assessed existing behaviour or measured balance. No implementation is claimed.
+**Improvement and reason:** Retained the reviewed platform generation/scoring and coherent single-update ordering with its Strategy analogy. Changed only the collision sentence to make correction a future prerequisite rather than a completed Q1.2 change. The prose distinguishes proposed identifiers from existing code. No extra pattern or implementation was introduced. **Uncertainty:** dimensions/spacing and scoring are design decisions requiring later play-testing, not assessed existing behaviour or measured balance. No implementation is claimed.
 
 ## Q3.1: class diagram
 
@@ -118,16 +137,16 @@ Current logs: [original](test-results/completeness-original.txt), [corrected](te
 | Five exact types | Rectangle, Drawable, Moveable, Sprite and Pipe; no proposed Q2 type. |
 | Attributes/types/defaults | Four package int bounds; protected img:Image; package passed:boolean=false. No invented field default. |
 | Instance operations/signatures | All original declared instance operations shown; parameter names/types/order and returned types checked. No repeated inherited members. |
-| Constructors | Added all three exact signatures; Rectangle/Sprite public; Pipe package access with no +. Java final parameter modifiers omitted at modelling level. |
+| Constructors | Retained all three exact signatures; Rectangle/Sprite public; Pipe package access with no +. Java final parameter modifiers omitted at modelling level. |
 | Relevant visibility | + public, # protected; no false public label on package members. Interfaces use Lecture 3's implicit public convention. |
 | Exact relationships | Sprite→Rectangle and Pipe→Sprite solid hollow triangles; Sprite→Drawable/Moveable dashed hollow triangles. Triangle points to general/interface type. |
 | Completeness decision | Static rectTest/main demonstrations omitted because they do not clarify instance design; no static operation misrepresented. Worksheet selection rule treated as context-specific. |
 | Lecture presentation | Green classes/blue interfaces; bold headings; 3 class compartments versus 2 interface compartments; left-aligned members; spaces after visibility symbols; void suffix omitted. |
 | Readability | One A3 landscape page; 15.3-point body and 17.2-point headings after export; padding increased; full signatures fit; all four connectors clear of unrelated boxes. |
 
-**Improvement and reason:** Constructors materially strengthen creation/API completeness in the broad question. Added internal padding and enlarged the canvas instead of shrinking long signatures. The original visual palette is retained. Static demonstrations and ~ remain omitted, with reasons in the guide. Lecture 3 page 17 was visually checked; it does not establish a ~ member example.
+**Decision:** Q3.1 PDF and source are byte-identical to the baseline. The lecturer explicitly permits main omission, so no additional methods were added. Constructors retain creation/API detail using Lecture 2 page 14 notation. Existing padding and the green/blue palette remain. rectTest and ~ remain omitted for the documented relevance/notation reasons. Lecture 3 page 17 was visually checked; it does not establish a ~ member example.
 
-**Evidence:** Every member checked against original Java and every connector followed in the actual rendered PDF. [Guide Part A/C](diagram-reading-guide.md) supplies exact source ranges, lecture pages and visual locations. **Uncertainty:** selection remains a reasoned modelling judgement; no invented exhaustive-member marking rule is assumed.
+**Evidence:** Every member checked against original Java and every connector followed in the actual rendered PDF. [Guide Part A/C](diagram-reading-guide.md) supplies exact source ranges, lecture pages and visual locations. **Uncertainty:** selection remains a reasoned modelling judgement; main-method omission is explicitly permitted, while rectTest omission remains a relevance judgement.
 
 ## Q3.2: sequence diagram
 
@@ -136,22 +155,24 @@ Current logs: [original](test-results/completeness-original.txt), [corrected](te
 | Individual requirement | Verified final execution |
 | --- | --- |
 | Timer callback and method entry | gameLoop→actionPerformed(e), then move and moveBird self-calls. |
-| Bird movement and boundaries | shift(0,birdVelocityY); clamp <0; strict lower > check; gravity +=props.gravity afterwards. |
+| Bird movement and boundaries | shift(0,birdVelocityY); separate opt guards for clamp <0 and strict lower >; gravity +=props.gravity outside both options afterwards. |
 | Method completion | moveBird reply closes its bar before movePipes; movePipes closes after loop; move closes before repaint. |
 | Iterate all pipes | Loop label uses exact for-each form. Each pipe shifts before bird.intersects(pipe). No early exit after gameOver. |
-| Original intersection implementation | Note explicitly describes second Y comparison using lhs.bottomRightY(); returned xOverlap&&yOverlap. Q1.2 correction is not substituted. |
-| Collision consequence | Conditional gameOver=true is a direct field annotation, not an invented setter call. |
+| Original intersection implementation | Note explicitly describes second Y comparison using lhs.bottomRightY(); returned xOverlap&&yOverlap. No corrected implementation is substituted. |
+| Collision consequence | opt [intersects(pipe) returned true] encloses the direct assignment. Guard describes the previous reply, not another call or a Java local variable. |
 | Independent scoring | Exact !passed and strict X condition; score+=0.5 then passed=true. Remains independent of collision. |
 | Callback completion | repaint after move; under gameOver stop placePipeTimer first, then gameLoop; callback reply afterwards. |
 | Participants and activations | Five actual runtime roles; game is an explanatory label for this. Callback stays active through timer stops; nested methods visibly end correctly. |
-| Frames and spacing | Pipe loop excludes timers; final opt excludes bird/pipe; complete orange borders and unobscured guard labels; notes do not cover call arrowheads. |
+| Frames and spacing | Five independent options plus one pipe loop; central game activity with timers at right. Frame widths accommodate guards and can cross idle lifelines without introducing events. Complete orange borders and unobscured labels. |
 | Detail choice | Summarise range/corner internals instead of adding numerous short-circuit branches or a second page. No ref/sd frame added. |
 
-**Improvement and reason:** Replaced implementation-history wording with the actual original Y comparison. Retained the existing ten-call/seven-reply trace and layout. Lecture 8 page 19 now directly supports dashed lifelines/activations as well as the Lecture 3 page 25 yellow/orange appearance. The guide explains each arrow individually with source/receiver/order/next step.
+**Improvement and reason:** Added separate upper-boundary and lower-boundary options plus collision response, applying the lecturer's explicit permission. Gravity is unconditional and follows both boundary checks. Scoring remains independent of collision. The collision guard names the prior reply in words, so no invented result variable is needed. The message count is unchanged at ten calls and seven replies.
 
-**Supplementary notation:** Dashed replies (spec PDF 619); overlapping activations (611); two optional fragments (625); exact guard/tabbed-frame form (627). Their use clarifies completion and conditional behaviour. Extra frames for every assignment were rejected because concise annotations already communicate those conditions.
+Participants are reordered bird/pipe/game/placement timer/main timer to distribute activity. A 1050 × 1100 point single-page canvas preserves approximately 13.2-point note/guard text and 15.1-point call labels rather than shrinking the additional content. Q3.1's A3 landscape is unchanged. Geometry internals remain summarised without ref/sd or a second page.
 
-**Evidence:** Original FlappyBird 113–164 and Rectangle 56–74 traced line by line. Actual PDF inspected at normal size and in enlarged regions; [arrow audit](diagrams/sequence-review.md) and [guide Part B/C](diagram-reading-guide.md) agree with final diagram. One A3 landscape page, minimum body about 11.3 points. **Uncertainty:** the diagram intentionally abstracts Java expression-helper calls and later Swing drawing; neither abstraction changes the shown original control flow.
+**Evidence roles:** Lecture 3 page 25 supports the sequence/loop appearance; Lecture 8 page 19 directly demonstrates dashed lifelines, activations, typed participants and filled calls. Exercise 1 page 1 supports invocation-focused scope. The lecturer separately permits conditional/loop components. Supplementary PDF pages 611/619/625/627 clarify overlapping executions, replies and precise opt/guard syntax. Permission is not mislabelled as an Archive.zip source.
+
+**Verification:** Original FlappyBird 113–164 and Rectangle 56–74 traced against final messages, guards and assignments. Every arrow and frame checked in the rendered PDF at normal size and enlarged resolution. [Arrow audit](diagrams/sequence-review.md) and [reading guide](diagram-reading-guide.md) match the final page. **Limits:** helper internals and later Swing drawing remain intentionally abstracted; no original flow is replaced by corrected code.
 
 ## Q3.3: readiness recommendation
 
@@ -174,7 +195,7 @@ Current logs: [original](test-results/completeness-original.txt), [corrected](te
 | Practical recommendations | Automated tests for fixes; separated gameplay for isolated tests; remove obsolete pipes for resource management. |
 | Balanced recommendation | Existing geometry and sprite abstractions remain reusable, making wholesale rewrite an unsupported necessity. |
 
-**Teaching evidence:** Lecture 4 testing/refactoring; Lecture 9 page 9 SRP; Lecture 10 slides 7/15 separation; Lecture 11 page 4 defines coupling/cohesion. **Improvement and reason:** Explicitly connects gameplay/Swing separation to isolated testing while linking obsolete-pipe removal to resources. Retains the supported Adequate classification. **Uncertainty:** no commercial acceptance, performance benchmark or full-game testing is claimed.
+**Teaching evidence:** Lecture 4 testing/refactoring; Lecture 9 page 9 SRP; Lecture 10 slides 7/15 separation; Lecture 11 page 4 defines coupling/cohesion. **Decision:** Q3.3 is byte-identical to the baseline; the lecturer clarification introduces no technical reason to change its original-code evaluation or Adequate recommendation. **Uncertainty:** no commercial acceptance, performance benchmark or full-game testing is claimed.
 
 ## Presentation, evidence and acceptance
 
