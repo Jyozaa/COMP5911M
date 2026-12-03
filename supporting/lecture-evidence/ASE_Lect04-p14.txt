@@ -1,0 +1,17 @@
+Source: Archive.zip → WEEK 2/ASE_Lect04.pdf
+Location: PDF page 14 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Hamcrest
+002: ●Hamcrest library provides assertThat, which can replace 
+003: many of the standard JUnit assertions
+004: ●… along with various matchers:
+005: ○is, equalTo, sameInstance, not
+006: ○closeTo, greaterThan, lessThan
+007: ○equalToIgnoringCase, 
+008: equalToIgnoringWhiteSpace,
+009: containsString, startsWith, endsWith
+010: ○hasItem, hasItemInArray, hasKey
+011: ●Many useful extensions exist, e.g. to handle dates, filesystem 
+012: paths, JSON data, SQL query results, etc
+013: 14

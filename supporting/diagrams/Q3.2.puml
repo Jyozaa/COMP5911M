@@ -58,7 +58,7 @@ loop for (Pipe pipe : pipes)
     activate bird
     rnote over bird, pipe
       Check horizontal and vertical overlap using valueInRange().
-      Original Y-overlap defect retained.
+      The second Y comparison uses lhs.bottomRightY().
     end rnote
     bird --> game: xOverlap && yOverlap
     deactivate bird

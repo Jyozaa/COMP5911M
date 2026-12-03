@@ -1,0 +1,470 @@
+{
+  "method": "PDF: PyMuPDF get_text(text, sort=False).splitlines(); Java: decoded UTF-8 splitlines(); PPTX: shape order, then text.splitlines()",
+  "pymupdf": "2.2",
+  "files": {
+    "ASE_Lect02-p14.txt": {
+      "source": "Archive.zip → WEEK 1/ASE_Lect02.pdf",
+      "location": "PDF page 14 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sha256": "6b57a4f5c01a5ee8eb8d686a0a9a03ae6dc6c853181d65e637b4e9a382600953"
+    },
+    "ASE_Lect02-p20.txt": {
+      "source": "Archive.zip → WEEK 1/ASE_Lect02.pdf",
+      "location": "PDF page 20 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "sha256": "9b94791339990313ce6169e055f30d5a3c8d2896f3001089ee5e62061fb86299"
+    },
+    "ASE_Lect03-p07.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect03.pdf",
+      "location": "PDF page 7 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "sha256": "64758f202796095f5c604dbb1dc7e4a17f81aae0de308dbee69ea421d2d96103"
+    },
+    "ASE_Lect03-p09.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect03.pdf",
+      "location": "PDF page 9 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sha256": "6ff7db91190d7caf454bf2db192db62b4ce0d3a4a3bae9fd3e4751b7efd4386a"
+    },
+    "ASE_Lect03-p10.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect03.pdf",
+      "location": "PDF page 10 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "sha256": "6fb9c32dfddc061c33459388353f6cea8b4c6a9ef8893685a77504786186ace3"
+    },
+    "ASE_Lect03-p11.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect03.pdf",
+      "location": "PDF page 11 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "sha256": "0afd9be60ca11c7950e144a1d95a2b81bdbe89806fb241c47b21c1e3cd240110"
+    },
+    "ASE_Lect03-p15.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect03.pdf",
+      "location": "PDF page 15 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "sha256": "198be4c070c64a4e9497eb4ede45455fab6d43ae4f983584a25aeb2119a3c480"
+    },
+    "ASE_Lect03-p17.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect03.pdf",
+      "location": "PDF page 17 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sha256": "2ea0022fe6bafafa83e648a2bdbfbb72525cf2bf9d6bd1380f3bf8e629ddb633"
+    },
+    "ASE_Lect03-p25.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect03.pdf",
+      "location": "PDF page 25 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "sha256": "9dd23dc514d560c70d7e9f7eeb7f265ce926419fc79194b8f091d576f573d390"
+    },
+    "Exercise-1-p01.txt": {
+      "source": "Archive.zip → WEEK 2/Exercise 1.pdf",
+      "location": "PDF page 1 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "sha256": "abb628f8ab70245de7ab2bad9b1b901270cdfc8574fd8d3cef21c8cf1f17c66a"
+    },
+    "ASE_Lect04-p05.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect04.pdf",
+      "location": "PDF page 5 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "sha256": "68048edd7a7eebbbac713c6117e5c71690ccc5f2d10f63badcb13669776341a7"
+    },
+    "ASE_Lect04-p09.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect04.pdf",
+      "location": "PDF page 9 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "sha256": "28238cd98a6aebe2c4ca6e7fbb33afdd218bc8a9f16545e31d7dabf4827fb238"
+    },
+    "ASE_Lect04-p12.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect04.pdf",
+      "location": "PDF page 12 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "sha256": "5d6a3791f2f0339071925ab22f3c6f6ed3b9256fcc5f610fadeeee943c673282"
+    },
+    "ASE_Lect04-p14.txt": {
+      "source": "Archive.zip → WEEK 2/ASE_Lect04.pdf",
+      "location": "PDF page 14 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "sha256": "a0318f86804df06235a58fdd5f85022f5b70ad4fb934a123ce2cacd96bb45a40"
+    },
+    "ASE_Lect05-p07.txt": {
+      "source": "Archive.zip → WEEK 3/ASE_Lect05.pdf",
+      "location": "PDF page 7 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sha256": "f3923f08a371bfb85eb9d640e493e97a103dd99cca579e33294ffefb373eb4f7"
+    },
+    "ASE_Lect07-p15.txt": {
+      "source": "Archive.zip → WEEK 4/ASE_Lect07.pdf",
+      "location": "PDF page 15 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sha256": "65b83720c74589a95c2a7d9ce65df2322b79eee15dc12f63b7f9a091a968bc86"
+    },
+    "ASE_Lect07-p16.txt": {
+      "source": "Archive.zip → WEEK 4/ASE_Lect07.pdf",
+      "location": "PDF page 16 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          16
+        ]
+      ],
+      "sha256": "a7fe0a6a460f426c60792c78f9fb134275b06b210dee5641c2bf95a1da5c254b"
+    },
+    "ASE_Lect07-p17.txt": {
+      "source": "Archive.zip → WEEK 4/ASE_Lect07.pdf",
+      "location": "PDF page 17 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "sha256": "0ce85f4393034f2655e92ce1f23214d2780ddc88e4daaf4910227de8c0d43655"
+    },
+    "ASE_Lect08-p19.txt": {
+      "source": "Archive.zip → WEEK 4/ASE_Lect08.pdf",
+      "location": "PDF page 19 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sha256": "5f4f1242b6067a4f7e3b3f8d9eeb1e56c83530dccb074158052cbad7c25da6dc"
+    },
+    "ASE_Lect09-p09.txt": {
+      "source": "Archive.zip → WEEK 5/ASE_Lect09.pdf",
+      "location": "PDF page 9 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sha256": "342fb98e9be9a27a118a65a1ac745681e63bc6c33eb92f04751b72c7f2cc6cad"
+    },
+    "ASE_Lect09-p18.txt": {
+      "source": "Archive.zip → WEEK 5/ASE_Lect09.pdf",
+      "location": "PDF page 18 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "sha256": "f52a6c41c43f76a8abfdcffd1b89be9680c1bb7f1d7cde1b2f9336461667716d"
+    },
+    "ASE_Lect11-p04.txt": {
+      "source": "Archive.zip → WEEK 6/ASE_Lect11.pdf",
+      "location": "PDF page 4 (one-based); lines are extracted indexes, NOT printed slide lines",
+      "ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "sha256": "b215f3d39e18d2b0083e33cb2bd7adddb2b331ac80f3b3934c2b230ae19f55da"
+    },
+    "UMLSpec-p611.txt": {
+      "source": "Archive.zip → WEEK 2/UMLSpec2_5_1.pdf",
+      "location": "PDF page 611 (one-based); supplementary, NOT a lecture",
+      "ranges": [
+        [
+          5,
+          16
+        ]
+      ],
+      "sha256": "7c192a24f0970ead54b9343d48261f7d3d0d2621dd2605d23d0190a3b81686ac"
+    },
+    "UMLSpec-p619.txt": {
+      "source": "Archive.zip → WEEK 2/UMLSpec2_5_1.pdf",
+      "location": "PDF page 619 (one-based); supplementary, NOT a lecture",
+      "ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sha256": "d7ad8881caa217a1435b67ff3cbb76e8273f866a26956a49aa30641a27954964"
+    },
+    "UMLSpec-p625.txt": {
+      "source": "Archive.zip → WEEK 2/UMLSpec2_5_1.pdf",
+      "location": "PDF page 625 (one-based); supplementary, NOT a lecture",
+      "ranges": [
+        [
+          19,
+          23
+        ]
+      ],
+      "sha256": "c6b0148e2e3fa03e339305416b56231a8ee7f3b0170ae7d4b7ac34281b93c43c"
+    },
+    "UMLSpec-p627.txt": {
+      "source": "Archive.zip → WEEK 2/UMLSpec2_5_1.pdf",
+      "location": "PDF page 627 (one-based); supplementary, NOT a lecture",
+      "ranges": [
+        [
+          5,
+          22
+        ]
+      ],
+      "sha256": "698917392feb2181dc2d32845ffd6f897f4270aa9b58b2aa2bd1ebfe87f22c2f"
+    },
+    "ASE_Lect10-slide05.txt": {
+      "source": "Archive.zip → WEEK 5/ASE_Lect10.pptx",
+      "location": "PowerPoint slide 5; generated text index with actual shape IDs",
+      "ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sha256": "03f3bf09674011e74f62aa022d61a4927d77eea15ebb34ef93480bcaeaed0239"
+    },
+    "coursework-Rectangle.txt": {
+      "source": "COMP5911_CourseWork_code_26.zip → src/Rectangle.java",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "ranges": [
+        [
+          8,
+          93
+        ],
+        [
+          98,
+          112
+        ]
+      ],
+      "sha256": "0a6b0d48a5b423669cbd32893a58ebe0241ca47f90faa8fbba0c5c26bc35e876"
+    },
+    "coursework-Sprite.txt": {
+      "source": "COMP5911_CourseWork_code_26.zip → src/Sprite.java",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "ranges": [
+        [
+          4,
+          49
+        ]
+      ],
+      "sha256": "de2567778293e1bcceca721e51941c3a0afc5267b1ef08b5f0ff7b707430a775"
+    },
+    "coursework-Pipe.txt": {
+      "source": "COMP5911_CourseWork_code_26.zip → src/Pipe.java",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "ranges": [
+        [
+          4,
+          27
+        ]
+      ],
+      "sha256": "0e9e61eb5e30a705f27d05ac59a02d636fb0950fed55f569e306457e40117cc1"
+    },
+    "coursework-Drawable.txt": {
+      "source": "COMP5911_CourseWork_code_26.zip → src/Drawable.java",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "ranges": [
+        [
+          4,
+          11
+        ]
+      ],
+      "sha256": "b864f844e4d002c5b401dbbbe939548c034c844d24435ac32660ee3244aab8a8"
+    },
+    "coursework-Moveable.txt": {
+      "source": "COMP5911_CourseWork_code_26.zip → src/Moveable.java",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "ranges": [
+        [
+          5,
+          12
+        ]
+      ],
+      "sha256": "a5d50a7bc3a4e4509209e3960d753aefe84155e78daa658fc6b32e410f735242"
+    },
+    "coursework-FlappyBird.txt": {
+      "source": "COMP5911_CourseWork_code_26.zip → src/FlappyBird.java",
+      "location": "ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections",
+      "ranges": [
+        [
+          10,
+          30
+        ],
+        [
+          44,
+          60
+        ],
+        [
+          113,
+          164
+        ],
+        [
+          171,
+          183
+        ]
+      ],
+      "sha256": "3e0829ed11749e059dc608bcb1026bcb6785e7c566d77cc542fb7cd6bbf995b7"
+    },
+    "lecture-Rectangle.txt": {
+      "source": "Archive.zip → WEEK 1/Lect02_sample.zip → Lect02_sample/pic2/Rectangle.java",
+      "location": "Original Java physical source line numbers",
+      "ranges": [
+        [
+          11,
+          24
+        ],
+        [
+          36,
+          40
+        ]
+      ],
+      "sha256": "1fcfd7d5c7326cf39bd3c84b685feb147f5cbe35b4118f3cdd518074cc785c32"
+    },
+    "lecture-Customer.txt": {
+      "source": "Archive.zip → WEEK 2/exercise1.zip → exercise1/Customer.java",
+      "location": "Original Java physical source line numbers",
+      "ranges": [
+        [
+          5,
+          32
+        ]
+      ],
+      "sha256": "2c3c1fdf2653f3ce578fcb91273d771cad86309c75ca39ec81fec4470240cd76"
+    },
+    "MoneyTest.txt": {
+      "source": "Archive.zip → WEEK 3/exercise2.zip → exercise2/src/MoneyTest.java",
+      "location": "Original Java physical source line numbers",
+      "ranges": [
+        [
+          5,
+          28
+        ],
+        [
+          35,
+          42
+        ]
+      ],
+      "sha256": "014808768acef56f6502da904d487d7d9d408e6b816dbedbcdbfb8dfccc8b45f"
+    },
+    "CarTest.txt": {
+      "source": "Archive.zip → WEEK 3/exercise3(1).zip → exercise3/exercise3_junit4/src/CarTest.java",
+      "location": "Original Java physical source line numbers",
+      "ranges": [
+        [
+          5,
+          30
+        ]
+      ],
+      "sha256": "e5ae137bc749d5e1a2f22d750104dea2eeae770a767b6d40efecdc22e93b2b33"
+    },
+    "RentalTest.txt": {
+      "source": "Archive.zip → WEEK 3/exercise3(1).zip → exercise3/exercise3_junit4/src/RentalTest.java",
+      "location": "Original Java physical source line numbers",
+      "ranges": [
+        [
+          5,
+          18
+        ]
+      ],
+      "sha256": "462e9cea4797cac253bbd8becd97b129c8770da4971f93e7467516a8e91d3302"
+    },
+    "CustomerTest.txt": {
+      "source": "Archive.zip → WEEK 3/exercise3(1).zip → exercise3/exercise3_junit4/src/CustomerTest.java",
+      "location": "Original Java physical source line numbers",
+      "ranges": [
+        [
+          5,
+          34
+        ]
+      ],
+      "sha256": "393dcc487b027a801ae288990bc0cf48f919da777f93ef29d020bd97023adfef"
+    },
+    "demo-CarTest.txt": {
+      "source": "Archive.zip → WEEK 3/lecture_05_demo.zip → lecture_05_demo/step3/src/CarTest.java",
+      "location": "Original Java physical source line numbers",
+      "ranges": [
+        [
+          5,
+          30
+        ]
+      ],
+      "sha256": "cc1f49691e48219b9efef457947ed2a9db7177d4d5fe1e892604b222480c28d6"
+    }
+  }
+}

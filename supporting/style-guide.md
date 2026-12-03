@@ -20,22 +20,20 @@ The original coursework source at Git commit `1ca044d` takes precedence for comp
 - Lecture 4, page 12 gives the Four As: **Assume, Arrange, Act, Assert** (not a fourth A meaning clean-up). State the valid-domain precondition in each class comment; arrange a fresh fixture; execute one coherent behaviour; assert observable results. No environment-dependent assumption or skipped test is needed. Use clean-up only where resources/global output require it.
 - Tests include positive and negative outcomes, boundaries and both operand orders. Assertion expected values are independent of the production overlap expression. Small helpers remove repeated symmetry assertions without hiding scenario names.
 
-## UML: current lecture-led presentation
+## UML: final lecture-led presentation
 
-The 3 December diagram instruction supersedes the earlier monochrome/comprehensive presentation. See `diagrams/lecture-style.md` for the source-page mapping and selected omissions.
+The [reading guide](diagram-reading-guide.md) gives the exact final notation/source mapping. Use actual lecture examples before supplementary UML. Retain the green class/blue interface palette and yellow sequence participants with orange frames.
 
-- Visually inspect the actual lecture figures before changing notation. Lecture 2 pp.6, 14, 17, 19–20 and Lecture 3 pp.7, 9–12, 15, 25 are primary. Exercise 1 p.1 explicitly supports selective detail.
-- Use bold names and rectangular class compartments. Concrete classes use light green boxes; interfaces use blue. Follow Lecture 3 p.15's bold interface stereotype/name and its operation-only bottom compartment. Use plain sans-serif lettering.
-- Leave package visibility unspecified. Keep spaces after public/protected symbols. Retain types for returned values; omit `: void`. Constructors and test/demo methods can be omitted when they do not clarify the design. If a future diagram retains a static operation, it must still be identified correctly.
-- Keep the exact four source relationships. Generalisation uses a solid line with a hollow triangle. Interface realisation uses a dashed line with a hollow triangle. No ownership diamond is justified by these declarations.
-- Sequence participants follow Lecture 3 p.25's yellow rectangles and bold names. Final-QA lifelines are thin and dashed to distinguish existence from the yellow execution bars, as supported by the supplied UML specification. The loop frame is orange. Synchronous arrow semantics remain accurate even where the small slide illustration is visually ambiguous.
-- Use only the necessary self-calls and execution bars. The two optional fragments use the supplied specification to express actual conditions. Direct assignments belong in compact annotations rather than invented method calls. Helper internals may be summarised accurately; the original collision defect must remain explicit.
-- Retain editable PlantUML source and the PDF rendering script. Check the exported PDFs visually for every connector. A successful generation command alone is not proof of the diagram's accuracy.
+- Class names are bold and centred; members are left aligned. Classes have three compartments, interfaces two with a bold upright stereotype/name header. Public/protected symbols have spaces. Package access stays unmarked; void suffixes are omitted consistently with the selected lecture figures.
+- Include the three accurate constructors and all declared fields/instance operations. Pipe constructor is package access, unlike public Rectangle/Sprite. Preserve original parameter names width/height. Omit static console demonstrations and repeated inherited members; do not misrepresent a static method as an instance operation.
+- Solid generalisation and dashed interface realisation each use a hollow triangle pointing to the superclass/interface. No ownership diamond is justified.
+- Sequence dashed lifelines and execution bars are directly demonstrated in Lecture 8 page 19. Lecture 3 page 25 supplies the yellow/orange appearance. Exact nested-execution/reply/opt conventions use limited supplementary clarification identified in the guide.
+- Keep direct assignments as compact annotations. The helper note describes the original second Y comparison with lhs.bottomRightY(). Avoid implementation-history wording inside the submission.
+- Keep the five participants and ten-call/seven-reply sequence. End moveBird, movePipes and move at the right points, before repaint. Keep callback activation through placement stop then gameLoop stop. Do not add helper expansions or ref/sd frames without a clear need.
+- Both PDFs use A3 landscape to retain legible complete signatures/conditions. Check actual exported text and every connector at normal and enlarged resolution. A successful rendering command alone is insufficient.
 
-## Submission prose preference from the focused review
+## Submission prose preference
 
-Avoid three-part comma lists in answer prose. Use connected sentences or a simple pair instead. Do not use em dashes. Preserve numeric coordinate syntax and UML/Java parameter syntax. This preference affects the prose and diagram legends; it does not authorise changes to the independently verified Java implementation.
+Do not use em dashes or three-part comma lists in answer prose. Use connected sentences or pairs. Technical coordinates and Java/UML signatures retain their required commas. Preserve original lecture wording in evidence extracts even where the quoted source has different punctuation.
 
-## Final QA clarifications
-
-Keep Q3.1 unchanged once the displayed declarations and all four relationships pass inspection. Q3.2 uses explicit void self-replies to close moveBird, movePipes and move before repaint. Its loop excludes the timers; the final option covers only the panel and timers. The helper annotation summarises overlap while acknowledging the original defect. The actual JUnit 4 examples were re-read and independently compiled tests confirm that no further Java edit is needed.
+Use British English and source identifiers. Clearly distinguish proposed Q2 names from original classes. Keep internal review/Git/Codex wording outside all six submission deliverables, including PDF annotations/metadata and source comments. Source comments identifying coursework changes remain appropriate.

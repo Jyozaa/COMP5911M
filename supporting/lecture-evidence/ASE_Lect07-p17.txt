@@ -1,0 +1,17 @@
+Source: Archive.zip → WEEK 4/ASE_Lect07.pdf
+Location: PDF page 17 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: The Strategy Pattern
+002: Problem
+003: ●A class can benefit from different business rules or 
+004: algorithms, depending on the context in which it is used
+005: ●Algorithm or set of rules that are chosen depends upon the 
+006: class user
+007: Solution
+008: ●Abstract the algorithm into an interface, the strategy
+009: ●Provide algorithms as classes implementing this interface
+010: ●Have the context class maintain a strategy reference
+011: ●Have the user's code supply a concrete strategy object to 
+012: the context class
+013: 17

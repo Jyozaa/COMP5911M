@@ -6,11 +6,11 @@ Reviewed on 3 December 2026 against the original supplied Java. This record desc
 
 The actual Lecture 3 p.25 figure was reopened and visually inspected. The final PDF retains its pale yellow participant rectangles with bold labels. Activation bars remain yellow and the loop/option frames remain orange. Method names sit above horizontal synchronous call arrows. The layout is one A3 landscape page.
 
-Thin dashed lifelines now distinguish object existence from active execution, following the supplied UML specification's notation table on PDF p.638. Necessary nested bars follow §17.2.4.4 (PDF p.611). Filled synchronous heads and dashed replies follow §17.4.4 (PDF p.619). Options and guard placement are supported by §17.6 (especially PDF pp.625–627). These supplementary details make the execution unambiguous; they do not change its semantics.
+Thin dashed lifelines distinguish object existence from active execution. WEEK 4/ASE_Lect08.pdf page 19 directly demonstrates typed participants, dashed lifelines and activation bars. Necessary nested bars follow §17.2.4.4 (PDF p.611). Filled synchronous heads and dashed replies follow §17.4.4 (PDF p.619). Options and guard placement are supported by §17.6 (especially PDF pp.625–627). These supplementary details make the execution unambiguous; they do not change its semantics.
 
 ## Every arrow in the final exported PDF
 
-The PDF was rendered at 180 dpi, then inspected in full and in three overlapping enlarged strips. Every source/destination pair below was followed visually to its arrowhead and execution/lifeline. Ten synchronous call labels and receiver pairs are unchanged from the original trace. Seven replies are explicit.
+The final PDF was rendered at 180 dpi and inspected in full at normal viewing size and in enlarged strips. Every source/destination pair below was followed visually to its arrowhead and execution/lifeline. Ten synchronous call labels and receiver pairs are unchanged from the original trace. Seven replies are explicit.
 
 | Order | Source → destination | Label / result | Exported execution check |
 | --- | --- | --- | --- |
@@ -44,8 +44,10 @@ The final gameOver option covers the panel and its two timers. It excludes the b
 
 ## Helper summary and original defect
 
-Lecture 3 p.7 and Exercise 1 p.1 support selecting only useful detail. The original helper expansion is therefore summarised as checking horizontal/vertical overlap using valueInRange, with an explicit statement that the original Y-overlap defect remains. The boolean reply is unchanged. The actual original helper was reread, including its erroneous second Y term and both || expressions. No corrected helper implementation is substituted by this abstraction.
+Lecture 3 p.7 and Exercise 1 p.1 support selecting only useful detail. The original helper expansion is therefore summarised as checking horizontal/vertical overlap using valueInRange, with the direct statement “The second Y comparison uses lhs.bottomRightY().” The boolean reply is unchanged. The actual original helper was reread, including its erroneous second Y term and both || expressions. No corrected helper implementation is substituted by this abstraction.
 
 ## Class PDF review
 
-The preferred Q3.1.pdf is unchanged. Its four exported connectors were traced individually: Sprite to Rectangle and Pipe to Sprite are solid; Sprite to Drawable and Sprite to Moveable are dashed. Each hollow triangle points to the relevant superclass/interface. Every included field and operation matches the original declaration, under the selected lecture visibility/void conventions. The five boxes have the expected compartments and no clipped label was found.
+Q3.1.pdf now includes the three constructor signatures and uses A3 landscape with more internal padding. Rectangle/Sprite constructors are public; Pipe constructor has package access. All parameter names use the original width/height spelling. Its four exported connectors were traced individually: Sprite to Rectangle and Pipe to Sprite are solid; Sprite to Drawable and Sprite to Moveable are dashed. Each hollow triangle points to the relevant superclass/interface. Every included field and operation matches the original declaration, under the selected lecture visibility/void conventions. The five boxes have the expected compartments and no clipped label was found.
+
+The detailed final [reading guide](../diagram-reading-guide.md) maps every arrow and class member to original source line numbers and every notation to exact lecture evidence.

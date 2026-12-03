@@ -1,0 +1,15 @@
+Source: Archive.zip → WEEK 2/ASE_Lect04.pdf
+Location: PDF page 12 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Writing Tests: The ‘Four As’
+002: ●Assume: make assumptions about any preconditions 
+003: needed for the test to be valid
+004: ●Arrange: create an instance of the class under test, 
+005: configure it if necessary
+006: ●Act: execute the method(s) whose behaviour we are testing
+007: ●Assert: make assertions to check whether the desired 
+008: postconditions have been achieved
+009: 12
+010: Test logic should be as 
+011: simple as possible… 

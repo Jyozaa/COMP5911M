@@ -1,0 +1,11 @@
+Source: Archive.zip → WEEK 5/ASE_Lect10.pptx
+Location: PowerPoint slide 5; generated text index with actual shape IDs
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: text box shape_id=73, text line 1: Open-Closed Principle (OCP)
+002: text box shape_id=74, text line 1: 5
+003: text box shape_id=75, text line 1: Conceived by Bertrand Meyer in 1988:
+004: text box shape_id=75, text line 2: 
+005: text box shape_id=75, text line 3: A software artifact should be open for extension but closed for modification.
+006: text box shape_id=75, text line 4: 
+007: text box shape_id=75, text line 5: In other words: it should be possible to extend our design to incorporate new behaviour without having to modify existing code…

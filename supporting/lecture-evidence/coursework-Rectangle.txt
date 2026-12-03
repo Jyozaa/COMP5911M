@@ -1,0 +1,106 @@
+Source: COMP5911_CourseWork_code_26.zip → src/Rectangle.java
+Location: ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+008: public class  Rectangle{
+009:     /**x coordinate top left corner */
+010:     int topLeftX;
+011: 
+012:     /**y coordinate top left corner */
+013:     int topLeftY;
+014: 
+015:     /**size on X axis*/
+016:     int width;
+017: 
+018:     /**y coordinate bottom right corner */
+019:     int height;
+020: 
+021:     /**
+022:      * constructor
+023:      * @param x, x coordinate top left corner
+024:      * @param y, y coordinate top left corner
+025:      * @param width, x (horizontal) size
+026:      * @param height, y (vertical) size
+027:      */
+028:     public Rectangle(final int x, final int y, final int width, final int height){
+029:         this.topLeftX = x;
+030:         this.topLeftY = y;
+031:         this.width = width;
+032:         this.height = height;
+033:     }
+034: 
+035:     /**
+036:      * get the x coordinate of the bottom right corner
+037:      */
+038:     public int bottomRightX(){
+039:         return topLeftX+width;
+040:     }
+041: 
+042:     /**
+043:      * get the y coordinate of the bottom right corner
+044:      */
+045:     public int bottomRightY(){
+046:         return topLeftY+height;
+047:     }
+048: 
+049:     /**
+050:      * test if an integer is in a given range
+051:      * @param value, number to be tested
+052:      * @param min, low bound
+053:      * @param max, high bound must be greater than min
+054:      * @return true if min<= value <= mix
+055:      */
+056:     protected boolean valueInRange(final int value, final int min, final int max){
+057:         return (value >= min) && (value <= max);
+058:     }
+059: 
+060:     /**
+061:      * test for intersection of other box with this
+062:      * @param lhs, the other box
+063:      * @return true if there is an intersection
+064:      */
+065:     public boolean intersects(final Rectangle lhs)
+066:     {
+067:         final boolean xOverlap = valueInRange(this.topLeftX, lhs.topLeftX, lhs.bottomRightX()) ||
+068:                                  valueInRange(lhs.topLeftX, this.topLeftX, this.bottomRightX());
+069: 
+070:         final boolean yOverlap = valueInRange(this.topLeftY, lhs.topLeftY, lhs.bottomRightY()) ||
+071:                                  valueInRange(lhs.bottomRightY(), this.topLeftY, this.bottomRightY());
+072: 
+073:         return xOverlap && yOverlap;
+074:     }
+075: 
+076:     /**
+077:      * overrides Object
+078:      * @see java.lang.Object#toString()
+079:      */
+080:     public String toString(){
+081:         final String sep = ", ";
+082:         StringBuffer sb = new StringBuffer("<");
+083:         sb.append(this.topLeftX);
+084:         sb.append(sep);
+085:         sb.append(this.topLeftY);
+086:         sb.append(sep);
+087:         sb.append(this.width);
+088:         sb.append(sep);
+089:         sb.append(this.height);
+090:         sb.append(">");
+091: 
+092:         return sb.toString();
+093:     }
+[intervening lines omitted]
+098:     public static void rectTest(){
+099:         Rectangle box0 = new Rectangle(0, 5, 10, 5);
+100:         Rectangle box1 = new Rectangle(0, 0, 10, 10);
+101: 
+102:         if(box0.intersects(box1)){
+103:             System.out.println("test intersection pass");
+104:         }else{
+105:             System.out.println("test intesection fail");
+106:         }
+107:     }
+108: 
+109:     public static void main(String[] args){
+110:         System.out.println("Rectangle tests");
+111:         rectTest();
+112:     }

@@ -1,0 +1,32 @@
+Source: Archive.zip → WEEK 2/exercise1.zip → exercise1/Customer.java
+Location: Original Java physical source line numbers
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+005: public class Customer {
+006:   private final String name;
+007:   private final List<Rental> rentals;
+008: 
+009:   public Customer(String name) {
+010:     this.name = name;
+011:     rentals = new ArrayList<>();
+012:   }
+013: 
+014:   public String getName() {
+015:     return name;
+016:   }
+017: 
+018:   public void addRental(Rental rental) {
+019:     rentals.add(rental);
+020:   }
+021: 
+022:   public String statement() {
+023:     int totalAmount = 0;
+024:     int frequentRenterPoints = 0;
+025: 
+026:     StringBuilder result = new StringBuilder();
+027:     result.append("Rental record for ");
+028:     result.append(getName());
+029:     result.append(":\n");
+030: 
+031:     // Determine amounts for each rental
+032:     for (Rental rental : rentals) {

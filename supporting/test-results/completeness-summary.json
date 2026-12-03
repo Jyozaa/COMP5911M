@@ -1,0 +1,43 @@
+{
+  "java": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+  "zip_entries": [
+    "Rectangle.java",
+    "Sprite.java",
+    "RectangleTest.java",
+    "SpriteTest.java"
+  ],
+  "zip_sha256": "5beff14895979ef81df576b0a2f1d051e25b572f9b71d8d9498bab12bec6d52c",
+  "zip_sources_byte_identical": true,
+  "builds": {
+    "original": {
+      "compile_exit": 0,
+      "test_exit": 1,
+      "found": 30,
+      "skipped": 0,
+      "started": 30,
+      "aborted": 0,
+      "successful": 23,
+      "failed": 7
+    },
+    "corrected": {
+      "compile_exit": 0,
+      "test_exit": 0,
+      "found": 30,
+      "skipped": 0,
+      "started": 30,
+      "aborted": 0,
+      "successful": 30,
+      "failed": 0
+    },
+    "zip": {
+      "compile_exit": 0,
+      "test_exit": 0,
+      "found": 30,
+      "skipped": 0,
+      "started": 30,
+      "aborted": 0,
+      "successful": 30,
+      "failed": 0
+    }
+  }
+}

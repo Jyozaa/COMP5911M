@@ -1,0 +1,9 @@
+Source: Archive.zip → WEEK 4/ASE_Lect08.pdf
+Location: PDF page 19 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Example: Java I/O
+002: delegation to 
+003: read method of 
+004: next layer
+005: 19

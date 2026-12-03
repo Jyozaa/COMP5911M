@@ -1,0 +1,6 @@
+Source: Archive.zip → WEEK 4/ASE_Lect07.pdf
+Location: PDF page 15 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Our Final Solution
+002: 15

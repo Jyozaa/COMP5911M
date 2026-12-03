@@ -1,0 +1,20 @@
+Source: Archive.zip → WEEK 4/ASE_Lect07.pdf
+Location: PDF page 16 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: As Code
+002: public abstract class GameCharacter {
+003: private Weapon weapon;
+004: public void setWeapon(Weapon w) { weapon = w; }
+005: }
+006: public class Soldier extends GameCharacter {
+007: public Soldier() {
+008: setWeapon(new Sword());
+009: }
+010: }
+011: public class Farmer extends GameCharacter {
+012: public Farmer() {
+013: setWeapon(null);
+014: }
+015: }
+016: 16

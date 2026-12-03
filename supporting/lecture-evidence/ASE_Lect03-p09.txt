@@ -1,0 +1,11 @@
+Source: Archive.zip → WEEK 2/ASE_Lect03.pdf
+Location: PDF page 9 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Class Diagrams: Basic Features
+002: ●Minimally, a rectangle containing class name
+003: ●More detailed representation:
+004: ○Rectangle with three stacked compartments
+005: ○Class name in top compartment
+006: ○Attributes listed in middle, operations in bottom
+007: 9

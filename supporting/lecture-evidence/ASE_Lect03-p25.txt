@@ -1,0 +1,18 @@
+Source: Archive.zip → WEEK 2/ASE_Lect03.pdf
+Location: PDF page 25 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Useful Behavioural Diagrams
+002: ●Sequence diagram 
+003: describes the messages 
+004: exchanged by objects in 
+005: time sequence
+006: ●State Machine diagram 
+007: describes the behaviour 
+008: of a single object, 
+009: specifying the sequence 
+010: of events that an object 
+011: goes through during its 
+012: lifetime in response to 
+013: events
+014: 25

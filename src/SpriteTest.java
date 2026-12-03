@@ -48,6 +48,18 @@ public class SpriteTest{
     }
 
     @Test
+    public void shiftFromPosition(){
+        BufferedImage img = new BufferedImage(2, 2, BufferedImage.TYPE_INT_ARGB);
+        testSprite = new Sprite(img, -3, 5, 7, 9);
+        testSprite.shift(5, -9);
+        assertThat(testSprite.topLeftX, is(2));
+        assertThat(testSprite.topLeftY, is(-4));
+        assertThat(testSprite.width, is(7));
+        assertThat(testSprite.height, is(9));
+        assertThat(testSprite.img, sameInstance(img));
+    }
+
+    @Test
     public void horizontalShift(){
         testSprite.shift(4, 0);
         checkPosition(4, 0);

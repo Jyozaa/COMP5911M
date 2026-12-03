@@ -1,0 +1,70 @@
+{
+  "numbered_extracts": 40,
+  "original_lines_checked": 739,
+  "supporting_links_checked": 111,
+  "linked_initial_ranges_checked": 50,
+  "guide_reference_table_rows": 40,
+  "word_counts": {
+    "Q1.1": 240,
+    "Q2": 311,
+    "Q3.3": 89
+  },
+  "pdfs": {
+    "Q3.1": {
+      "pages": 1,
+      "size_points": [
+        1190.550048828125,
+        841.8900146484375
+      ],
+      "font_sizes": [
+        13.4,
+        15.3,
+        17.2
+      ],
+      "metadata": {
+        "format": "PDF 1.7",
+        "title": "Q3.1 - Lecture-style UML",
+        "author": "",
+        "subject": "Original supplied Java code",
+        "keywords": "",
+        "creator": "",
+        "producer": "",
+        "creationDate": "",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      },
+      "sha256": "1f678b6f467c51801948f45aeff901b642d744e0ce4256293c52c913b75fd3e1"
+    },
+    "Q3.2": {
+      "pages": 1,
+      "size_points": [
+        1190.550048828125,
+        841.8900146484375
+      ],
+      "font_sizes": [
+        11.3,
+        12.9
+      ],
+      "metadata": {
+        "format": "PDF 1.7",
+        "title": "Q3.2 - Lecture-style UML",
+        "author": "",
+        "subject": "Original supplied Java code",
+        "keywords": "",
+        "creator": "",
+        "producer": "",
+        "creationDate": "",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      },
+      "sha256": "b2928bb79c669adc3ff80c4a7122e5109420a30962f340e3d2ef847d735b7554"
+    }
+  },
+  "six_submission_files_only": true,
+  "production_sources_unchanged_from_baseline": true,
+  "starter_matches_preserved_original": true,
+  "jar_matches_starter": true,
+  "zip_sources_byte_identical": true
+}

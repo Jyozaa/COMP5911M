@@ -1,42 +1,27 @@
-# Diagram conventions and selected detail
+# Final diagram presentation decisions
 
-This revision follows the user's 3 December instruction to prioritise the actual teaching examples. It supersedes the earlier preference for comprehensive formal UML. Previous PDFs and sources remain available at Git `03d59ad`; the first pass is also retained at `2616fe9`.
-
-All listed pages were freshly rendered from the Archive.zip extraction and visually examined before the sources were edited.
+The authoritative detailed explanation is the [diagram reading guide](../diagram-reading-guide.md). It includes exact archive paths, one-based pages and source ranges. Both final diagrams were compared with actual lecture figures, including Lecture 5's class diagram and Lecture 8's Java I/O sequence.
 
 ## Q3.1
 
-| Actual lecture reference | Visible convention adopted |
-| --- | --- |
-| Lecture 2 p.6 | Named class with separate field and operation compartments; members left-aligned |
-| Lecture 2 p.14 | Bold class names; light green concrete-class boxes; parameter types in operation signatures |
-| Lecture 2 p.17 | Distinction between abstract and concrete methods; none of the three concrete classes here is marked abstract |
-| Lecture 2 pp.19–20 | Interface as a polymorphic contract; dashed realisation ending in a hollow triangle |
-| Lecture 3 pp.9–10 | Rectangular compartments; type/default notation; spaces after visibility signs; omission of void return types |
-| Lecture 3 pp.11–12 | Solid generalisation with hollow triangle pointing towards the superclass |
-| Lecture 3 p.15 | Blue interface box with bold stereotype and name; operation compartment only; no visibility/void annotations on its method |
-| Lecture 3 p.7; Exercise 1 p.1 | Select only the detail useful to the model; constructors are explicitly optional in the exercise |
+Green concrete class boxes and blue interface boxes follow Lecture 2 page 14 and Lecture 3 page 15. Names are bold. Classes have three compartments; interfaces have a stereotype/name header and an operation compartment. Public/protected symbols use spaces. Package members remain unmarked. Return types are shown where values are returned; void suffixes are omitted, matching the selected lecture figures.
 
-The three concrete classes are green (`#ADEDDD`), with green borders. The two interfaces are blue (`#ADE5F7`), with blue borders. These colours are selected from the appearance of the lecture palette; they are not claimed to be exact theme colour values. Arial is used for its plain sans-serif appearance. There are no icons or gradients.
+The final class diagram includes every declared field and instance operation, plus all three constructors. Constructor parameter names are the actual Java names width/height, with public markers only on Rectangle and Sprite. Pipe's constructor is package access. Constructors improve completeness for the broad coursework question; Lecture 2 page 14 demonstrates their notation.
 
-All original declared fields remain shown. Package access is unspecified, as requested, rather than represented by `~`. Public operations retain `+`; protected members retain `#`. No private member exists among the displayed declarations. No inherited member is unnecessarily repeated.
+Static main/rectTest demonstrations remain omitted because they do not clarify the instance design. Exercise 1 page 1 and Lecture 5 page 7 support selecting relevant detail. No static member is mislabelled as an instance operation. Lecture 3 page 17 was checked for package visibility; it does not demonstrate a ~ member symbol, so none was introduced. Inherited members are not duplicated.
 
-The useful geometry operations remain, including valueInRange because it underpins collision checks. The draw/shift contracts remain. Pipe's toString override remains visible. All shown operation identifiers and parameter types match the original Java. Constructors are omitted: this diagram communicates the shape/movement hierarchy rather than object initialisation. The legacy main/rectTest demonstrations are also omitted because they do not define that design. Consequently no static operation remains in the diagram, so none is incorrectly presented as an instance method. Return types remain for value-returning operations; void suffixes are omitted.
+All four exact source relationships remain. Solid generalisation points from Sprite to Rectangle and from Pipe to Sprite. Dashed realisation points from Sprite to each interface. Every arrowhead is a hollow triangle at the superclass/interface. No ownership diamond is present.
 
-All four original relationships are preserved: Sprite generalises to Rectangle; Pipe generalises to Sprite; Sprite realises each of Drawable and Moveable. No ownership diamond is added. No lengthy notation legend or Git reference appears in the answer PDF.
+The class diagram now uses one A3 landscape page, with more padding to accommodate constructor signatures. Exported body text is about 15.3 points and headings about 17.2 points. Exact colour values/Arial/paper size are local presentation choices, not lecture mandates. No class box is crossed by an unrelated connector.
 
-PlantUML generates the geometry. The supplied render.py restores the spaces PlantUML strips after visibility symbols. It also makes the interface's two header lines upright and bold, matching Lecture 3 p.15 rather than PlantUML's default italic styling. This is a formatting adjustment only.
+## Q3.2
 
-Q3.1 is one A4 landscape page. Its body text is approximately 14.7 pt; the title is approximately 12.8 pt. Both interface compartments were checked at native size, as were all arrowheads and field/method labels.
+Lecture 3 page 25 supplies the yellow headers and orange loop appearance. Lecture 8 page 19 directly demonstrates typed participant headers, dashed lifelines and narrow activations. The final diagram uses named roles and yellow activations to maintain its selected palette. The primary examples do not establish every detailed fragment/reply convention.
 
-## Q3.2: final QA state
+Supplementary clarification is limited to overlapping executions (spec PDF 611), dashed replies (619), opt semantics (625) and precise guard/tabbed-frame form (627). Two options communicate independent scoring and timer stopping. Further frames for simple field updates were unnecessary.
 
-Lecture 3 p.25 remains the source for the pale yellow participant rectangles and bold labels. Its orange frame appearance is retained for the pipe loop and necessary options. The final PDF is one A3 landscape sheet. It contains the same five callback-path participants, with the timers placed together to the left so they remain outside the pipe loop.
+The helper annotation describes the actual source: its second Y comparison uses lhs.bottomRightY(). It does not contain implementation-history commentary and does not substitute corrected Q1.2 logic. Every geometry helper call remains summarised at the public intersects boundary. No ref/sd frame or second page is added.
 
-Final QA uses thin dashed lifelines, following the supplied UML specification's table on PDF p.638, to distinguish object existence from the yellow execution bars. Explicit dashed self-replies close moveBird after the field updates, then close movePipes and move before repaint. The callback bar continues through both timer stops. The void returns from repaint and stop remain implicit.
+The final sequence is one A3 landscape page, with ten calls and seven explicit replies. moveBird, movePipes and move end before their callers continue. Callback activation remains through both timer stops. Every arrow is audited in [sequence-review.md](sequence-review.md).
 
-The two optional fragments are necessary for independent scoring and timer stopping. Their guards follow §17.6.4.2 (PDF p.627); optional semantics appear in §17.6.3.8 (PDF p.625). Nested bars use §17.2.4.4 (PDF p.611), while call/reply arrowheads follow §17.4.4 (PDF p.619). These are targeted supplements to the short lecture figure.
-
-Direct field updates stay in compact rectangular annotations. The intersection summary now says that each axis is checked with valueInRange and explicitly retains the original Y-overlap defect. Its result is xOverlap && yOverlap. Omitting every helper call applies Lecture 3 p.7 and Exercise 1 p.1's selective-detail guidance; it does not replace the original implementation with its correction.
-
-The original long helper annotation and implicit nested boundaries were presentation weaknesses, rather than new Java defects. See sequence-review.md for the final seventeen-arrow audit. Q3.1 remains byte-identical to the preferred lecture-style version.
+The renderer preserves vector output and selectable text. It restores spaces stripped by PlantUML and centres the bold interface headers. Guard backgrounds remain inside orange borders so long conditions stay legible without erasing the frames. Re-render after source changes and inspect the exported PDF, rather than relying on successful generation alone.

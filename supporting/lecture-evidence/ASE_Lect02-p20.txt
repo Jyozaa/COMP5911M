@@ -1,0 +1,12 @@
+Source: Archive.zip → WEEK 1/ASE_Lect02.pdf
+Location: PDF page 20 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: The Solution: Interfaces
+002: dashed line 
+003: signifies weaker 
+004: relationship than 
+005: inheritance
+006: This allows Image to have a different 
+007: superclass from Circle and Rectangle
+008: 20

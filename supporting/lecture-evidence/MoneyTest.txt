@@ -1,0 +1,37 @@
+Source: Archive.zip → WEEK 3/exercise2.zip → exercise2/src/MoneyTest.java
+Location: Original Java physical source line numbers
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+005: import static org.hamcrest.CoreMatchers.equalTo;
+006: import static org.hamcrest.CoreMatchers.is;
+007: import static org.hamcrest.CoreMatchers.not;
+008: import static org.hamcrest.MatcherAssert.assertThat;
+009: import static org.junit.jupiter.api.Assertions.assertAll;
+010: import static org.junit.jupiter.api.Assertions.assertThrows;
+011: 
+012: import org.junit.jupiter.api.BeforeEach;
+013: import org.junit.jupiter.api.Test;
+014: 
+015: class MoneyTest {
+016:   private Money oneFortyNine, oneFifty;
+017: 
+018:   @BeforeEach
+019:   void setUp() {
+020:     oneFortyNine = new Money(1, 49);
+021:     oneFifty = new Money(1, 50);
+022:   }
+023: 
+024:   @Test
+025:   void creation() {
+026:     assertThat(oneFifty.getEuros(), is(1));
+027:     assertThat(oneFifty.getCents(), is(50));
+028:   }
+[intervening lines omitted]
+035:   @Test
+036:   void stringConversion() {
+037:     Money oneFive = new Money(1, 5);
+038:     assertAll(
+039:       () -> assertThat(oneFifty.toString(), is("\u20ac1.50")),
+040:       () -> assertThat(oneFive.toString(), is("\u20ac1.05"))
+041:     );
+042:   }

@@ -1,0 +1,22 @@
+Source: Archive.zip → WEEK 2/UMLSpec2_5_1.pdf
+Location: PDF page 627 (one-based); supplementary, NOT a lecture
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+005: 17.6.4
+006: Notation
+007: 17.6.4.1
+008: InteractionOperand
+009: InteractionOperands are separated by a dashed horizontal line. The InteractionOperands together make up the framed 
+010: CombinedFragment.
+011: Within an InteractionOperand of a Sequence Diagram the order of the InteractionFragments are given simply by the 
+012: topmost vertical position.
+013: 17.6.4.2
+014: InteractionConstraint
+015: An InteractionConstraint is shown in square brackets covering the lifeline where the first event occurrence will occur, 
+016: positioned above that event, in the containing Interaction or InteractionOperand.
+017: <interactionconstraint> ::= ‘[‘ (<Boolean-expression> | ‘else‘) ‘]’
+018: When the InteractionConstraint is omitted, true is assumed.
+019: 17.6.4.3
+020: CombinedFragment
+021: The notation for a CombinedFragment in a Sequence Diagram is a solid-outline rectangle. The operator is shown in a 
+022: pentagon in the upper left corner of the rectangle.

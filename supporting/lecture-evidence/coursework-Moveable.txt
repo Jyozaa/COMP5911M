@@ -1,0 +1,12 @@
+Source: COMP5911_CourseWork_code_26.zip → src/Moveable.java
+Location: ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+005: public interface Moveable{
+006:     /**
+007:      * the x and y components must by shifed
+008:      * delX: shift on x
+009:      * delY: shift on y
+010:      */
+011:     public void shift(final int delX, final int delY);
+012: }

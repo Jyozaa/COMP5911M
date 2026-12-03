@@ -1,0 +1,10 @@
+Source: Archive.zip → WEEK 2/UMLSpec2_5_1.pdf
+Location: PDF page 619 (one-based); supplementary, NOT a lecture
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: 
+002: An asynchronous Message (messageSort equals asynchCall or asynchSignal) has an open arrow head.
+003: 
+004: A synchronous Message (messageSort equals synchCall) has a filled arrow head.
+005: 
+006: A reply Message (messageSort equals reply) has a dashed line with either an open or filled arrow head.

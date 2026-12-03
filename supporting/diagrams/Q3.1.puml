@@ -3,7 +3,7 @@
 skinparam shadowing false
 skinparam roundcorner 0
 skinparam classAttributeIconSize 0
-skinparam padding 2
+skinparam padding 6
 skinparam defaultFontName Arial
 skinparam defaultFontSize 16
 skinparam classFontSize 18
@@ -20,13 +20,13 @@ top to bottom direction
 
 title Q3.1 - Class diagram
 
-' Select design-relevant members, following Exercise 1 page 1.
-' Constructors and legacy demonstrations remain in Java but are not shown.
+' Include construction signatures; omit static console demonstrations.
 class Rectangle {
     topLeftX: int
     topLeftY: int
     width: int
     height: int
+    + Rectangle(x: int, y: int, width: int, height: int)
     + bottomRightX(): int
     + bottomRightY(): int
     # valueInRange(value: int, min: int, max: int): boolean
@@ -44,12 +44,14 @@ interface Moveable <<interface>> #ADE5F7 {
 
 class Sprite {
     # img: Image
+    + Sprite(img: Image, x: int, y: int, width: int, height: int)
     + draw(g: Graphics)
     + shift(delX: int, delY: int)
 }
 
 class Pipe {
     passed: boolean = false
+    Pipe(img: Image, x: int, y: int, width: int, height: int)
     + toString(): String
 }
 

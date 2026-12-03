@@ -1,0 +1,18 @@
+Source: Archive.zip → WEEK 3/exercise3(1).zip → exercise3/exercise3_junit4/src/RentalTest.java
+Location: Original Java physical source line numbers
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+005: import static org.hamcrest.CoreMatchers.is;
+006: import static org.hamcrest.CoreMatchers.sameInstance;
+007: import static org.hamcrest.MatcherAssert.assertThat;
+008: 
+009: import org.junit.Test;
+010: 
+011: public class RentalTest {
+012:   @Test
+013:   public void creation() {
+014:     Car c = new Car("Ford Focus", Car.STANDARD);
+015:     Rental r = new Rental(c, 3);
+016:     assertThat(r.getCar(), sameInstance(c));
+017:     assertThat(r.getDaysRented(), is(3));
+018:   }

@@ -1,0 +1,33 @@
+Source: Archive.zip → WEEK 2/Exercise 1.pdf
+Location: PDF page 1 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Exercise 1
+002: Exercise 1: Creating Diagrams
+003: Effective diagramming is crucial for the communication of ideas in software engineering. This exercise explores 
+004: some of the different ways in which you can draw diagrams for the work you do in COMP5911M.
+005: Preparation
+006: 1. Download exercise1.zip and unzip the archive. This will give you a subdirectory named exercise1, containing 
+007: three Java classes.
+008: 2. The three classes come from an imaginary car rental application that generates a statement of the rental fees 
+009: owed by a customer. Read exercise1/README.md for more details of this application. Then examine the three 
+010: classes, to learn their structure and relationships.
+011: Hand-Drawn Diagrams
+012: Agile software development processes encourage the use of lightweight modelling techniques, in which 
+013: diagrams are often sketched on paper or a whiteboard, or created using Post-it Notes. Important diagrams can 
+014: be captured as digital photos which are then shared via a wiki.
+015: 1. Sketch on paper a simple UML class diagram that represents the relationship 
+016: between Customer, Rental and Car.
+017: Your diagram should show the relationships between the classes as clearly and 
+018: accurately as possible, and it should feature only the fields and methods that 
+019: are most relevant to generating a statement of rental fees. (This means you do 
+020: NOT need to show getters, setters or constructors, for example.)
+021: 2. Sketch on paper a simple UML sequence diagram that shows what happens when the statement() method is 
+022: invoked on a Customer object.
+023: 3. Scan your diagrams, or photograph them using your phone. Transfer the resulting images to the exercise 
+024: 1 directory on your PC or a SoC Linux machine. If necessary, use image editing software to adjust brightness, 
+025: contrast, sharpness. Your goal should be to make the diagrams as clear as possible.
+026: For more information on the benefits and techniques of agile diagramming, see 
+027: Ambler's Just Barely Good Enough essay and the examples of model artifacts at 
+028: agilemodeling.com.
+029: exercise1.zip

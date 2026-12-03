@@ -1,0 +1,28 @@
+Source: COMP5911_CourseWork_code_26.zip → src/Pipe.java
+Location: ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+004: import java.awt.Image;
+005: 
+006: class Pipe extends Sprite{
+007:     /**if true the bird has passed the pipe */
+008:     boolean passed = false;
+009: 
+010:     Pipe(Image img, int x, int y, int width, int height) {
+011:         super(img, x, y, width, height);
+012:     }
+013: 
+014:     @Override
+015:     public String toString(){
+016:         StringBuilder sb = new StringBuilder("<Pipe ");
+017:         sb.append(super.toString());
+018:         if(!passed){
+019:             sb.append(" in use");
+020:         }else{
+021:             sb.append(" no longer used");
+022:         }
+023:         sb.append(">");
+024: 
+025:         return sb.toString();
+026:     }
+027: }

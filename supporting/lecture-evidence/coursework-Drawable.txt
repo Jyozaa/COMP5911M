@@ -1,0 +1,12 @@
+Source: COMP5911_CourseWork_code_26.zip → src/Drawable.java
+Location: ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+004: import java.awt.Graphics;
+005: 
+006: /**
+007:  * interface for drawable objects
+008:  */
+009: public interface Drawable{
+010:     public void draw(Graphics g);
+011: }

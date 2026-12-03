@@ -1,0 +1,16 @@
+Source: Archive.zip → WEEK 2/UMLSpec2_5_1.pdf
+Location: PDF page 611 (one-based); supplementary, NOT a lecture
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+005: 17.2.4.4
+006: ExecutionSpecification
+007: ExecutionSpecifications are represented as thin rectangles (gray or white) on the lifeline (see 17.3.4 (Lifeline)).
+008: We may also represent an ExecutionSpecification by a wider labeled rectangle, where the label usually identifies the 
+009: action that was executed. An example of this can be seen in Figure 17.16.
+010: For ExecutionSpecifications that refer to atomic actions such as reading attributes of a Signal (conveyed by the 
+011: Message), the Action symbol may be associated with the reception OccurrenceSpecification with a line in order to 
+012: emphasize that the whole Action is associated with only one OccurrenceSpecification (and start and finish associations 
+013: refer to the very same OccurrenceSpecification).
+014: Overlapping ExecutionSpecifications on the same lifeline are represented by overlapping rectangles as shown in Figure 
+015: 17.2.
+016: Figure 17.2  Overlapping ExecutionSpecifications

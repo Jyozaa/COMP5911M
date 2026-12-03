@@ -1,0 +1,8 @@
+Source: Archive.zip → WEEK 2/ASE_Lect03.pdf
+Location: PDF page 17 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Package Examples
+002: visibility of class outside 
+003: package can be specified
+004: 17

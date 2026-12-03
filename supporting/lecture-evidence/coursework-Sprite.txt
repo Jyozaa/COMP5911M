@@ -1,0 +1,50 @@
+Source: COMP5911_CourseWork_code_26.zip → src/Sprite.java
+Location: ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+004: import java.awt.Image;
+005: import java.awt.Graphics;
+006: 
+007: /**
+008:  * an image that is to be displayed.
+009:  */
+010: public class Sprite extends Rectangle implements Drawable, Moveable{
+011:     protected Image img;
+012: 
+013:     /**
+014:      * constructor
+015:      */
+016:     public Sprite(Image img, int x, int y, int width, int height){
+017:         super(x, y, width, height);
+018:         this.img= img;
+019:     }
+020: 
+021:     /**
+022:      * implement Drawable
+023:      */
+024:     public void draw(Graphics g){
+025:         g.drawImage(img, topLeftX, topLeftY, width, height, null);
+026:     }
+027: 
+028:     /**
+029:      * implement Moveable
+030:      * delX: change in x axis
+031:      * delY: change in y axis
+032:      */
+033:     public void shift(final int delX, final int delY){
+034:         this.topLeftX += delX;
+035:         this.topLeftY += delY;
+036:     }
+037: 
+038:     public static void main(String[] args){
+039:         System.out.println("Test sprite");
+040:         Sprite testSprite = new Sprite(null, 0, 0, 10, 10);
+041: 
+042:         testSprite.shift(5, -5);
+043:         if (testSprite.topLeftX == 5){
+044:             System.out.println("Sprite test pass");
+045:         }{
+046:             System.out.println("Sprite test fail");
+047:         }
+048:     }
+049: }

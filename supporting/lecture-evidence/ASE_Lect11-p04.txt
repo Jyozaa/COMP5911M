@@ -1,0 +1,17 @@
+Source: Archive.zip → WEEK 6/ASE_Lect11.pdf
+Location: PDF page 4 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Objectives
+002: 4
+003: ●To explore two key concepts in component design: 
+004: cohesion and coupling
+005: ●To introduce some architectural metrics and design 
+006: principles relating to these concepts
+007: Coupling: a measure of the degree of interdependence 
+008: between software components. 
+009: High coupling => changes may not be isolated
+010: Cohesion: a measure of how well elements within a module 
+011: work together to fulfill a single, well-defined purpose.
+012: High cohesion => related classes/functions focused on a single 
+013: domain

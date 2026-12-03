@@ -1,0 +1,13 @@
+Source: Archive.zip → WEEK 5/ASE_Lect09.pdf
+Location: PDF page 18 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Dependency Inversion Principle
+002: 18
+003: The most flexible systems are those in which source code 
+004: dependencies refer to abstractions
+005: But please note that in the real world:
+006: ●There must be some references to concrete classes
+007: ●DIP simply says that those classes should be stable
+008: ●… and that anything volatile should be referenced where 
+009: possible via an abstract class or interface

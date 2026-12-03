@@ -100,7 +100,7 @@ with tempfile.TemporaryDirectory(prefix="cw1-diagrams-") as temporary:
         *[str(source / (name + ".puml")) for name in sorted(selected)],
     ], check=True)
     jobs = [
-        ("Q3.1.pdf", "Q3_1.svg", (841.89, 595.28), lecture_class_style),
+        ("Q3.1.pdf", "Q3_1.svg", (1190.55, 841.89), lecture_class_style),
         ("Q3.2.pdf", "Q3_2.svg", (1190.55, 841.89), lecture_sequence_style),
     ]
     for filename, diagram, size, adjust in jobs:

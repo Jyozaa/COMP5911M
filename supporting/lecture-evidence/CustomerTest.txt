@@ -1,0 +1,34 @@
+Source: Archive.zip → WEEK 3/exercise3(1).zip → exercise3/exercise3_junit4/src/CustomerTest.java
+Location: Original Java physical source line numbers
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+005: import static org.hamcrest.CoreMatchers.containsString;
+006: import static org.hamcrest.CoreMatchers.is;
+007: import static org.hamcrest.MatcherAssert.assertThat;
+008: 
+009: import org.junit.Test;
+010: 
+011: public class CustomerTest {
+012:   private Car car, luxCar, newCar;
+013:   private Customer customer;
+014: 
+015: 
+016:   @Test
+017:   public void creation() {
+018:     customer = new Customer("John Smith");
+019:     assertThat(customer.getName(), is("John Smith"));
+020:     String stmt = customer.statement();
+021:     assertThat(stmt, containsString("Rental record for John Smith:"));
+022:     assertThat(stmt, containsString("Amount owed is £0"));
+023:     assertThat(stmt, containsString("You earned 0 frequent renter points"));
+024:   }
+025: 
+026:   @Test
+027:   public void addRental() {
+028:     customer = new Customer("John Smith");
+029:     car = new Car("Ford Focus", Car.STANDARD);
+030:     customer.addRental(new Rental(car, 3));
+031:     String stmt = customer.statement();
+032:     assertThat(stmt, containsString("Ford Focus: 3 days, £90"));
+033:     assertThat(stmt, containsString("Amount owed is £90"));
+034:     assertThat(stmt, containsString("You earned 1 frequent renter points"));

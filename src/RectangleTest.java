@@ -67,6 +67,17 @@ public class RectangleTest{
     }
 
     @Test
+    public void crossIntersection(){
+        box0 = new Rectangle(0, 4, 10, 2);
+        checkIntersection(new Rectangle(4, 0, 2, 10), true);
+    }
+
+    @Test
+    public void smallIntersection(){
+        checkIntersection(new Rectangle(9, 9, 10, 10), true);
+    }
+
+    @Test
     public void containment(){
         checkIntersection(new Rectangle(2, 2, 3, 3), true);
     }

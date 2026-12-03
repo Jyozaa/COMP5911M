@@ -1,0 +1,110 @@
+Source: COMP5911_CourseWork_code_26.zip → src/FlappyBird.java
+Location: ORIGINAL supplied Java; numbers are original physical source line numbers; not the Q1.2 corrections
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+010: public class FlappyBird extends JPanel implements ActionListener, KeyListener, Drawable{
+011:     //images
+012:     Image backgroundImg;
+013:     Image topPipeImg;
+014:     Image bottomPipeImg;
+015: 
+016:     final GameProps props;
+017: 
+018:     //game logic
+019:     int pipeVelocityX = -4; //move pipes to the left speed (simulates bird moving right)
+020:     int birdVelocityY = 0; //move bird up/down speed.
+021:     int gravity = 1;
+022: 
+023:     Sprite bird;
+024:     ArrayList<Pipe> pipes;
+025:     Random random = new Random();
+026: 
+027:     Timer gameLoop;
+028:     Timer placePipeTimer;
+029:     boolean gameOver = false;
+030:     double score = 0;
+[intervening lines omitted]
+044:         bird = new Sprite(birdImg, props.frameWidth/8, props.frameHeight/2, props.birdWidth, props.birdHeight);
+045:         pipes = new ArrayList<Pipe>();
+046: 
+047:         // create a timer that initalizes pipes
+048:         // uses an anonymous class extending ActionListener
+049:         placePipeTimer = new Timer(props.pipesIntervalMilliseconds(), new ActionListener() {
+050:             @Override
+051:             public void actionPerformed(ActionEvent e) {
+052:                 placePipes();
+053:             }
+054:         });
+055:         placePipeTimer.start();
+056: 
+057:         // start the main game loop
+058:         // the callback is to this object which implements ActionListner
+059:         gameLoop = new Timer(props.framesIntervalMilliseconds(), this);
+060:         gameLoop.start();
+[intervening lines omitted]
+113:     public void move(){
+114:         moveBird();
+115:         movePipes();
+116:     }
+117: 
+118:     /**
+119:      * update the bird
+120:      */
+121:     public void moveBird(){
+122:         // bird move but do not allow above window
+123:         bird.shift(0, birdVelocityY);
+124:         if (bird.topLeftY < 0)
+125:             bird.topLeftY = 0;
+126: 
+127:         // user must keep bird in window
+128:         if(bird.topLeftY > (props.frameHeight-props.birdHeight))
+129:             gameOver = true;
+130: 
+131:         // accelerate bird
+132:         birdVelocityY += props.gravity;
+133:     }
+134: 
+135:     /**
+136:      * update the pipes
+137:      */
+138:     public void movePipes(){
+139:         for(Pipe pipe : pipes){
+140:             pipe.shift(pipeVelocityX, 0);
+141: 
+142:             if (bird.intersects(pipe))
+143:                 gameOver = true;
+144: 
+145:             // test if bird has passed a pipe and score
+146:             if (!pipe.passed && (bird.topLeftX > pipe.topLeftX + pipe.width)) {
+147:                 score += 0.5; //0.5 because there are 2 pipes! so 0.5*2 = 1, 1 for each set of pipes
+148:                 pipe.passed = true;
+149:             }
+150:         }
+151:     }
+152: 
+153:     /**
+154:      * implement ActionListner, will be the callback from the game loop
+155:      */
+156:     @Override
+157:     public void actionPerformed(ActionEvent e) {
+158:         move();
+159:         repaint();
+160:         if(gameOver){
+161:             placePipeTimer.stop();
+162:             gameLoop.stop();
+163:         }
+164:     }
+[intervening lines omitted]
+171:     public void keyPressed(KeyEvent e) {
+172:         if(e.getKeyCode() == KeyEvent.VK_SPACE){
+173:             birdVelocityY = -props.userBoost;
+174:         }
+175:         if(gameOver){
+176:             bird.topLeftY = props.frameHeight/2;
+177:             birdVelocityY = 0;
+178:             pipes.clear();
+179:             gameOver = false;
+180:             score = 0;
+181:             gameLoop.start();
+182:             placePipeTimer.start();
+183:         }

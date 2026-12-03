@@ -1,0 +1,13 @@
+Source: Archive.zip → WEEK 2/ASE_Lect03.pdf
+Location: PDF page 15 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Special Syntax
+002: Indicate abstractness using italics 
+003: or {abstract} constraint
+004: Use a stereotype to 
+005: indicate an interface
+006: no middle section; 
+007: bottom section lists 
+008: methods
+009: 15

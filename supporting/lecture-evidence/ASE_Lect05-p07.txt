@@ -1,0 +1,9 @@
+Source: Archive.zip → WEEK 3/ASE_Lect05.pdf
+Location: PDF page 7 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Class Diagram
+002: The aggregation symbol 
+003: can be used as well, but 
+004: it is often left out.. 
+005: 7

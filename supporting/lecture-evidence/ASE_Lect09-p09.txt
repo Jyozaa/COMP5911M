@@ -1,0 +1,10 @@
+Source: Archive.zip → WEEK 5/ASE_Lect09.pdf
+Location: PDF page 9 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Single Responsibility Principle
+002: A module should have only one (unified) source of changes.
+003: 9
+004: A module should be responsible to one (and only one) actor.
+005: Actor: one or more stakeholders or users who specify what the 
+006: module must do.

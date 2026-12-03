@@ -1,0 +1,14 @@
+Source: Archive.zip → WEEK 2/ASE_Lect03.pdf
+Location: PDF page 7 (one-based); lines are extracted indexes, NOT printed slide lines
+Numbers below are generated page-text indexes or original Java source indexes, as specified above.
+
+001: Agile Perspective
+002: ●UML as a standard is too large and too complex; you only
+003: need a small subset of it to do useful modelling
+004: ●Draw UML diagrams only when they help you move towards 
+005: working software
+006: ●Use only as much detail as you need to help you move
+007: forward with design and implementation
+008: ●Fancy diagramming tools aren’t necessary – sketches on 
+009: paper or a whiteboard are good enough
+010: 7
