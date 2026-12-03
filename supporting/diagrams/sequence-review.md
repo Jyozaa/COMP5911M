@@ -1,50 +1,46 @@
-# Sequence PDF review after audit 2616fe9
+# Current sequence PDF review: lecture-style revision
 
-Reviewed the final exported Q3.2.pdf at 144 dpi. Each sheet was also split into three overlapping high-resolution strips to follow every connector. The strips remain in the temporary lecture-working directory, outside the submission. Review covered each arrow's source and destination, its arrowhead and the execution bar it meets. All synchronous arrows are solid; all replies are dashed. The original method-call order is preserved.
+This checklist describes the single-sheet Q3.2.pdf produced on 3 December 2026. The earlier two-sheet review is preserved in Git commit `03d59ad`.
 
-## Sheet 1: 20 arrows
+## Visual comparison with the teaching material
 
-Each row records the call and its matching reply, so the ten rows cover all twenty arrows.
+The actual figure on `Archive.zip` → `WEEK 2/ASE_Lect03.pdf`, p.25, was rendered again and visually examined before editing. The new PDF follows its pale yellow participant rectangles and bold names. Simple continuous timelines follow the slide. The loop has an orange outline with the operator in its upper-left tab. Labels appear above their horizontal message arrows. Arial provides the same plain sans-serif appearance; the chosen flat colours approximate the palette visible in the slides.
 
-| Call source and destination | Call | Reply / activation check |
-| --- | --- | --- |
-| gameLoop to game | actionPerformed(e) | Final reply returns to the gameLoop execution; game activation encloses the callback |
-| game to itself | move() | Nested execution ends after movePipes; reply reaches enclosing callback execution |
-| game to itself | moveBird() | Further nested execution ends after gravity; reply reaches move execution |
-| game to bird | shift(0, birdVelocityY) | Reply returns from bird execution to moveBird execution before boundary checks |
-| game to itself | movePipes() | Execution surrounds the whole pipe loop; reply returns to move execution |
-| game to pipe | shift(pipeVelocityX, 0) | Reply returns from pipe execution to movePipes execution |
-| game to bird | intersects(pipe) | Reply labelled collision returns after the internal reference; bird execution encloses the reference |
-| game to itself | repaint() | Nested Swing request returns to the callback before gameOver is tested |
-| game to placePipeTimer | stop() | Reply returns from the placement timer execution to game |
-| game to gameLoop | stop() | Reply returns from a nested timer execution to game; callback reply follows separately |
+The lecture's small example does not provide enough detail for self-invocation or conditional scoring. The necessary additional syntax is supported by the supplied UML specification: execution bars in §17.2.4.4, synchronous calls and replies in §17.4.4, guarded optional fragments in §17.6.3.8 and §17.6.4.2. The exported synchronous arrowheads stay filled. Replies stay dashed. Matching the lecture's appearance does not change message semantics.
 
-The method calls inside the pipe loop retain their original receivers. There is no early exit from the loop after a collision. Assignment notes remain notes, rather than fake setter calls.
+There is no interaction-reference frame or separate helper interaction. Direct field updates are written in compact rectangular annotations. Those annotations are explanatory text, not calls to invented methods. The two opt fragments retain conditional scoring and conditional timer stops. Boundary conditions are explicit in the moveBird annotation; collision-triggered gameOver is explicit immediately after the intersection result.
 
-## Sheet 2: 18 arrows
+## Every exported arrow
 
-The reference is named `RectangleIntersects`. It covers only the bird and pipe on sheet 1. The corresponding `sd RectangleIntersects(lhs: Rectangle)` interaction on sheet 2 has exactly those lifelines. It describes only the internal execution, with `lhs` bound to pipe. No external call or external reply is duplicated on sheet 2. The result expression is recorded in a note and returned by the enclosing call on sheet 1.
+The one-page PDF was rendered at 180 dpi and examined in full. Three overlapping strips were also rendered at 144 dpi to follow the individual connectors. Each row below was checked for its source and destination. Arrowheads were followed to the corresponding lifeline or execution bar. The void self-returns are implicit; they do not need separate arrows.
 
-Each row below covers a call plus its corresponding reply.
+| Order | Source → destination | Label / result | Check |
+| --- | --- | --- | --- |
+| 1 | gameLoop → game | actionPerformed(e) | Filled head meets callback execution |
+| 2 | game → itself | move() | Self-call starts nested execution |
+| 3 | game → itself | moveBird() | Further nested execution before bird movement |
+| 4 | game → bird | shift(0, birdVelocityY) | Filled head meets bird execution |
+| 5 | bird → game | Void reply | Dashed reply returns to moveBird execution |
+| 6 | game → itself | movePipes() | Starts after boundary checks and gravity |
+| 7 | game → pipe | shift(pipeVelocityX, 0) | Inside pipe loop; head meets pipe execution |
+| 8 | pipe → game | Void reply | Dashed reply reaches movePipes execution |
+| 9 | game → bird | intersects(pipe) | Calls inherited Rectangle behaviour on bird |
+| 10 | bird → game | xOverlap && yOverlap | Dashed result reply reaches movePipes execution |
+| 11 | game → itself | repaint() | After the complete pipe loop and move() return |
+| 12 | game → placePipeTimer | stop() | Inside gameOver option; correct timer |
+| 13 | game → gameLoop | stop() | Follows placement timer stop |
+| 14 | game → gameLoop | Callback reply | Dashed reply after the conditional stop block |
 
-| Internal call | Receiver | Reply / execution check |
-| --- | --- | --- |
-| First bottomRightX() | pipe | pipe.topLeftX + pipe.width returns to bird |
-| First X valueInRange(...) | bird | Nested self-execution returns xFirst |
-| Second bottomRightX(), guarded by !xFirst | bird | Nested self-execution returns bird.topLeftX + bird.width |
-| Second X valueInRange(...), same guard | bird | Nested self-execution returns xSecond |
-| First bottomRightY() | pipe | pipe.topLeftY + pipe.height returns to bird |
-| First Y valueInRange(...) | bird | Nested self-execution returns yFirst |
-| Repeated pipe bottomRightY(), guarded by !yFirst | pipe | pipe.topLeftY + pipe.height returns to bird |
-| Bird bottomRightY(), same guard | bird | Nested self-execution returns bird.topLeftY + bird.height |
-| Second Y valueInRange(...), same guard | bird | Nested self-execution returns ySecond |
+The five participant names are bold. The three frame borders are continuous and their tab shapes are intact. The guard text has a white background confined to the interior of each frame, so no timeline runs through a condition and the rendering adjustment does not erase an orange border. Text and arrows are unclipped. The smallest text is approximately 11.6 pt on the native A3 landscape page; message labels are approximately 13.2 pt.
 
-Both overlap initialisers execute. The second Y range call intentionally retains the original bottomRightY argument. The final result remains xOverlap && yOverlap. No application call, argument or receiver within this internal trace was changed.
+## Original execution preserved
 
-## Guard and frame review
+Compared with the original Java at Git `1ca044d`, the actual call sequence and receiver choices are unchanged. Bird shifting precedes the top clamp. The lower test remains strict `>` and uses props.birdHeight. Gravity follows those checks. Each pipe shifts before its collision test; scoring follows that test even if gameOver was just set. No break is introduced. Repaint precedes the gameOver option. The timers stop in their original order.
 
-The opaque guard labels leave a small clear margin around the condition text. Vertical lifelines and activation edges are interrupted behind the labels rather than drawn through the characters. All six guards on sheet 1 were inspected; both guards on sheet 2 were inspected. This includes the short top-bound condition and the long scoring condition. Neither frame border crosses the text. The reference frame has an opaque background so its name is also clear of the covered lifelines.
+Rectangle helpers are intentionally summarised under Lecture 3 p.7 and Exercise 1 p.1's selective-detail guidance. The summary records inclusive valueInRange comparisons and short-circuit `||` evaluation within each axis. Both overlap initialisers still execute, with X before Y. It explicitly displays the original second vertical term:
 
-The two sheets retain A3 portrait size. The minimum text sizes are approximately 10.3 pt on sheet 1 and 11.5 pt on sheet 2. No text falls outside a PDF page. Message signatures are readable at native size. Class-diagram review separately confirmed the unchanged relationships and members, with retained static underlines and hollow triangular arrowheads.
+```java
+valueInRange(lhs.bottomRightY(), this.topLeftY, this.bottomRightY())
+```
 
-References rechecked: Archive.zip → WEEK 2/ASE_Lect03.pdf p.25; WEEK 2/UMLSpec2_5_1.pdf PDF pp.611, 619, 627, 633–634, 638 and 640. The interaction-reference convention follows §17.7.4 and Figure 17.19.
+This is the original defective expression. It has not been replaced by the Q1.2 correction. The final returned value remains xOverlap && yOverlap. The original helper calls were re-read to verify this summary; their individual calls no longer need a separate diagram.

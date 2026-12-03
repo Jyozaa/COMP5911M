@@ -20,13 +20,17 @@ The original coursework source at Git commit `1ca044d` takes precedence for comp
 - Lecture 4, page 12 gives the Four As: **Assume, Arrange, Act, Assert** (not a fourth A meaning clean-up). State the valid-domain precondition in each class comment; arrange a fresh fixture; execute one coherent behaviour; assert observable results. No environment-dependent assumption or skipped test is needed. Use clean-up only where resources/global output require it.
 - Tests include positive and negative outcomes, boundaries and both operand orders. Assertion expected values are independent of the production overlap expression. Small helpers remove repeated symmetry assertions without hiding scenario names.
 
-## UML
+## UML: current lecture-led presentation
 
-- Visually checked Lecture 3 pages 9, 10, 12, 14, 15 and 25, Lecture 2 page 20, Exercise 1 pages 3–4 and the UML 2.5.1 sequence notation. Use rectangular class compartments, `name: Type` attributes, `operation(parameter: Type): ReturnType`, visibility symbols `+`, `-`, `#`, and UML `~` for Java package access. Constructors have no return type; static operations are underlined.
-- Interfaces use `«interface»`, a name and an operation compartment, without an empty attribute compartment (Lecture 3 p.15). Solid lines with hollow triangles show generalisation; dashed lines with hollow triangles show realisation (Lecture 2 p.20). Do not add ownership diamonds where the original code only provides inheritance/implementation.
-- Sequence diagrams use typed lifelines, dashed vertical lines, filled arrowheads for synchronous calls, dashed open arrows for replies, activation bars, self-calls, and guarded `opt`/`loop` frames. Lecture 3 p.25 shows a loop; the supplied UML standard supplements its brief coverage of messages, execution specifications and fragments.
-- Direct field reads/assignments are notes, not invented getter/setter calls. Library/internal arithmetic detail can be summarised explicitly; original application calls and their order must remain visible.
-- The slides sometimes use colour; monochrome output is a deliberate permitted simplification. Use PlantUML with editable `.puml` sources and vector PDF export, then render and inspect the PDFs. Model the original code, including its demonstration methods and original overlap expression, rather than Q1.2 or Q2's proposed design.
+The 3 December diagram instruction supersedes the earlier monochrome/comprehensive presentation. See `diagrams/lecture-style.md` for the source-page mapping and selected omissions.
+
+- Visually inspect the actual lecture figures before changing notation. Lecture 2 pp.6, 14, 17, 19–20 and Lecture 3 pp.7, 9–12, 15, 25 are primary. Exercise 1 p.1 explicitly supports selective detail.
+- Use bold names and rectangular class compartments. Concrete classes use light green boxes; interfaces use blue. Follow Lecture 3 p.15's bold interface stereotype/name and its operation-only bottom compartment. Use plain sans-serif lettering.
+- Leave package visibility unspecified. Keep spaces after public/protected symbols. Retain types for returned values; omit `: void`. Constructors and test/demo methods can be omitted when they do not clarify the design. If a future diagram retains a static operation, it must still be identified correctly.
+- Keep the exact four source relationships. Generalisation uses a solid line with a hollow triangle. Interface realisation uses a dashed line with a hollow triangle. No ownership diamond is justified by these declarations.
+- Sequence participants follow Lecture 3 p.25's yellow rectangles and bold names. Timelines are simple and continuous. The loop frame is orange. Synchronous arrow semantics remain accurate even where the small slide illustration is visually ambiguous.
+- Use only the necessary self-calls and execution bars. The two optional fragments use the supplied specification to express actual conditions. Direct assignments belong in compact annotations rather than invented method calls. Helper internals may be summarised accurately; the original collision defect must remain explicit.
+- Retain editable PlantUML source and the PDF rendering script. Check the exported PDFs visually for every connector. A successful generation command alone is not proof of the diagram's accuracy.
 
 ## Submission prose preference from the focused review
 

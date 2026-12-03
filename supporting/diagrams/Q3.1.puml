@@ -1,56 +1,55 @@
 @startuml Q3_1
 !pragma layout smetana
-skinparam monochrome true
 skinparam shadowing false
-skinparam classBackgroundColor white
-skinparam legendBackgroundColor white
 skinparam roundcorner 0
 skinparam classAttributeIconSize 0
-skinparam defaultFontName SansSerif
+skinparam padding 2
+skinparam defaultFontName Arial
 skinparam defaultFontSize 16
 skinparam classFontSize 18
+skinparam classFontStyle bold
+skinparam stereotypeFontStyle bold
+skinparam classBackgroundColor #ADEDDD
+skinparam classBorderColor #66AE9C
+skinparam ArrowColor #222222
 skinparam nodesep 55
 skinparam ranksep 55
 hide empty fields
 hide circle
 top to bottom direction
 
-title Q3.1 - Original supplied classes and interfaces
+title Q3.1 - Class diagram
 
+' Select design-relevant members, following Exercise 1 page 1.
+' Constructors and legacy demonstrations remain in Java but are not shown.
 class Rectangle {
-    ~ topLeftX: int
-    ~ topLeftY: int
-    ~ width: int
-    ~ height: int
-    + Rectangle(x: int, y: int, width: int, height: int)
+    topLeftX: int
+    topLeftY: int
+    width: int
+    height: int
     + bottomRightX(): int
     + bottomRightY(): int
     # valueInRange(value: int, min: int, max: int): boolean
     + intersects(lhs: Rectangle): boolean
     + toString(): String
-    {static} + rectTest(): void
-    {static} + main(args: String[]): void
 }
 
-interface Drawable <<interface>> {
-    + draw(g: Graphics): void
+interface Drawable <<interface>> #ADE5F7 {
+    draw(g: Graphics)
 }
 
-interface Moveable <<interface>> {
-    + shift(delX: int, delY: int): void
+interface Moveable <<interface>> #ADE5F7 {
+    shift(delX: int, delY: int)
 }
 
 class Sprite {
     # img: Image
-    + Sprite(img: Image, x: int, y: int, width: int, height: int)
-    + draw(g: Graphics): void
-    + shift(delX: int, delY: int): void
-    {static} + main(args: String[]): void
+    + draw(g: Graphics)
+    + shift(delX: int, delY: int)
 }
 
 class Pipe {
-    ~ passed: boolean = false
-    ~ Pipe(img: Image, x: int, y: int, width: int, height: int)
+    passed: boolean = false
     + toString(): String
 }
 
@@ -58,11 +57,4 @@ Rectangle <|-- Sprite
 Drawable <|.. Sprite
 Moveable <|.. Sprite
 Sprite <|-- Pipe
-
-legend bottom left
-  Original source: Git 1ca044d. Only declared members are listed.
-  + public    # protected    ~ package visibility; static operations underlined.
-  Rectangle and Sprite are public. Both interfaces are public. Pipe has package visibility.
-  Constructors have no return type. Drawable/Moveable operations are implicitly abstract.
-endlegend
 @enduml

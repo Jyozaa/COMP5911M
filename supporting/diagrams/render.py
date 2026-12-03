@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Render the editable PlantUML diagrams to the two coursework PDFs.
+"""Export the lecture-style PlantUML sources as vector PDFs.
 
-Requires Java, a local PlantUML JAR, CairoSVG and PyMuPDF (generation tools only).
+Requires Java, a local PlantUML JAR, CairoSVG and PyMuPDF.
 Usage: python render.py /path/to/plantuml.jar
-Intermediate SVGs are created in a temporary directory, outside answers/.
+The small SVG adjustments reproduce the lecture's text conventions and keep
+condition labels clear of timelines without erasing their enclosing borders.
 """
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -15,9 +17,82 @@ import cairosvg
 import pymupdf
 
 
+SVG = "{http://www.w3.org/2000/svg}"
 source = Path(__file__).resolve().parent
 repo = source.parent.parent
 jar = Path(sys.argv[1]).resolve()
+
+
+def lecture_class_style(svg):
+    for element in svg.iter(SVG + "text"):
+        text = "".join(element.itertext())
+        if re.match(r"^[+#-]\S", text):
+            # PlantUML removes the source's space after a visibility symbol.
+            element.text = text[0] + " " + text[1:]
+    for group in svg.iter(SVG + "g"):
+        if group.get("id") not in {"elem_Drawable", "elem_Moveable"}:
+            continue
+        box = group.find(SVG + "rect")
+        centre = float(box.get("x")) + float(box.get("width")) / 2
+        for element in group:
+            if element.tag in {SVG + "rect", SVG + "line"}:
+                element.set("style", re.sub(r"stroke:#[0-9A-Fa-f]+;",
+                                           "stroke:#4195AF;",
+                                           element.get("style", "")))
+            if element.tag == SVG + "text" and \
+                    "".join(element.itertext()) in {
+                        "«interface»", "Drawable", "Moveable"}:
+                # Lecture 3 p.15 uses upright bold type for both header lines.
+                element.set("font-style", "normal")
+                element.set("font-weight", "bold")
+                element.set("text-anchor", "middle")
+                element.set("x", str(centre))
+
+
+def lecture_sequence_style(svg):
+    for line in svg.iter(SVG + "line"):
+        style = line.get("style", "")
+        if line.get("x1") == line.get("x2") and "stroke:#606060;" in style:
+            # Lecture 3 p.25 shows simple continuous vertical timelines.
+            line.set("style", re.sub(r"stroke-dasharray:[^;]+;", "", style))
+
+    frames = [element for element in svg.iter(SVG + "rect")
+              if element.get("fill") == "none"]
+    guards = []
+    for parent in list(svg.iter()):
+        for child in list(parent):
+            text = "".join(child.itertext())
+            if child.tag == SVG + "text" and \
+                    text.startswith("[") and text.endswith("]"):
+                parent.remove(child)
+                guards.append(child)
+    layer = ET.SubElement(svg.getroot(), SVG + "g")
+    for text in guards:
+        x = float(text.get("x"))
+        y = float(text.get("y"))
+        size = float(text.get("font-size"))
+        top = y - size * 1.1
+        containing = [frame for frame in frames
+                      if float(frame.get("x")) < x <
+                      float(frame.get("x")) + float(frame.get("width"))
+                      and 0 < y - float(frame.get("y")) < size * 2]
+        left = x - 4
+        right = x + float(text.get("textLength")) + 4
+        if containing:
+            # Keep the knockout inside every edge of its enclosing frame.
+            frame = max(containing, key=lambda item: float(item.get("y")))
+            top = max(top, float(frame.get("y")) + 2)
+            left = max(left, float(frame.get("x")) + 2)
+            right = min(right, float(frame.get("x")) +
+                        float(frame.get("width")) - 2)
+        ET.SubElement(layer, SVG + "rect", {
+            "x": str(left), "y": str(top),
+            "width": str(right - left),
+            "height": str(y + size * 0.25 - top),
+            "fill": "white", "stroke": "none",
+        })
+        layer.append(text)
+
 
 with tempfile.TemporaryDirectory(prefix="cw1-diagrams-") as temporary:
     generated = Path(temporary)
@@ -27,60 +102,19 @@ with tempfile.TemporaryDirectory(prefix="cw1-diagrams-") as temporary:
         str(source / "Q3.2.puml"),
     ], check=True)
     jobs = [
-        ("Q3.1.pdf", ["Q3_1.svg"], (1190.55, 841.89)),
-        ("Q3.2.pdf", ["Q3_2_overview.svg", "Q3_2_collision.svg"],
-         (841.89, 1190.55)),
+        ("Q3.1.pdf", "Q3_1.svg", (841.89, 595.28), lecture_class_style),
+        ("Q3.2.pdf", "Q3_2.svg", (1190.55, 841.89), lecture_sequence_style),
     ]
-    for filename, diagrams, size in jobs:
+    for filename, diagram, size, adjust in jobs:
+        svg = ET.parse(generated / diagram)
+        adjust(svg)
+        vector = pymupdf.open("pdf", cairosvg.svg2pdf(
+            bytestring=ET.tostring(svg.getroot())))
         output = pymupdf.open()
-        for diagram in diagrams:
-            # CairoSVG omits SVG text-decoration: emit explicit static underlines.
-            svg = ET.parse(generated / diagram)
-            namespace = "{http://www.w3.org/2000/svg}"
-            for parent in list(svg.iter()):
-                for child in list(parent):
-                    if child.tag == namespace + "text" and \
-                            child.get("text-decoration") == "underline":
-                        x = float(child.get("x"))
-                        y = float(child.get("y")) + 1.6
-                        width = float(child.get("textLength"))
-                        line = ET.Element(namespace + "line", {
-                            "x1": str(x), "y1": str(y),
-                            "x2": str(x + width), "y2": str(y),
-                            "stroke": child.get("fill", "black"),
-                            "stroke-width": "0.8",
-                        })
-                        parent.insert(list(parent).index(child) + 1, line)
-            # Keep guard labels opaque above lifelines and activation bars.
-            # PlantUML's transparent header text otherwise crosses those lines.
-            guards = []
-            for parent in list(svg.iter()):
-                for child in list(parent):
-                    text = "".join(child.itertext())
-                    if child.tag == namespace + "text" and \
-                            text.startswith("[") and text.endswith("]"):
-                        parent.remove(child)
-                        guards.append(child)
-            if guards:
-                layer = ET.SubElement(svg.getroot(), namespace + "g")
-                for text in guards:
-                    x = float(text.get("x"))
-                    y = float(text.get("y"))
-                    font_size = float(text.get("font-size"))
-                    width = float(text.get("textLength"))
-                    ET.SubElement(layer, namespace + "rect", {
-                        "x": str(x - 4), "y": str(y - font_size * 1.1),
-                        "width": str(width + 8),
-                        "height": str(font_size * 1.35),
-                        "fill": "white", "stroke": "none",
-                    })
-                    layer.append(text)
-            rendered = pymupdf.open("pdf", cairosvg.svg2pdf(
-                bytestring=ET.tostring(svg.getroot())))
-            page = output.new_page(width=size[0], height=size[1])
-            page.show_pdf_page(page.rect + (24, 24, -24, -24), rendered, 0)
-        output.set_metadata({"title": filename[:-4] + " - Original coursework code",
-                             "subject": "COMP5911M draft; original Git 1ca044d"})
+        page = output.new_page(width=size[0], height=size[1])
+        page.show_pdf_page(page.rect + (24, 24, -24, -24), vector, 0)
+        output.set_metadata({"title": filename[:-4] + " - Lecture-style UML",
+                             "subject": "Original supplied Java code"})
         destination = repo / "answers" / filename
         output.save(destination, garbage=4, deflate=True)
         output.close()

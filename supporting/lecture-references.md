@@ -55,3 +55,11 @@ The lecture diagrams listed above were rendered and visually examined. PowerPoin
 ## Focused review after audit of 2616fe9
 
 Rechecked Lecture 3 p.25 and the supplied UML 2.5.1 specification, especially PDF pp.633–634 (printed pp.591–592), §17.7.4 and Figure 17.19. The named interaction reference now covers the same bird/pipe lifelines as its expansion. Guard presentation follows §17.6.4.2 (PDF p.627). Lecture 7 pp.15–18 directly support the explicit setBehaviour/delegated move proposal through the setWeapon/use example. Lecture 11 p.4 supports the revised distinction between coupling and cohesion. Lecture 4 p.12 remains the source for the named Four As in Q1.1.
+
+## Current lecture-led UML revision, 3 December
+
+The new instruction supersedes the earlier choice of comprehensive monochrome diagrams. Freshly rendered and visually inspected: `WEEK 1/ASE_Lect02.pdf` pp.6, 14, 17, 19–20; `WEEK 2/ASE_Lect03.pdf` pp.7, 9–12, 15, 25; `WEEK 2/Exercise 1.pdf` p.1. The current figures use their colour palette and selective level of detail. The class source now omits constructors and legacy demonstrations under the exercise's explicit guidance. Interface headers follow Lecture 3 p.15's upright bold appearance. Package-access markers and void suffixes are omitted at the user's request.
+
+Lecture 3 p.25 is now the primary sequence visual reference. The supplied UML specification is used only for the necessary supplementary syntax: nested execution bars (§17.2.4.4, PDF p.611), synchronous/reply semantics (§17.4.4, PDF p.619), optional fragments (§17.6.3.8, PDF p.625) and guard placement (§17.6.4.2, PDF p.627). Interaction references and their previous separate expansion are no longer used.
+
+The full page-to-feature mapping is in `diagrams/lecture-style.md`. The final sequence audit is in `diagrams/sequence-review.md`. The earlier lecture-reference entries remain a provenance record for previous versions, which are preserved in Git.

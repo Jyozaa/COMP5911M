@@ -1,4 +1,44 @@
-# Verification record
+# Current verification: lecture-style UML revision, 3 December 2026
+
+The user's latest request supersedes the earlier comprehensive/formal UML presentation. This section describes the current deliverables. The older sections below are retained as a history of the first two passes; their page counts and presentation choices do not describe the current PDFs.
+
+## Scope and preserved work
+
+Only Q3.1 and Q3.2 were revised, together with their editable sources and diagram documentation. `answers/Q1.1.md`, `answers/Q1.2.zip`, `answers/Q2.md` and `answers/Q3.3.md` are byte-identical to commit `03d59ad`. Every working Java source is also byte-identical to that commit. The lecture archive is unchanged. The previous PDF/source versions can still be inspected in Git `03d59ad`; no history was rewritten. No push or submission was made.
+
+No Java compilation or test rerun was needed for this diagram-only revision. The prior executed result of 27 passing tests remains recorded below; it is not presented as a new test run.
+
+## Lecture review and modelling decisions
+
+Before editing, the actual diagrams were freshly rendered from Archive.zip and visually inspected: Lecture 2 pp.6, 14, 17, 19–20; Lecture 3 pp.7, 9–12, 15, 25; Exercise 1 p.1. Lecture 3's agile/selective-detail advice now governs the amount of notation. The specification is consulted only for necessary syntax that the small sequence example does not explain.
+
+Q3.1 uses bold class names in green boxes and bold interface headers in blue boxes. Compartments are rectangular, with left-aligned members. Visibility symbols have a following space. Package visibility is unspecified. Interface signatures omit visibility and void suffixes; the other void-returning operations also omit those suffixes. Value-returning operations retain their return types. Exact shown identifiers and parameter types were checked against original Git `1ca044d`.
+
+All original fields are shown. Constructors are omitted under Exercise 1 p.1's explicit selective-detail guidance. The legacy main/rectTest demonstrations are not design operations and are omitted too. No static operation remains, so there is no incorrectly modelled instance version of a static method. The four correct generalisation/realisation relationships remain unchanged, including their solid/dashed line distinction and hollow triangular arrowheads. The lengthy legend and Git references have been removed.
+
+Q3.2 is now one diagram on one sheet. It uses the yellow participant rectangles and orange loop appearance of Lecture 3 p.25. Timelines are continuous, following that lecture figure. The two opt fragments are necessary for scoring and timer-stop conditions; they follow the supplied UML specification §17.6.3.8 and §17.6.4.2. Necessary self-execution bars and call/reply semantics use §17.2.4.4 and §17.4.4 respectively. Synchronous calls remain synchronous. Several void returns are implicit. Compact rectangular annotations display direct field operations without inventing setter calls. There are no interaction-reference frames or separate helper diagrams.
+
+The original Rectangle.intersects helper logic is summarised. Its inclusive range comparisons and intra-axis short-circuit evaluation remain explicit. Both axis initialisers execute in the original order. Crucially, the displayed second Y term remains `valueInRange(lhs.bottomRightY(), this.topLeftY, this.bottomRightY())`, preserving the original defect. The reply remains xOverlap && yOverlap. Helper-call expansion was removed as unnecessary implementation detail, rather than silently corrected.
+
+Specific page-to-feature decisions are documented in `diagrams/lecture-style.md`. `diagrams/sequence-review.md` records the current fourteen-arrow audit. The prior two-sheet diagrams and their audit are retained in Git history.
+
+## Exported-PDF verification
+
+The current PDFs were generated using the existing PlantUML/CairoSVG/PyMuPDF workflow. No new dependency was added. `diagrams/render.py` now exports one page for each source. Its small text-formatting adjustments restore visibility spaces and match the lecture's upright bold interface header. Guard backgrounds stay inside their enclosing frame borders. The script also uses the lecture's continuous timeline style without changing any message arrowhead.
+
+Both final PDFs were rendered at 180 dpi and visually inspected in full after the final layout change. The sequence was additionally inspected in three overlapping enlarged strips. Each of its ten synchronous calls and four explicit replies was traced from source to destination; all labels were checked against the original method receivers. The class diagram's four arrowheads and each compartment were checked against the lecture figures. The orange frames and their tab outlines are complete. Guard text is clear of timelines. No overlap, unreadable condition or clipped label was found.
+
+| Final PDF | Pages | Page size | Text size |
+| --- | ---: | --- | --- |
+| Q3.1 | 1 | A4 landscape | Body approximately 14.7 pt; title approximately 12.8 pt |
+| Q3.2 | 1 | A3 landscape | Message labels approximately 13.2 pt; title approximately 11.6 pt |
+
+Automated checks confirmed that both PDFs reopen, all text falls within the page and no Git legend or em dash remains in the answer PDFs. Q3.1's exact four relationship statements were checked. Comparing the current sequence source with `03d59ad` confirms the same ten synchronous call labels and receiver pairs in the same order. All required boundary/gravity/scoring expressions are present in the final PDF. The answers directory still contains exactly the six requested deliverables.
+
+The missing assessment PDFs remain unavailable, so any unspecified page-size or submission rule cannot be independently checked. The latest instruction explicitly permits selective detail; the omitted constructors/demonstrations and summarised collision helpers are deliberate choices under that instruction. Current changes remain uncommitted for review.
+
+# Historical verification records from the first two passes
+
 
 ## Baseline, inspected before production edits
 
