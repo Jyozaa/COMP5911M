@@ -11,11 +11,6 @@ import java.io.PrintStream;
 import org.junit.Before;
 import org.junit.Test;
 
-/**
- * Coursework Q1.2: automated Sprite tests using JUnit 4 and in-memory images.
- * Assume ordinary coordinates/sizes without int overflow; no display is required.
- * Fresh fixtures keep movement tests independent of execution order.
- */
 public class SpriteTest{
     private Sprite testSprite;
 
@@ -24,6 +19,7 @@ public class SpriteTest{
         testSprite = new Sprite(null, 0, 0, 10, 10);
     }
 
+    // Checks that the sprite keeps its image and initial bounds.
     @Test
     public void creation(){
         BufferedImage img = new BufferedImage(2, 2, BufferedImage.TYPE_INT_ARGB);
@@ -35,18 +31,21 @@ public class SpriteTest{
         assertThat(testSprite.height, is(9));
     }
 
+    // Checks that the sprite moves right and up without changing its size.
     @Test
     public void shift(){
         testSprite.shift(5, -5);
         checkPosition(5, -5);
     }
 
+    // Checks that the sprite moves left and down without changing its size.
     @Test
     public void oppositeShift(){
         testSprite.shift(-5, 5);
         checkPosition(-5, 5);
     }
 
+    // Checks movement from a non-zero position without changing size or image.
     @Test
     public void shiftFromPosition(){
         BufferedImage img = new BufferedImage(2, 2, BufferedImage.TYPE_INT_ARGB);
@@ -59,24 +58,28 @@ public class SpriteTest{
         assertThat(testSprite.img, sameInstance(img));
     }
 
+    // Checks that horizontal movement leaves the Y coordinate and size unchanged.
     @Test
     public void horizontalShift(){
         testSprite.shift(4, 0);
         checkPosition(4, 0);
     }
 
+    // Checks that vertical movement leaves the X coordinate and size unchanged.
     @Test
     public void verticalShift(){
         testSprite.shift(0, -4);
         checkPosition(0, -4);
     }
 
+    // Checks that zero movement leaves the position and size unchanged.
     @Test
     public void zeroShift(){
         testSprite.shift(0, 0);
         checkPosition(0, 0);
     }
 
+    // Checks the position and bottom right corner after repeated shifts.
     @Test
     public void repeatedShift(){
         testSprite.shift(5, -5);
@@ -86,6 +89,7 @@ public class SpriteTest{
         assertThat(testSprite.bottomRightY(), is(13));
     }
 
+    // Checks that shifting the sprite changes intersection results in both directions.
     @Test
     public void shiftedIntersection(){
         Rectangle box0 = new Rectangle(0, 15, 10, 10);
@@ -96,6 +100,7 @@ public class SpriteTest{
         assertThat(box0.intersects(testSprite), is(true));
     }
 
+    // Checks that the shifted sprite is drawn within its expected bounds.
     @Test
     public void drawing(){
         BufferedImage img = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
@@ -117,6 +122,7 @@ public class SpriteTest{
         assertThat(canvas.getRGB(5, 10), is(0));
     }
 
+    // Checks that the demonstration prints success without also printing failure.
     @Test
     public void demonstrationOutput(){
         ByteArrayOutputStream output = new ByteArrayOutputStream();
@@ -133,7 +139,6 @@ public class SpriteTest{
                                         + "Sprite test pass" + System.lineSeparator()));
     }
 
-    // Coursework Q1.2: assert both axes and that movement preserves size.
     private void checkPosition(int x, int y){
         assertThat(testSprite.topLeftX, is(x));
         assertThat(testSprite.topLeftY, is(y));

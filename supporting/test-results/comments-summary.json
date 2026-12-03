@@ -1,0 +1,71 @@
+{
+  "baseline": "928d6f9888effbb58c6e5912e1d84dc584ed313e",
+  "files": {
+    "RectangleTest.java": {
+      "comments": 19,
+      "tests": 19,
+      "only_comments_changed": true,
+      "non_comment_text_byte_identical": true,
+      "before_sha256": "a971b92dd5cf7a3ebd16d15c4d0ffeeb993f298d8d1d49670d9e00b007d96e20",
+      "after_sha256": "b678618c60aec2a15f401ba8db155840b2a56e1d2de87c87389ecf2070e1da9b",
+      "code_sha256": "811c110605d18fc6962617a241764d27e86bb1878d060a06e32ebb1cc3edd552"
+    },
+    "SpriteTest.java": {
+      "comments": 11,
+      "tests": 11,
+      "only_comments_changed": true,
+      "non_comment_text_byte_identical": true,
+      "before_sha256": "4bad4c245a79754982d05dabd61ca69f0399c95aa1fff8e2ed109b178921f3a7",
+      "after_sha256": "e13172ad2d2d7eb582745a3627a53e516c3221475460facb99e4c90be68bab4f",
+      "code_sha256": "8a726da14570cdb16f779b876fba4d56e66da206cbcdcf9575214a0c0e2edded"
+    }
+  },
+  "protected_files": {
+    "answers/Q2.md": "2a6dbd6eadde3d744fffc348e8d8c72ddb97624cc5822081b59020e8376ba1d9",
+    "answers/Q3.2.pdf": "1228b0e902e03fa2d5e0810a75acf61d4b095320e55403597a23a1f0121cf7b7",
+    "answers/Q3.1.pdf": "1f678b6f467c51801948f45aeff901b642d744e0ce4256293c52c913b75fd3e1",
+    "answers/Q1.1.md": "0802513fe22ff5dea609a4b993f3c5debbb665caa5b100906e0b9dfeda2d8f94",
+    "answers/Q3.3.md": "0e885f93383941c15a7662dce6c7ab89652c81e6c48f340ebc8c7b54235af133",
+    "src/Drawable.java": "670c3b3c051cd3e6e8deb5965ab38506f49a353c4ecb03d153bb8eeeceee79f2",
+    "src/FlappyBird.java": "e5ef981d367019452f915c6e4b389ac1d17268d9a0ec3708c0a3f1493ecdc488",
+    "src/GameProps.java": "13fafbd8a746ebb5be2a574dcd87372b5d44f717d859bc20c8dfa5330621de12",
+    "src/Moveable.java": "f4be89747a9452813c9eef76795642d5ef31536b612389665522a85b6b2cc190",
+    "src/Sprite.java": "ea423a8f98c6d56653e2def753c0d1b9599770df3eb9393e01e1481a6dc8c11c",
+    "src/Pipe.java": "55245f447972ef0eb7792778a3e16df8442de345357875df7858d407ec363914",
+    "src/Rectangle.java": "c215072cc844eba3a6dcbf0499c7c0ac718e04b4c1ed187a536f9e95a79a451d",
+    "src/App.java": "3d74caaf0e0a7d5d9cca061b98ea9afa00ee3ca76bbaa0f15153da01bfccc97a"
+  },
+  "production_matches_starter": true,
+  "zip": {
+    "entries": [
+      "RectangleTest.java",
+      "SpriteTest.java"
+    ],
+    "sources_byte_identical": true,
+    "integrity_ok": true,
+    "sha256": "095ea1535c79ff04b88b4dd890f29cce72fd67a1f1670b3fd40277a57196f972"
+  },
+  "execution": {
+    "java": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "compile_exit": 0,
+    "test_exit": 1,
+    "found": 30,
+    "started": 30,
+    "successful": 23,
+    "failed": 7,
+    "skipped": 0,
+    "aborted": 0,
+    "known_failures": {
+      "SpriteTest.shiftedIntersection": " Expected: is <true>      but: was <false>",
+      "RectangleTest.smallIntersection": "box0 intersects box1 Expected: is <true>      but: was <false>",
+      "RectangleTest.verticalEdge": "box0 intersects box1 Expected: is <true>      but: was <false>",
+      "SpriteTest.demonstrationOutput": " Expected: is \"Test sprite\\nSprite test pass\\n\"      but: was \"Test sprite\\nSprite test pass\\nSprite test fail\\n\"",
+      "RectangleTest.partialVerticalOverlap": "box0 intersects box1 Expected: is <true>      but: was <false>",
+      "RectangleTest.corner": "box0 intersects box1 Expected: is <true>      but: was <false>",
+      "RectangleTest.negativeCoordinates": "box0 intersects box1 Expected: is <true>      but: was <false>"
+    },
+    "unexpected_failures": []
+  },
+  "redundant_directory_removed": true,
+  "answers_directory_exactly_six_files": true
+}

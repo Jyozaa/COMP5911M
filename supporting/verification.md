@@ -1,4 +1,23 @@
-# Final lecturer-clarification verification
+# Final verification
+
+## Current Q1.2 comment-only verification
+
+The comment revision uses baseline 928d6f9888effbb58c6e5912e1d84dc584ed313e with a clean starting working tree. Only comments in the two test classes were changed. There are exactly 19 single-line comments in RectangleTest.java and 11 in SpriteTest.java, each a short sentence immediately above its @Test annotation. No block/Javadoc, class-level, fixture, helper or method-body comments remain; no em dash is present.
+
+The Java-aware comparison preserves quoted strings and removes only comment-only lines. The remaining text, including every other blank line and all indentation, is byte-identical to the baseline. Imports, annotations, fixtures, methods, assertions, expected values and method order are unchanged. All eight production sources still exactly match the starter. The other five answers, including both PDFs, are byte-identical to the latest baseline.
+
+The final ZIP contains exactly RectangleTest.java and SpriteTest.java at its root. Integrity and byte identity with src succeed. A clean starter overlaid with this ZIP has all ten Java source files byte-identical to the working project. That complete project compiled successfully using the supplied JUnit JAR under Java 21.0.11. All 30 tests ran: 23 passed, the same seven known original-code tests failed, and none were skipped or aborted. There are no unexpected failures. Test exit 1 is the expected original-code outcome.
+
+The redundant answers/Q1.2 directory was removed after verification; .DS_Store metadata was also removed so answers/ contains exactly the six required files. No production source, assertion or other answer was changed. Older source-byte/ZIP hash claims below describe their earlier snapshots; this record supersedes them for the current comments and archive only. Existing diagram geometry remains unchanged.
+
+| Current file | SHA-256 |
+| --- | --- |
+| src/RectangleTest.java | `b678618c60aec2a15f401ba8db155840b2a56e1d2de87c87389ecf2070e1da9b` |
+| src/SpriteTest.java | `e13172ad2d2d7eb582745a3627a53e516c3221475460facb99e4c90be68bab4f` |
+| answers/Q1.2.zip | `095ea1535c79ff04b88b4dd890f29cce72fd67a1f1670b3fd40277a57196f972` |
+
+Current evidence: [execution log](test-results/comments-tests.txt), [source/ZIP hash and comparison summary](test-results/comments-summary.json), [verification script](test-results/verify-test-comments.py). The seven failing method names were parsed from actual JUnit XML reports and match the recorded expected set exactly. Earlier clarification logs retain their prior line numbers and ZIP hashes as historical evidence.
+
 
 The testing-only clarification was verified against baseline `259e8cd5de0583524c217079022867a2853cb791` (`temp`). HEAD matched and the working tree was clean before this targeted pass. The [lecturer Q&A](lecturer-clarifications.md) permits failing tests that expose original supplied bugs; production correction is optional and earns no bonus. Main methods are optional, and conditional/loop components may be used where useful.
 
@@ -10,7 +29,7 @@ The Q3.2 layout refinement starts from baseline 99e40b61c50191f78572e72e2d449f01
 
 Rectangle.java and Sprite.java were restored directly from `/Users/joe/Downloads/CW1/COMP5911_CourseWork_code_26.zip`. Before restoration, those original bytes were compared with the preserved original repository source. All eight working production Java files now equal the starter byte-for-byte; the supplied JUnit JAR also matches. No new validation contract or production redesign was introduced.
 
-RectangleTest.java and SpriteTest.java remain byte-identical to the reviewed baseline, containing 19 and 11 tests respectively. Assertions and expectations were not weakened, suppressed or ignored. crossIntersection, smallIntersection and shiftFromPosition remain intact. Existing JUnit 4/Hamcrest conventions and fixture organisation are preserved.
+The executable text of RectangleTest.java and SpriteTest.java is unchanged, containing 19 and 11 tests respectively; their comments now follow the current per-test rule above. Assertions and expectations were not weakened, suppressed or ignored. crossIntersection, smallIntersection and shiftFromPosition remain intact. Existing JUnit 4/Hamcrest conventions and fixture organisation are preserved.
 
 The regenerated answers/Q1.2.zip contains exactly two root entries:
 
@@ -57,7 +76,7 @@ Current execution evidence:
 - [Machine-readable execution summary](test-results/clarification-summary.json)
 - [Reproduction script](test-results/verify-clarification.py)
 
-Earlier completeness-*, final-*, before/after-fix and refinement logs are historical evidence of prior states. They are not current submission results. The older completeness scripts are explicitly labelled historical and refuse the current testing-only state before changing the ZIP. Use the clarification scripts for the current deliverables.
+Earlier completeness-*, final-*, before/after-fix and refinement logs are historical evidence of prior states. They are not current submission results. The older completeness scripts are explicitly labelled historical and refuse the current testing-only state before changing the ZIP. Use verify-test-comments.py for the current comment/source/ZIP verification; the clarification scripts retain their earlier byte-identity assumptions.
 
 ## UML and lecture alignment
 

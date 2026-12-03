@@ -9,7 +9,7 @@ The original coursework source at Git commit `1ca044d` takes precedence for comp
 - Most car-rental examples use two-space indentation and an opening brace on the declaration line. The starter uses four spaces, usually with no space before a declaration's brace, and has one separate-line brace in `intersects`. New test files use four spaces and the starter's declaration-brace style; existing source formatting and CRLF endings are preserved. No whole-file reformatting.
 - Lecture imports normally list static assertions before library imports, separated by a blank line. Use explicit imports in new tests. Leave existing imports alone.
 - Use plain Java and ordinary loops; introduce no build framework, game architecture or language feature beyond the supplied examples. Retain the default package and README's `javac`/ConsoleLauncher workflow.
-- Comments and Javadoc explain intent in the examples. Mark each new test class as a coursework addition. Keep restored production files byte-identical to the starter; there are no submitted production corrections to annotate. Do not reproduce typos or obsolete copyright/authorship claims from teaching files.
+- The final test files use exactly one short // sentence immediately above each @Test and no other comments. Do not use class-level comments or Javadoc in those two files. Keep restored production files byte-identical to the starter; there are no submitted production corrections to annotate. Do not reproduce typos or obsolete copyright/authorship claims from teaching files.
 - The `Money` example validates its monetary domain with `IllegalArgumentException`; this is not evidence that the coursework rectangle must reject negative dimensions or null arguments. Do not invent an exception contract. Preserve surrounding behaviour and use `try/finally` to release graphics and restore captured output in tests.
 
 ## Tests
@@ -17,7 +17,7 @@ The original coursework source at Git commit `1ca044d` takes precedence for comp
 - Primary compatibility example: `WEEK 3/exercise3(1).zip`, `exercise3/exercise3_junit4/src/{CarTest,CustomerTest,RentalTest}.java`: separate public `TypeTest` classes, public void `@Test` methods, concise names such as `creation`, `changePriceCode` and `addRental`, Hamcrest `assertThat(..., is(...))`, plus `sameInstance` for references.
 - `WEEK 3/exercise2.zip`, `exercise2/src/MoneyTest.java` uses JUnit 5, a private fixture, `setUp`, `creation`, `centsTooLow` and `stringConversion`. The lecture-05 demonstration also uses JUnit 5 fixtures. Adopt the fixture idea using JUnit 4 `@Before`, as shown explicitly in Lecture 4, page 9; do not import Jupiter or `assertAll`.
 - The supplied standalone 1.9.3 JAR contains `org.junit.Test`, `org.junit.Before`, `org.hamcrest.CoreMatchers` and `org.hamcrest.MatcherAssert`. Use only these bundled JUnit 4/Hamcrest features, executed by the Vintage engine.
-- Lecture 4, page 12 gives the Four As: **Assume, Arrange, Act, Assert** (not a fourth A meaning clean-up). State the valid-domain precondition in each class comment; arrange a fresh fixture; execute one coherent behaviour; assert observable results. No environment-dependent assumption or skipped test is needed. Use clean-up only where resources/global output require it.
+- Lecture 4, page 12 gives the Four As: **Assume, Arrange, Act, Assert** (not a fourth A meaning clean-up). Use valid fixture inputs; arrange a fresh fixture; execute one coherent behaviour; assert observable results. No environment-dependent assumption or skipped test is needed. Use clean-up only where resources/global output require it.
 - Tests include positive and negative outcomes, boundaries and both operand orders. Assertion expected values are independent of the production overlap expression. Small helpers remove repeated symmetry assertions without hiding scenario names.
 
 ## UML: final lecture-led presentation
@@ -36,7 +36,7 @@ The [reading guide](diagram-reading-guide.md) gives the exact final notation/sou
 
 Do not use em dashes or three-part comma lists in answer prose. Use connected sentences or pairs. Technical coordinates and Java/UML signatures retain their required commas. Preserve original lecture wording in evidence extracts even where the quoted source has different punctuation.
 
-Use British English and source identifiers. Clearly distinguish proposed Q2 names from original classes. Keep internal review/Git/Codex wording outside all six submission deliverables, including PDF annotations/metadata and source comments. Source comments identifying coursework changes remain appropriate.
+Use British English and source identifiers. Clearly distinguish proposed Q2 names from original classes. Keep internal review/Git/Codex wording outside all six submission deliverables, including PDF annotations/metadata and source comments. Test comments describe the individual tests without question numbers or development history.
 
 ## Lecturer clarification and testing-only submission
 

@@ -1,5 +1,12 @@
 # Final review and assessment compliance
 
+## Current Q1.2 comment-only revision
+
+Baseline: 928d6f9888effbb58c6e5912e1d84dc584ed313e. RectangleTest.java now has exactly 19 short // comments and SpriteTest.java exactly 11, one immediately above every @Test. All previous comments were removed. No class/fixture/helper/body comment, Javadoc, block comment or em dash remains. Java-aware comparison proves every non-comment character and all other blank lines unchanged, including assertions and formatting. Original production sources and the five other answers remain byte-identical.
+
+The two-source ZIP was regenerated and independently extracted into the original starter. All compiled Java source bytes match the working project. Compilation succeeds; 30 tests execute with 23 passes and precisely the seven known original-code failures, with no skipped, aborted or unexpected tests. answers/Q1.2 and metadata were removed; answers/ contains exactly the six deliverables. Current source and ZIP hashes are in [comments-summary.json](test-results/comments-summary.json); [execution log](test-results/comments-tests.txt) and [verification details](verification.md) record the checks. Older raw source/ZIP hashes are historical snapshots; existing UML verification still applies to unchanged PDFs.
+
+
 The testing-only clarification below was reviewed against baseline `259e8cd5de0583524c217079022867a2853cb791` (`temp`). HEAD matched that commit and the working tree was clean before this work. No push, merge or submission was performed.
 
 ## Current Q3.2 layout-only refinement
@@ -10,7 +17,7 @@ This layout pass used baseline 99e40b61 with a clean working tree. Only Q3.2 and
 
 The [separate lecturer-Q&A record](lecturer-clarifications.md) quotes the user-supplied discussion-board statements. Original bugs may remain and tests may fail; no bonus is awarded for fixes. Main methods are optional. Conditional/loop components may be used where needed. No post URL/date/identifier was supplied or invented.
 
-Following the user's preference, Rectangle.java and Sprite.java are restored exactly to the verified starter. All 30 tests remain byte-identical to the baseline. The submission contains only the two added test classes. Known failures expose original bugs and are permitted by the clarification; there are no unexpected failures. Previous corrected-code results are historical or explicitly temporary diagnostic evidence.
+Following the user's preference, Rectangle.java and Sprite.java are restored exactly to the verified starter. All executable test text is unchanged; only per-test comments have been revised as recorded above. The submission contains only the two added test classes. Known failures expose original bugs and are permitted by the clarification; there are no unexpected failures. Previous corrected-code results are historical or explicitly temporary diagnostic evidence.
 
 ## Requirements and source hierarchy
 
@@ -68,7 +75,7 @@ Counts use whitespace-separated words including the opening recommendation; tech
 | Individual requirement | Final implementation / evidence |
 | --- | --- |
 | Testing-only approach | Rectangle.java and Sprite.java restored byte-for-byte from the starter, verified against preserved original source. All eight working production classes now equal the starter. |
-| Preserve improved tests | RectangleTest has 19 tests; SpriteTest has 11. Every byte equals the reviewed baseline test source. No assertion weakened, ignored or suppressed. |
+| Preserve improved tests | RectangleTest has 19 tests; SpriteTest has 11. Every non-comment character matches the comment-revision baseline. No assertion weakened, ignored or suppressed. |
 | Normal/negative/boundary coverage | Existing containment and separation; exact contact; crossing rectangles without contained corners; 1×1 overlap; negative coordinates; all helper tests retained. |
 | Symmetry | checkIntersection(Rectangle, boolean) retains assertions in both operand orders. Assertions fail normally when an original defect is exposed. |
 | Sprite movement/invariants | Both axes; opposite/zero/single-axis/repeated movement; non-zero start with 7×9 size and image identity; inherited collision and actual drawing pixels. |
@@ -76,7 +83,7 @@ Counts use whitespace-separated words including the opening recommendation; tech
 | Lecturer's coding style | JUnit 4 @Before/@Test, public void test methods, concise camelCase names and static Hamcrest is/sameInstance imports. Existing four-space starter conventions preserved. |
 | Valid contract and fixtures | Fresh fixtures; ordinary coordinates and sizes without overflow; no new invalid-input or exception contract. |
 | Resource handling | Graphics disposed and System.out restored with finally. |
-| Change comments | Test-class Javadocs identify Q1.2 additions. Original production comments remain unchanged; no bug-fix comments are added to unchanged classes. |
+| Change comments | Exactly one short // sentence immediately above each @Test: 19 Rectangle comments and 11 Sprite comments. No other test-file comments. Original production comments remain unchanged. |
 | Packaging | Exactly RectangleTest.java and SpriteTest.java at ZIP root, each byte-identical to src. No original class, corrected copy, library or compiled file. |
 | Reproducibility | Complete fresh-project compilation and execution for the original, working, ZIP-reconstructed and temporarily corrected projects. |
 
@@ -105,7 +112,7 @@ The previously considered separateDiagonally test remains omitted because indepe
 
 Original source basis: [Rectangle](lecture-evidence/coursework-Rectangle.txt) 56–74 and [Sprite](lecture-evidence/coursework-Sprite.txt) 33–48. The expected overlap follows the coordinates and inclusive valueInRange boundaries, independently of the erroneous expression. Applying only the previously verified production corrections in a disposable copy makes all 30 tests pass, supporting the diagnosis. That temporary copy is deleted by the verification script and never placed in src or answers.
 
-Current evidence: [working](test-results/clarification-working.txt), [original](test-results/clarification-original.txt), [ZIP reconstruction](test-results/clarification-zip.txt), [temporary diagnostic copy](test-results/clarification-temporary-corrected.txt), [summary](test-results/clarification-summary.json), [verification script](test-results/verify-clarification.py). Logs prefixed completeness- or final- and earlier before/after/refinement results are historical, not current submission outcomes.
+Current comment/source/ZIP evidence: [execution](test-results/comments-tests.txt), [hash/comparison summary](test-results/comments-summary.json), [verification script](test-results/verify-test-comments.py). Earlier clarification logs and the temporary diagnostic copy are retained as historical evidence for the same executable tests. Logs prefixed completeness- or final- and earlier before/after/refinement results are historical, not current submission outcomes.
 
 **Correctness and completeness:** The seven failures are genuine original-code defects exposed by correct assertions, not a defective submission under the lecturer's clarification. No unexpected failures remain. Correcting supplied bugs is optional, so passing every test is not imposed as an assessment requirement. **Limits:** tests are not commercial acceptance testing; the exact external lab JDK version remains unverified where hidden in the brief.
 
@@ -200,7 +207,7 @@ The final 1580 × 1360 point vector page has about 15.4-point annotations/guards
 
 ## Presentation, evidence and acceptance
 
-Written answers contain no em dash or three-part comma list of the user's prohibited form. Technical coordinates and signatures preserve necessary commas. Answer prose and PDF text/metadata were scanned for internal workflow/history references. Submission comments identify coursework changes without Git/Codex wording. The six answers stand alone.
+Written answers contain no em dash or three-part comma list of the user's prohibited form. Technical coordinates and signatures preserve necessary commas. Answer prose and PDF text/metadata were scanned for internal workflow/history references. Submission comments describe individual tests without question numbers or internal development wording. The six answers stand alone.
 
 The reading guide was checked against the final diagrams, its relative links and numbered ranges. Extracts were regenerated from the actual archives; Java ranges refer to the original downloaded starter. Visual-only evidence is identified by position, without invented text lines. A reproducible audit records the final checks in [verification.md](verification.md).
 
