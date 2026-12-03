@@ -1,4 +1,5 @@
 @startuml Q3_2
+' Semantic trace; sequence_layout.py controls the final vector placement.
 skinparam shadowing false
 skinparam roundcorner 0
 skinparam defaultFontName Arial
@@ -22,11 +23,11 @@ skinparam noteBorderColor #AAAAAA
 hide footbox
 
 title Q3.2 - One game-loop callback
+participant "gameLoop: Timer" as timer
+participant "game: FlappyBird" as game
 participant "bird: Sprite" as bird
 participant "pipe: Pipe" as pipe
-participant "game: FlappyBird" as game
 participant "placePipeTimer: Timer" as placement
-participant "gameLoop: Timer" as timer
 
 timer -> game: actionPerformed(e)
 activate game
@@ -36,16 +37,14 @@ game -> game: moveBird()
 activate game
 game -> bird: shift(0, birdVelocityY)
 activate bird
-bird --> game
 deactivate bird
 opt bird.topLeftY < 0
-    rnote over game: bird.topLeftY = 0
+    rnote right of game: bird.topLeftY = 0
 end
-opt bird.topLeftY > props.frameHeight - props.birdHeight
-    rnote over game: gameOver = true
+opt bird.topLeftY >\nprops.frameHeight - props.birdHeight
+    rnote right of game: gameOver = true
 end
-rnote over game: birdVelocityY += props.gravity
-game --> game
+rnote right of game: birdVelocityY += props.gravity
 deactivate game
 
 game -> game: movePipes()
@@ -53,29 +52,25 @@ activate game
 loop for (Pipe pipe : pipes)
     game -> pipe: shift(pipeVelocityX, 0)
     activate pipe
-    pipe --> game
-    deactivate pipe
+        deactivate pipe
     game -> bird: intersects(pipe)
     activate bird
-    rnote over bird, pipe
-      Check horizontal and vertical overlap using valueInRange().
-      The second Y comparison uses lhs.bottomRightY().
+    rnote right of bird
+      Test rectangle overlap.
     end rnote
     bird --> game: xOverlap && yOverlap
     deactivate bird
     opt intersects(pipe) returned true
-        rnote over game: gameOver = true
+        rnote right of game: gameOver = true
     end
-    opt !pipe.passed && (bird.topLeftX > pipe.topLeftX + pipe.width)
-        rnote over game, pipe
+    opt !pipe.passed &&\n(bird.topLeftX > pipe.topLeftX + pipe.width)
+        rnote right of game
           score += 0.5
           pipe.passed = true
         end rnote
     end
 end
-game --> game
 deactivate game
-game --> game
 deactivate game
 
 game -> game: repaint()
@@ -83,6 +78,5 @@ opt gameOver
     game -> placement: stop()
     game -> timer: stop()
 end
-game --> timer
 deactivate game
 @enduml

@@ -1,6 +1,10 @@
 # Final review and assessment compliance
 
-Reviewed 3 December 2026 against the required baseline `259e8cd5de0583524c217079022867a2853cb791` (`temp`). HEAD matched that commit and the working tree was clean before this work. No push, merge or submission was performed.
+The testing-only clarification below was reviewed against baseline `259e8cd5de0583524c217079022867a2853cb791` (`temp`). HEAD matched that commit and the working tree was clean before this work. No push, merge or submission was performed.
+
+## Current Q3.2 layout-only refinement
+
+This layout pass used baseline 99e40b61 with a clean working tree. Only Q3.2 and its supporting layout/verification documents changed. All five other answers and every Java source are byte-identical to that baseline. Earlier Java execution results below are reused for those identical inputs; no Java build or submission ZIP was regenerated in this pass.
 
 ## Lecturer clarification and final decision
 
@@ -32,7 +36,7 @@ The targeted pass reopened Lecture 3 page 25, Lecture 8 page 19 and Exercise 1 p
 | Q1.2 | 25 | Added/modified Java source ZIP | 30 tests execute: 23 pass, 7 known original-code failures; clean ZIP agrees |
 | Q2 | 15 | Text, maximum 350 words | 316 words; concrete platform generation/scoring and coherent Strategy transitions |
 | Q3.1 | 20 | UML PDF | Five types; four correct relationships; all declared fields/instance operations plus constructors |
-| Q3.2 | 20 | UML PDF | Single-page original callback trace; ten calls plus seven explicit replies |
+| Q3.2 | 20 | UML PDF | Single-page original callback trace; ten calls plus one Boolean reply; implicit void completion at bar ends |
 | Q3.3 | 5 | Text recommendation, maximum 100 words | 89 words; Adequate, grounded in original-code weaknesses and reusable abstractions |
 
 Counts use whitespace-separated words including the opening recommendation; technical punctuation is retained. No predicted marks or invented detailed rubric is given.
@@ -152,27 +156,24 @@ Current evidence: [working](test-results/clarification-working.txt), [original](
 
 **Actual question:** “Produce a UML sequence diagram showing what happens when the main game loop object calls the move method of FlappyBird.” Brief page 3; Gradescope page 4. **20 marks; PDF.** [Diagram](../answers/Q3.2.pdf).
 
-| Individual requirement | Verified final execution |
+| Individual requirement | Final representation and verification |
 | --- | --- |
-| Timer callback and method entry | gameLoop→actionPerformed(e), then move and moveBird self-calls. |
-| Bird movement and boundaries | shift(0,birdVelocityY); separate opt guards for clamp <0 and strict lower >; gravity +=props.gravity outside both options afterwards. |
-| Method completion | moveBird reply closes its bar before movePipes; movePipes closes after loop; move closes before repaint. |
-| Iterate all pipes | Loop label uses exact for-each form. Each pipe shifts before bird.intersects(pipe). No early exit after gameOver. |
-| Original intersection implementation | Note explicitly describes second Y comparison using lhs.bottomRightY(); returned xOverlap&&yOverlap. No corrected implementation is substituted. |
-| Collision consequence | opt [intersects(pipe) returned true] encloses the direct assignment. Guard describes the previous reply, not another call or a Java local variable. |
-| Independent scoring | Exact !passed and strict X condition; score+=0.5 then passed=true. Remains independent of collision. |
-| Callback completion | repaint after move; under gameOver stop placePipeTimer first, then gameLoop; callback reply afterwards. |
-| Participants and activations | Five actual runtime roles; game is an explanatory label for this. Callback stays active through timer stops; nested methods visibly end correctly. |
-| Frames and spacing | Five independent options plus one pipe loop; central game activity with timers at right. Frame widths accommodate guards and can cross idle lifelines without introducing events. Complete orange borders and unobscured labels. |
-| Detail choice | Summarise range/corner internals instead of adding numerous short-circuit branches or a second page. No ref/sd frame added. |
+| Natural object arrangement | gameLoop/game/bird/pipe/placePipeTimer from left to right; initiating timer at left; most gameplay calls rightward. |
+| Movement and boundaries | move calls moveBird, then movePipes. Bird shift precedes independent upper/lower options; gravity is outside both. |
+| Clear nested completion | Exposed game-bar offsets show callback, enclosing move and separate moveBird/movePipes. Their gray bottom edges retain actual completion before the caller continues. |
+| Iteration | Every pipe shifts before bird.intersects(pipe); no early exit after gameOver. Pipe loop excludes both timers. |
+| Original collision query | Simplified overlap note beside the bird. Original xOverlap && yOverlap remains explicit; detailed original Y expression is in the guide. |
+| Independent collision and scoring | Returned-true collision opt and scoring opt remain siblings; no invented result variable or mutually exclusive branch. |
+| Callback completion | move bar ends before repaint. Under gameOver, stop placement then main timer. Callback ends below the shutdown frame. |
+| Five conditions retained | Upper/lower/collision frames span game only; scoring includes relevant game/bird/pipe fields. Long guards wrap with exact identifiers/meaning preserved. |
+| Readability | Notes beside activations; no opaque mask over an execution. Headers and guards clear of lifelines; consistent padding; complete frame borders and visible heads. |
+| Appropriate detail | Ten calls and one Boolean reply. Six unlabelled void replies omitted because bar endings are unambiguous; no ref/sd or helper expansion. |
 
-**Improvement and reason:** Added separate upper-boundary and lower-boundary options plus collision response, applying the lecturer's explicit permission. Gravity is unconditional and follows both boundary checks. Scoring remains independent of collision. The collision guard names the prior reply in words, so no invented result variable is needed. The message count is unchanged at ten calls and seven replies.
+The final 1580 × 1360 point vector page has about 15.4-point annotations/guards and 16.4-point calls. Fonts were not reduced. Explicit coordinates in [sequence_layout.py](diagrams/sequence_layout.py) provide reliable clear lanes; [semantic trace](diagrams/Q3.2.puml) records the same calls and conditions. The final PDF was inspected as a whole page and in enlarged regions.
 
-Participants are reordered bird/pipe/game/placement timer/main timer to distribute activity. A 1050 × 1100 point single-page canvas preserves approximately 13.2-point note/guard text and 15.1-point call labels rather than shrinking the additional content. Q3.1's A3 landscape is unchanged. Geometry internals remain summarised without ref/sd or a second page.
+**Teaching comparison:** Lecture 3 page 25, Lecture 8 page 19 and Exercise 1 page 1 were reopened from Archive.zip and visually inspected. Clear exchanged messages are primary. The clean typed headers, execution bars and implicit reply convention are directly demonstrated in Lecture 8's figure. The lecturer's condition/loop permission remains applicable. Supplementary PDF pages 611/619/625/627 clarify overlapping executions, the explicit Boolean reply and precise opt/guard syntax; no additional UML construct was introduced.
 
-**Evidence roles:** Lecture 3 page 25 supports the sequence/loop appearance; Lecture 8 page 19 directly demonstrates dashed lifelines, activations, typed participants and filled calls. Exercise 1 page 1 supports invocation-focused scope. The lecturer separately permits conditional/loop components. Supplementary PDF pages 611/619/625/627 clarify overlapping executions, replies and precise opt/guard syntax. Permission is not mislabelled as an Archive.zip source.
-
-**Verification:** Original FlappyBird 113–164 and Rectangle 56–74 traced against final messages, guards and assignments. Every arrow and frame checked in the rendered PDF at normal size and enlarged resolution. [Arrow audit](diagrams/sequence-review.md) and [reading guide](diagram-reading-guide.md) match the final page. **Limits:** helper internals and later Swing drawing remain intentionally abstracted; no original flow is replaced by corrected code.
+**Verification:** [Arrow audit](diagrams/sequence-review.md) covers all 11 arrows and six implicit void completions. [Layout proof](test-results/sequence-layout-artifacts.json) records correct endpoints, zero text/lifeline crossings, zero overlapping text and zero annotation/execution overlaps. [Reading guide](diagram-reading-guide.md) matches the final participant order/counts and preserves detailed original helper analysis. The source behaviour is unchanged; no invented operation or variable is present. The other five answers and all Java files remain byte-identical.
 
 ## Q3.3: readiness recommendation
 

@@ -28,9 +28,9 @@ The [reading guide](diagram-reading-guide.md) gives the exact final notation/sou
 - Include the three accurate constructors and all declared fields/instance operations. Pipe constructor is package access, unlike public Rectangle/Sprite. Preserve original parameter names width/height. Omit static console demonstrations and repeated inherited members; do not misrepresent a static method as an instance operation.
 - Solid generalisation and dashed interface realisation each use a hollow triangle pointing to the superclass/interface. No ownership diamond is justified.
 - Sequence dashed lifelines and execution bars are directly demonstrated in Lecture 8 page 19. Lecture 3 page 25 supplies the yellow/orange appearance. Exact nested-execution/reply/opt conventions use limited supplementary clarification identified in the guide.
-- Keep direct assignments as compact annotations. The helper note describes the original second Y comparison with lhs.bottomRightY(). Avoid implementation-history wording inside the submission.
-- Keep the five participants and ten-call/seven-reply sequence. The collision opt guard describes the previous reply without declaring a result variable. End moveBird, movePipes and move at the right points, before repaint. Keep callback activation through placement stop then gameLoop stop. Do not add helper expansions or ref/sd frames without a clear need.
-- Q3.1 retains A3 landscape. Q3.2 uses a 1050 × 1100 point canvas and reorders participants bird/pipe/game/placement timer/main timer, retaining 13.2–15.1 point type around five separate opt fragments. Check actual exported text and every connector at normal and enlarged resolution. A successful rendering command alone is insufficient.
+- Keep direct assignments as compact annotations. The helper note reads Test rectangle overlap.; the detailed original second Y comparison remains in the guide. Avoid implementation-history wording inside the submission.
+- Keep the five participants and ten-call/one-reply sequence. The collision opt guard describes the previous reply without declaring a result variable. End moveBird, movePipes and move at the right points, before repaint. Keep callback activation through placement stop then gameLoop stop. Do not add helper expansions or ref/sd frames without a clear need.
+- Q3.1 retains A3 landscape. Q3.2 uses a 1580 × 1360 point canvas with participants gameLoop/game/bird/pipe/placePipeTimer. Guard/note text is about 15.4 points and calls about 16.4 points. Five separate opt fragments remain; void completions are shown by bar endings. Check actual exported text and every connector at normal and enlarged resolution. A successful rendering command alone is insufficient.
 
 ## Submission prose preference
 
@@ -43,3 +43,7 @@ Use British English and source identifiers. Clearly distinguish proposed Q2 name
 Follow the [recorded lecturer Q&A](lecturer-clarifications.md). All 30 test methods stay unchanged, including correct assertions exposing original defects. Known failures are reported normally with no ignored or weakened tests. Rectangle/Sprite and all other production classes equal the original starter. The ZIP contains only RectangleTest.java and SpriteTest.java.
 
 Main-method omission is explicitly permitted. Q3.1 stays unchanged. Conditional/loop components are explicitly permitted when useful; Q3.2 has independent upper/lower options and a collision-response option as well as scoring and shutdown. Gravity stays outside both boundary options. The previous reply is described by [intersects(pipe) returned true], not a new Java variable or repeated call.
+
+## Q3.2 layout refinement
+
+Keep notes beside activation bars and position labels between lifelines. Wrap long guards instead of masking execution edges with opaque backgrounds. Preserve all five independent options and the pipe loop. The only explicit reply is the Boolean result; six void completions remain visible at bar bottoms. The semantic PlantUML trace and explicit vector layout must agree. Use the current sequence layout audit; the earlier clarification audit contains historical diagram assertions.

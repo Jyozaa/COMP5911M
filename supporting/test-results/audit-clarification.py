@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Check links, original-source extracts and final submission properties.
+"""HISTORICAL diagram assertions from the lecturer-clarification layout.
+Use audit-sequence-layout.py for the current Q3.2 message count and geometry.
+Original source/ZIP evidence in the associated execution logs remains valid.
+
+Check links, original-source extracts and that earlier submission state.
 Usage: python audit-clarification.py Archive.zip /path/to/starter.zip
 Requires PyMuPDF and python-pptx, as used by the evidence extractor.
 """

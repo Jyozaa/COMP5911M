@@ -1,0 +1,77 @@
+{
+  "baseline": "99e40b61c50191f78572e72e2d449f0145582212",
+  "protected_files_byte_identical": [
+    "answers/Q2.md",
+    "answers/Q1.2.zip",
+    "answers/Q3.1.pdf",
+    "answers/Q1.1.md",
+    "answers/Q3.3.md",
+    "src/SpriteTest.java",
+    "src/Drawable.java",
+    "src/FlappyBird.java",
+    "src/GameProps.java",
+    "src/Moveable.java",
+    "src/Sprite.java",
+    "src/Pipe.java",
+    "src/Rectangle.java",
+    "src/RectangleTest.java",
+    "src/App.java"
+  ],
+  "participant_order": [
+    "gameLoop: Timer",
+    "game: FlappyBird",
+    "bird: Sprite",
+    "pipe: Pipe",
+    "placePipeTimer: Timer"
+  ],
+  "calls": 10,
+  "explicit_replies": 1,
+  "implicit_void_completions": 6,
+  "conditional_frames": 5,
+  "loops": 1,
+  "frame_scopes": {
+    "upper": [
+      "game"
+    ],
+    "lower": [
+      "game"
+    ],
+    "pipes": [
+      "game",
+      "bird",
+      "pipe"
+    ],
+    "collision": [
+      "game"
+    ],
+    "scoring": [
+      "game",
+      "bird",
+      "pipe"
+    ],
+    "shutdown": [
+      "timer",
+      "game",
+      "bird",
+      "pipe",
+      "placement"
+    ]
+  },
+  "annotation_execution_overlaps": 0,
+  "text_lifeline_crossings": 0,
+  "text_overlaps": 0,
+  "page_points": [
+    1580.0,
+    1360.0
+  ],
+  "font_sizes": [
+    15.44,
+    16.4,
+    17.36
+  ],
+  "supporting_links_checked": 133,
+  "linked_ranges_checked": 54,
+  "guide_reference_rows": 41,
+  "pdf_sha256": "1228b0e902e03fa2d5e0810a75acf61d4b095320e55403597a23a1f0121cf7b7",
+  "java_tests": "Not rerun: all Java sources and Q1.2 ZIP are byte-identical to the verified baseline."
+}
