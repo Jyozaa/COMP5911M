@@ -1,0 +1,34 @@
+{
+  "original": {
+    "discovered": 27,
+    "executed": 27,
+    "passed": 21,
+    "failed": 6,
+    "skipped": 0,
+    "aborted": 0,
+    "compilation_exit": 0,
+    "test_exit": 1
+  },
+  "corrected": {
+    "discovered": 27,
+    "executed": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "aborted": 0,
+    "compilation_exit": 0,
+    "test_exit": 0
+  },
+  "zip": {
+    "discovered": 27,
+    "executed": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "aborted": 0,
+    "compilation_exit": 0,
+    "test_exit": 0
+  },
+  "java_version": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)",
+  "zip_sha256": "4f8d801e54d1b06024e16c96c1641b514d11e533df0899ba54be91096d1d4f8c"
+}

@@ -1,46 +1,51 @@
-# Current sequence PDF review: lecture-style revision
+# Final sequence PDF review
 
-This checklist describes the single-sheet Q3.2.pdf produced on 3 December 2026. The earlier two-sheet review is preserved in Git commit `03d59ad`.
+Reviewed on 3 December 2026 against the original supplied Java. This record describes the final single-page Q3.2.pdf. Earlier layouts remain available in history.
 
-## Visual comparison with the teaching material
+## Teaching references and retained appearance
 
-The actual figure on `Archive.zip` → `WEEK 2/ASE_Lect03.pdf`, p.25, was rendered again and visually examined before editing. The new PDF follows its pale yellow participant rectangles and bold names. Simple continuous timelines follow the slide. The loop has an orange outline with the operator in its upper-left tab. Labels appear above their horizontal message arrows. Arial provides the same plain sans-serif appearance; the chosen flat colours approximate the palette visible in the slides.
+The actual Lecture 3 p.25 figure was reopened and visually inspected. The final PDF retains its pale yellow participant rectangles with bold labels. Activation bars remain yellow and the loop/option frames remain orange. Method names sit above horizontal synchronous call arrows. The layout is one A3 landscape page.
 
-The lecture's small example does not provide enough detail for self-invocation or conditional scoring. The necessary additional syntax is supported by the supplied UML specification: execution bars in §17.2.4.4, synchronous calls and replies in §17.4.4, guarded optional fragments in §17.6.3.8 and §17.6.4.2. The exported synchronous arrowheads stay filled. Replies stay dashed. Matching the lecture's appearance does not change message semantics.
+Thin dashed lifelines now distinguish object existence from active execution, following the supplied UML specification's notation table on PDF p.638. Necessary nested bars follow §17.2.4.4 (PDF p.611). Filled synchronous heads and dashed replies follow §17.4.4 (PDF p.619). Options and guard placement are supported by §17.6 (especially PDF pp.625–627). These supplementary details make the execution unambiguous; they do not change its semantics.
 
-There is no interaction-reference frame or separate helper interaction. Direct field updates are written in compact rectangular annotations. Those annotations are explanatory text, not calls to invented methods. The two opt fragments retain conditional scoring and conditional timer stops. Boundary conditions are explicit in the moveBird annotation; collision-triggered gameOver is explicit immediately after the intersection result.
+## Every arrow in the final exported PDF
 
-## Every exported arrow
+The PDF was rendered at 180 dpi, then inspected in full and in three overlapping enlarged strips. Every source/destination pair below was followed visually to its arrowhead and execution/lifeline. Ten synchronous call labels and receiver pairs are unchanged from the original trace. Seven replies are explicit.
 
-The one-page PDF was rendered at 180 dpi and examined in full. Three overlapping strips were also rendered at 144 dpi to follow the individual connectors. Each row below was checked for its source and destination. Arrowheads were followed to the corresponding lifeline or execution bar. The void self-returns are implicit; they do not need separate arrows.
-
-| Order | Source → destination | Label / result | Check |
+| Order | Source → destination | Label / result | Exported execution check |
 | --- | --- | --- | --- |
-| 1 | gameLoop → game | actionPerformed(e) | Filled head meets callback execution |
-| 2 | game → itself | move() | Self-call starts nested execution |
-| 3 | game → itself | moveBird() | Further nested execution before bird movement |
-| 4 | game → bird | shift(0, birdVelocityY) | Filled head meets bird execution |
-| 5 | bird → game | Void reply | Dashed reply returns to moveBird execution |
-| 6 | game → itself | movePipes() | Starts after boundary checks and gravity |
-| 7 | game → pipe | shift(pipeVelocityX, 0) | Inside pipe loop; head meets pipe execution |
-| 8 | pipe → game | Void reply | Dashed reply reaches movePipes execution |
-| 9 | game → bird | intersects(pipe) | Calls inherited Rectangle behaviour on bird |
-| 10 | bird → game | xOverlap && yOverlap | Dashed result reply reaches movePipes execution |
-| 11 | game → itself | repaint() | After the complete pipe loop and move() return |
-| 12 | game → placePipeTimer | stop() | Inside gameOver option; correct timer |
-| 13 | game → gameLoop | stop() | Follows placement timer stop |
-| 14 | game → gameLoop | Callback reply | Dashed reply after the conditional stop block |
+| 1 | gameLoop → game | actionPerformed(e) | Filled head reaches the callback bar; crossing the unrelated placement-timer lifeline does not attach to it |
+| 2 | game → itself | move() | Starts the first nested bar |
+| 3 | game → itself | moveBird() | Starts the next nested bar |
+| 4 | game → bird | shift(0, birdVelocityY) | Filled head reaches bird's yellow bar |
+| 5 | bird → game | Void reply | Dashed line returns to moveBird execution |
+| 6 | game → itself | Void reply from moveBird | Below the boundary/gravity annotation; closes only that nested bar |
+| 7 | game → itself | movePipes() | Starts after moveBird returns |
+| 8 | game → pipe | shift(pipeVelocityX, 0) | Filled head reaches pipe's bar inside the loop |
+| 9 | pipe → game | Void reply | Dashed line returns to movePipes |
+| 10 | game → bird | intersects(pipe) | Calls inherited Rectangle logic on the existing bird object |
+| 11 | bird → game | xOverlap && yOverlap | Returns the actual boolean expression |
+| 12 | game → itself | Void reply from movePipes | Below the complete loop; closes its nested bar |
+| 13 | game → itself | Void reply from move | Closes the move bar before repaint |
+| 14 | game → itself | repaint() | Occurs with only the callback bar active; inherited Swing request is not expanded into painting |
+| 15 | game → placePipeTimer | stop() | First stop inside the gameOver option; filled head ends on the correct timer |
+| 16 | game → gameLoop | stop() | Second stop targets the original callback timer |
+| 17 | game → gameLoop | Callback reply | Dashed reply after the conditional block; callback bar then ends |
 
-The five participant names are bold. The three frame borders are continuous and their tab shapes are intact. The guard text has a white background confined to the interior of each frame, so no timeline runs through a condition and the rendering adjustment does not erase an orange border. Text and arrows are unclipped. The smallest text is approximately 11.6 pt on the native A3 landscape page; message labels are approximately 13.2 pt.
+The timer stop calls and repaint have implicit void returns. Their omission does not leave move() active. No unrelated application startup or pipe-creation interaction is introduced.
 
-## Original execution preserved
+## Fields, conditions and frame scope
 
-Compared with the original Java at Git `1ca044d`, the actual call sequence and receiver choices are unchanged. Bird shifting precedes the top clamp. The lower test remains strict `>` and uses props.birdHeight. Gravity follows those checks. Each pipe shifts before its collision test; scoring follows that test even if gameOver was just set. No break is introduced. Repaint precedes the gameOver option. The timers stop in their original order.
+The moveBird annotation preserves the exact field tests: clamp when topLeftY < 0; gameOver when topLeftY > props.frameHeight - props.birdHeight; then birdVelocityY += props.gravity. The collision consequence is a field assignment, not a setter message.
 
-Rectangle helpers are intentionally summarised under Lecture 3 p.7 and Exercise 1 p.1's selective-detail guidance. The summary records inclusive valueInRange comparisons and short-circuit `||` evaluation within each axis. Both overlap initialisers still execute, with X before Y. It explicitly displays the original second vertical term:
+The loop contains only the panel, bird and iterated pipe. It excludes both timers. The nested scoring option covers the participants whose fields are used in its guard and updates. It retains !pipe.passed and the strict X comparison; score increases by 0.5 and pipe.passed becomes true. Collision does not bypass scoring or break the loop.
 
-```java
-valueInRange(lhs.bottomRightY(), this.topLeftY, this.bottomRightY())
-```
+The final gameOver option covers the panel and its two timers. It excludes the bird and pipe. All orange borders are continuous, with intact tabs. Guard text has a white background confined within its frame; no timeline or activation edge crosses a condition. All labels are readable and within the page.
 
-This is the original defective expression. It has not been replaced by the Q1.2 correction. The final returned value remains xOverlap && yOverlap. The original helper calls were re-read to verify this summary; their individual calls no longer need a separate diagram.
+## Helper summary and original defect
+
+Lecture 3 p.7 and Exercise 1 p.1 support selecting only useful detail. The original helper expansion is therefore summarised as checking horizontal/vertical overlap using valueInRange, with an explicit statement that the original Y-overlap defect remains. The boolean reply is unchanged. The actual original helper was reread, including its erroneous second Y term and both || expressions. No corrected helper implementation is substituted by this abstraction.
+
+## Class PDF review
+
+The preferred Q3.1.pdf is unchanged. Its four exported connectors were traced individually: Sprite to Rectangle and Pipe to Sprite are solid; Sprite to Drawable and Sprite to Moveable are dashed. Each hollow triangle points to the relevant superclass/interface. Every included field and operation matches the original declaration, under the selected lecture visibility/void conventions. The five boxes have the expected compartments and no clipped label was found.

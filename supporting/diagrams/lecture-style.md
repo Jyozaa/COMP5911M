@@ -29,12 +29,14 @@ PlantUML generates the geometry. The supplied render.py restores the spaces Plan
 
 Q3.1 is one A4 landscape page. Its body text is approximately 14.7 pt; the title is approximately 12.8 pt. Both interface compartments were checked at native size, as were all arrowheads and field/method labels.
 
-## Q3.2
+## Q3.2: final QA state
 
-Lecture 3 p.25 supplies the yellow participant palette and simple timelines. Its orange loop is reproduced with a tabbed frame. The diagram is one A3 landscape sheet with five actual participants from the callback path. The main method calls remain explicit. Necessary execution bars distinguish the nested self-calls; several void returns are left implicit to reduce clutter.
+Lecture 3 p.25 remains the source for the pale yellow participant rectangles and bold labels. Its orange frame appearance is retained for the pipe loop and necessary options. The final PDF is one A3 landscape sheet. It contains the same five callback-path participants, with the timers placed together to the left so they remain outside the pipe loop.
 
-Only two optional fragments supplement the lecture's loop. They are required to show when scoring occurs and when timer stop calls occur. Their guards follow the supplied UML specification §17.6.4.2 (PDF p.627); optional fragment semantics are in §17.6.3.8 (PDF p.625). Nested self-execution bars are supported by §17.2.4.4 (PDF p.611). Synchronous call and reply arrow semantics are resolved using §17.4.4 (PDF p.619). These specific uses fill gaps in the short lecture example; no interaction references or formal helper decomposition remain.
+Final QA uses thin dashed lifelines, following the supplied UML specification's table on PDF p.638, to distinguish object existence from the yellow execution bars. Explicit dashed self-replies close moveBird after the field updates, then close movePipes and move before repaint. The callback bar continues through both timer stops. The void returns from repaint and stop remain implicit.
 
-The direct field conditions are readable rectangular annotations with no outgoing method arrows. Their compact form makes the actual assignments visible without inventing a setter. The collision helper summary explicitly retains the original defect. It reports short-circuit behaviour without expanding every bottom-right/range helper call. This preserves the original behaviour while applying Lecture 3 p.7 and Exercise 1 p.1's lightweight modelling guidance.
+The two optional fragments are necessary for independent scoring and timer stopping. Their guards follow §17.6.4.2 (PDF p.627); optional semantics appear in §17.6.3.8 (PDF p.625). Nested bars use §17.2.4.4 (PDF p.611), while call/reply arrowheads follow §17.4.4 (PDF p.619). These are targeted supplements to the short lecture figure.
 
-See sequence-review.md for the source/receiver audit of all fourteen arrows and the final exported-PDF inspection.
+Direct field updates stay in compact rectangular annotations. The intersection summary now says that each axis is checked with valueInRange and explicitly retains the original Y-overlap defect. Its result is xOverlap && yOverlap. Omitting every helper call applies Lecture 3 p.7 and Exercise 1 p.1's selective-detail guidance; it does not replace the original implementation with its correction.
+
+The original long helper annotation and implicit nested boundaries were presentation weaknesses, rather than new Java defects. See sequence-review.md for the final seventeen-arrow audit. Q3.1 remains byte-identical to the preferred lecture-style version.

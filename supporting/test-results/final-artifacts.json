@@ -1,0 +1,79 @@
+{
+  "Q1.1.md": {
+    "sha256": "8668e7ce22a52bc1b46ad857a40c309f6e37d007d448a98a4dbc5b79578d1749",
+    "bytes": 1692,
+    "words": 232
+  },
+  "Q1.2.zip": {
+    "sha256": "4f8d801e54d1b06024e16c96c1641b514d11e533df0899ba54be91096d1d4f8c",
+    "bytes": 3909,
+    "entries": [
+      "Rectangle.java",
+      "Sprite.java",
+      "RectangleTest.java",
+      "SpriteTest.java"
+    ]
+  },
+  "Q2.md": {
+    "sha256": "adb7fa3a4f8905ff196234d86e42465d9e960b390f037e3d599caf7a6405275e",
+    "bytes": 2520,
+    "words": 305
+  },
+  "Q3.1.pdf": {
+    "sha256": "4db48355be70ea58c3f6b10e9139799ff72d1fabaa5c066d8e2a1455012994ba",
+    "bytes": 34370,
+    "pages": 1,
+    "size_points": [
+      0.0,
+      0.0,
+      841.8900146484375,
+      595.280029296875
+    ],
+    "font_min": 12.83,
+    "font_max": 16.5,
+    "metadata": {
+      "format": "PDF 1.7",
+      "title": "Q3.1 - Lecture-style UML",
+      "author": "",
+      "subject": "Original supplied Java code",
+      "keywords": "",
+      "creator": "",
+      "producer": "",
+      "creationDate": "",
+      "modDate": "",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "Q3.2.pdf": {
+    "sha256": "ab62cdbad84d8c7985e03a118775aff42ce21b070ee66c1be63b19fd3a797a93",
+    "bytes": 37342,
+    "pages": 1,
+    "size_points": [
+      0.0,
+      0.0,
+      1190.550048828125,
+      841.8900146484375
+    ],
+    "font_min": 11.3,
+    "font_max": 12.91,
+    "metadata": {
+      "format": "PDF 1.7",
+      "title": "Q3.2 - Lecture-style UML",
+      "author": "",
+      "subject": "Original supplied Java code",
+      "keywords": "",
+      "creator": "",
+      "producer": "",
+      "creationDate": "",
+      "modDate": "",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "Q3.3.md": {
+    "sha256": "3612306c320080c061f83406c22f461aa371c4012aa98ef0d3738439b8cc70b6",
+    "bytes": 696,
+    "words": 86
+  }
+}

@@ -1,4 +1,59 @@
-# Current verification: lecture-style UML revision, 3 December 2026
+# Final quality assurance verification, 3 December 2026
+
+This is the current verification state. The complete question-by-question compliance matrix is `final-review.md`. Earlier records below are historical; their missing-document statements and older word counts do not describe the final deliverables.
+
+## Assessment documents located and read
+
+The assessment brief was found at `/Users/joe/Downloads/CW1/COMP5911_CW1_redacted.pdf`; the submission snapshot was found at `/Users/joe/Downloads/COMP5911 gradescope.pdf`. All four brief pages and all five snapshot pages were rendered and visually inspected. The brief's extracted text has a damaged encoding, so its actual rendered pages supplied the requirements. Marks and limits are now verified rather than inferred from the user's earlier description: 15/25/15/20/20/5 marks, with 250/350/100-word limits on Q1.1/Q2/Q3.3. The brief p.2 confirms opening-answer guidance, code-change comments, readable UML PDF and the written-English criteria. Gradescope p.3 requires added/modified Java classes in a ZIP; p.4 accepts PDF diagrams.
+
+The brief is redacted. Its blacked-out contents were not recovered or guessed. No visible rule establishes AI-use permission or a required declaration; the student must verify these from the unredacted brief/Minerva. The previous claim that the assessment documents were unavailable is resolved for their visible portions. No page-size cap or exact deadline time is visible; only the 3 December deadline date was confirmed. The live Gradescope portal was not accessed or changed.
+
+## Independent code and ZIP execution
+
+A fresh extraction of `/Users/joe/Downloads/CW1/COMP5911_CourseWork_code_26.zip` supplied the clean original project. Its eight Java files were confirmed byte-identical to the preserved original sources; its JUnit JAR is also identical to the coursework library. Each run used a separate temporary copy. Compilation followed the README command from its src directory:
+
+```sh
+javac -cp junit-platform-console-standalone-1.9.3.jar *.java -d target
+java -Djava.awt.headless=true -jar junit-platform-console-standalone-1.9.3.jar \
+  --class-path target --scan-class-path --disable-ansi-colors --details=tree
+```
+
+| Actual run | Compile exit | Found | Executed | Passed | Failed | Skipped | Aborted | Test exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original production code plus submitted tests | 0 | 27 | 27 | 21 | 6 | 0 | 0 | 1 |
+| Corrected working Java | 0 | 27 | 27 | 27 | 0 | 0 | 0 | 0 |
+| Clean original project overwritten only by Q1.2.zip | 0 | 27 | 27 | 27 | 0 | 0 | 0 | 0 |
+
+Runtime/compiler: Java 21.0.11. Full output is in `test-results/final-original.txt`, `final-corrected.txt` and `final-zip.txt`; counts and exits are in `final-summary.json`. The six failures against unchanged original production code are expected evidence that the tests expose the defects. They are not failures remaining in the final ZIP.
+
+The original demonstrations were also executed. Rectangle reports pass; Sprite reports both pass and fail. An independent original-code probe again returns false/true for both the overlap and vertical-edge operand reversals. It retains 200 wholly off-screen pipes after controlled placement/movement calls. Its output is `final-original-probe.txt`. No frame-rate, heap-size or commercial-readiness benchmark is claimed.
+
+Every Q1.2 test line and production correction was reviewed against the actual lecture examples. No meaningful missing case justified another test or production change. Working Java and Q1.2.zip remain byte-identical to the start of this final pass. ZIP integrity passes; exactly four root-level Java sources are present and all match src byte for byte. Required attribution and coursework-change comments remain.
+
+## Final answer and diagram checks
+
+| Answer | Final count / format | Final-pass action |
+| --- | --- | --- |
+| Q1.1 | 232 / 250 words | Connected coverage prose; retained specific source evidence and Four As |
+| Q1.2 | Four-source ZIP | No changes; independently reconstructed and tested |
+| Q2 | 305 / 350 words | Clarified one update per frame and non-support collisions; concrete Strategy changes apply on the next update |
+| Q3.1 | One A4 landscape PDF | Unchanged after member/connector/lecture review |
+| Q3.2 | One A3 landscape PDF | Shortened helper note; dashed lifelines; explicit nested returns and more precise frame scope |
+| Q3.3 | 86 / 100 words | Connected justification; retained Adequate and original-code evidence |
+
+Both final PDFs were rendered at 180 dpi and visually inspected against the original lecture figures. The sequence was examined in three overlapping enlarged strips. Its ten synchronous calls retain their exact label/receiver order; seven explicit replies now include closure of moveBird, movePipes and move before repaint. The callback continues through the timer stop option. The pipe loop excludes both timer lifelines, while the final option excludes bird and pipe. All seventeen arrows were traced individually. The class PDF's four relationships were traced individually and all displayed members checked. See `diagrams/sequence-review.md` for the current audit.
+
+The final Q3.2 summary acknowledges the original Y-overlap defect without expanding helper calculations. The return remains xOverlap && yOverlap. No setter is invented for field updates. Colours and single-page layout remain lecture-inspired; necessary supplementary notation is supported by the supplied UML specification. No clipped label, broken frame border or unreadable guard was found. Text-bound checks pass. Q3.1's preferred PDF is byte-identical to the version at the beginning of this review.
+
+The three complete written answers were reread. Counts include all answer text and leave margins below their limits. Prose uses British English and preserves the user's no-em-dash/no-three-part-comma-list preference. Q1.1's proposals map to the actual Q1.2 tests. Q2 is a design discussion only; its proposed Bird/Platform are absent from the original-code class diagram. Q3.3 explicitly evaluates the original code and makes no measured performance claim.
+
+A standalone-content scan covered answer text, both PDFs' text and metadata, plus all four archived Java files. No unnecessary Git/GitHub, commit/branch/history, agent, review-pass or internal-workflow reference was found. PDF titles and subjects are neutral. Machine-readable final file sizes/hashes and metadata are in `test-results/final-artifacts.json`.
+
+The answers directory contains exactly the six required deliverables. No duplicate directory, temporary export or operating-system metadata is included. No new dependency, framework or platform implementation was introduced. Changes remain local and uncommitted; nothing was pushed, merged or submitted.
+
+# Historical records from earlier work
+
+# Earlier lecture-style UML verification
 
 The user's latest request supersedes the earlier comprehensive/formal UML presentation. This section describes the current deliverables. The older sections below are retained as a history of the first two passes; their page counts and presentation choices do not describe the current PDFs.
 

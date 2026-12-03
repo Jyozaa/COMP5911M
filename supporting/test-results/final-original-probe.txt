@@ -1,0 +1,13 @@
+Rectangle
+Rectangle tests
+test intersection pass
+
+Sprite
+Test sprite
+Sprite test pass
+Sprite test fail
+
+BaselineProbe
+overlap forward=false, reverse=true
+edge forward=false, reverse=true
+pipes retained=200, wholly offscreen=200

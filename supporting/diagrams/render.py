@@ -2,7 +2,7 @@
 """Export the lecture-style PlantUML sources as vector PDFs.
 
 Requires Java, a local PlantUML JAR, CairoSVG and PyMuPDF.
-Usage: python render.py /path/to/plantuml.jar
+Usage: python render.py /path/to/plantuml.jar [Q3.1 Q3.2]
 The small SVG adjustments reproduce the lecture's text conventions and keep
 condition labels clear of timelines without erasing their enclosing borders.
 """
@@ -21,6 +21,9 @@ SVG = "{http://www.w3.org/2000/svg}"
 source = Path(__file__).resolve().parent
 repo = source.parent.parent
 jar = Path(sys.argv[1]).resolve()
+selected = set(sys.argv[2:]) or {"Q3.1", "Q3.2"}
+if not selected <= {"Q3.1", "Q3.2"}:
+    raise SystemExit("Select Q3.1 or Q3.2")
 
 
 def lecture_class_style(svg):
@@ -50,12 +53,7 @@ def lecture_class_style(svg):
 
 
 def lecture_sequence_style(svg):
-    for line in svg.iter(SVG + "line"):
-        style = line.get("style", "")
-        if line.get("x1") == line.get("x2") and "stroke:#606060;" in style:
-            # Lecture 3 p.25 shows simple continuous vertical timelines.
-            line.set("style", re.sub(r"stroke-dasharray:[^;]+;", "", style))
-
+    # Keep PlantUML's thin dashed lifelines distinct from yellow executions.
     frames = [element for element in svg.iter(SVG + "rect")
               if element.get("fill") == "none"]
     guards = []
@@ -98,14 +96,16 @@ with tempfile.TemporaryDirectory(prefix="cw1-diagrams-") as temporary:
     generated = Path(temporary)
     subprocess.run([
         "java", "-Djava.awt.headless=true", "-jar", str(jar), "-tsvg",
-        "-o", str(generated), str(source / "Q3.1.puml"),
-        str(source / "Q3.2.puml"),
+        "-o", str(generated),
+        *[str(source / (name + ".puml")) for name in sorted(selected)],
     ], check=True)
     jobs = [
         ("Q3.1.pdf", "Q3_1.svg", (841.89, 595.28), lecture_class_style),
         ("Q3.2.pdf", "Q3_2.svg", (1190.55, 841.89), lecture_sequence_style),
     ]
     for filename, diagram, size, adjust in jobs:
+        if filename[:-4] not in selected:
+            continue
         svg = ET.parse(generated / diagram)
         adjust(svg)
         vector = pymupdf.open("pdf", cairosvg.svg2pdf(

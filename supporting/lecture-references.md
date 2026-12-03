@@ -1,3 +1,7 @@
+# Current source availability
+
+Final QA located `/Users/joe/Downloads/CW1/COMP5911_CW1_redacted.pdf` and `/Users/joe/Downloads/COMP5911 gradescope.pdf`. Both were rendered and visually inspected. Visible requirements are now verified; the brief's blacked-out sections remain unavailable. Earlier statements below that the PDFs were missing describe earlier searches, not the final review. The current compliance matrix is `final-review.md`.
+
 # Verified lecture provenance
 
 All paths below are paths **inside `Archive.zip`**, with a following path inside a nested ZIP where applicable. Page numbers are one-based PDF pages (the cited lecture pages also show matching slide numbers). PowerPoint numbers refer to slide order. Extraction and visual-review files were kept outside the repository in a temporary directory.
@@ -63,3 +67,11 @@ The new instruction supersedes the earlier choice of comprehensive monochrome di
 Lecture 3 p.25 is now the primary sequence visual reference. The supplied UML specification is used only for the necessary supplementary syntax: nested execution bars (§17.2.4.4, PDF p.611), synchronous/reply semantics (§17.4.4, PDF p.619), optional fragments (§17.6.3.8, PDF p.625) and guard placement (§17.6.4.2, PDF p.627). Interaction references and their previous separate expansion are no longer used.
 
 The full page-to-feature mapping is in `diagrams/lecture-style.md`. The final sequence audit is in `diagrams/sequence-review.md`. The earlier lecture-reference entries remain a provenance record for previous versions, which are preserved in Git.
+
+## Final QA sources reopened directly
+
+Lecture 1 p.10 was rechecked for the integrity/ownership expectation. Lecture 4 pp.5, 9, 12, 14, 18 and the actual nested MoneyTest/CarTest/CustomerTest/RentalTest examples were reopened for the testing review. Lecture 5 pp.13, 15, 21 and Lecture 6 pp.4, 7 were reread for controlled changes and evidence-based performance claims.
+
+Lecture 7 pp.15–18 was revisited for setWeapon/use and Strategy. Lecture 9 pp.9, 14, 18 and Lecture 10 slides 5, 7, 15, 20 were reopened for SRP, DIP and OCP. Lecture 11 p.4 and Lecture 12 pp.3, 12 informed the deployment-review terminology without inventing metrics.
+
+Lecture 2 pp.14, 20 and Lecture 3 pp.7, 9–12, 15, 25 were reopened; their relevant drawings were rendered and visually compared with the final PDFs. Exercise 1 p.1 still supports selective detail. The UML specification's PDF pp.611, 619, 627, 638 were read directly and the lifeline/activation notation table was rendered. Final Q3.2 uses its dashed lifelines and explicit nested replies while retaining the lecture colour palette.
